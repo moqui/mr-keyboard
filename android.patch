@@ -4586,7 +4586,7 @@ index 1572fa8..5bd4089 100644
  
  data class DialogRequestItem(
 diff --git c/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt w/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
-index 26f52ad..6f91a09 100644
+index 26f52ad..2efb5ce 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
 +++ w/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
 @@ -72,7 +72,6 @@ import androidx.compose.ui.draw.rotate
@@ -4721,6 +4721,14 @@ index 26f52ad..6f91a09 100644
                          } else {
                              Spacer(modifier = Modifier.weight(1.0f))
                          }
+@@ -969,6 +957,7 @@ fun ActionWindowBar(
+                         )
+                     }
+                 }
++                org.futo.inputmethod.latin.uix.settings.ReportMenu()
+             }
+         }
+     }
 diff --git c/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt w/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt
 index 6af2ba2..bb1f5f3 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt
@@ -5019,22 +5027,42 @@ index 7c6b2e1..4f91f1e 100644
  private val englishSpecificSlurPrefixes = listOf("negro")
  private val swearPrefixes = listOf("bitch", "fuck", "shit", "masturbat")
 diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt w/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
-index a87b442..dff3654 100644
+index a87b442..c25e5bf 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
 +++ w/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
-@@ -1,4 +1,5 @@
+@@ -1,4 +1,6 @@
  package org.futo.inputmethod.latin.uix.settings
++import androidx.compose.ui.semantics.contentDescription
 +import org.moqui.mobile.IssueReport
-
+ 
  import androidx.compose.animation.AnimatedVisibility
  import androidx.compose.animation.core.animateFloatAsState
-@@ -107,6 +108,15 @@ import org.futo.inputmethod.latin.uix.getSettingBlocking
+@@ -107,6 +109,34 @@ import org.futo.inputmethod.latin.uix.getSettingBlocking
  import org.futo.inputmethod.latin.uix.theme.Typography
  import kotlin.math.pow
-
+ 
 +@Composable
 +fun ReportMenu() {
-+    val host = LocalContext.current as? android.app.Activity ?: return
++    val context = LocalContext.current
++    val host = context as? android.app.Activity
++    if (host == null) {
++        var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
++        Box {
++            androidx.compose.material3.IconButton(onClick = { open = true }) {
++                androidx.compose.material3.Text("⋮", Modifier.semantics { contentDescription = "More options" })
++            }
++            androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
++                androidx.compose.material3.DropdownMenuItem(
++                    text = { androidx.compose.material3.Text("Report an issue") },
++                    onClick = {
++                        open = false
++                        SettingsActivity.openToNavDest(context, "issue-report")
++                    }
++                )
++            }
++        }
++        return
++    }
 +    androidx.compose.ui.viewinterop.AndroidView(
 +        factory = { IssueReport.menu(host) },
 +        modifier = Modifier.size(48.dp)
@@ -5044,7 +5072,7 @@ index a87b442..dff3654 100644
  @Composable
  fun ScreenTitle(title: String, showBack: Boolean = false, navController: NavHostController? = LocalNavController.current ?: rememberNavController()) {
      val rowModifier = if(showBack) {
-@@ -125,9 +135,11 @@ fun ScreenTitle(title: String, showBack: Boolean = false, navController: NavHost
+@@ -125,9 +155,11 @@ fun ScreenTitle(title: String, showBack: Boolean = false, navController: NavHost
              Icon(Icons.Default.ArrowBack, contentDescription = null, modifier = Modifier.align(CenterVertically))
              Spacer(modifier = Modifier.width(18.dp))
          }
@@ -5057,8 +5085,8 @@ index a87b442..dff3654 100644
 +        Box(Modifier.align(CenterVertically)) { ReportMenu() }
      }
  }
-
-@@ -233,7 +245,9 @@ fun SettingItem(
+ 
+@@ -233,7 +265,9 @@ fun SettingItem(
      Row(
          modifier = modifier
              .fillMaxWidth()
@@ -5069,9 +5097,9 @@ index a87b442..dff3654 100644
              .let {
                  if(onClick != null && onSubmenuNavigate == null) {
                      it.clickable(enabled = !disabled, onClick = {
-@@ -700,7 +714,9 @@ fun NavigationItem(title: String, style: NavigationItemStyle, navigate: () -> Un
+@@ -700,7 +734,9 @@ fun NavigationItem(title: String, style: NavigationItemStyle, navigate: () -> Un
                  }
-
+ 
                  Canvas(modifier = Modifier.size(48.dp)) {
 -                    drawCircle(circleColor, this.size.maxDimension / 2.4f)
 +                    drawRoundRect(circleColor, topLeft = androidx.compose.ui.geometry.Offset(4.dp.toPx(), 4.dp.toPx()),
@@ -7069,3 +7097,19 @@ index 0000000..771a242
 +        assertTrue(current.tryReceive().isClosed)
 +    }
 +}
+diff --git c/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt w/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt
+index 0623c13..5f348f0 100644
+--- c/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt
++++ w/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt
+@@ -151,6 +151,11 @@ fun MoreActionsView() {
+         horizontalArrangement = Arrangement.spacedBy(16.dp),
+         verticalArrangement = Arrangement.spacedBy(16.dp)
+     ) {
++        item(key = "issue-report") {
++            OutlinedButton(onClick = {
++                org.futo.inputmethod.latin.uix.settings.SettingsActivity.openToNavDest(context, "issue-report")
++            }) { Text("Report an issue") }
++        }
+         items(actions, key = { it.name }) {
+             ActionItem(it, Modifier.clickable {
+                 manager!!.activateAction(it)

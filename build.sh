@@ -35,7 +35,7 @@ fetch_verified "$cache/$name/model.tar.bz2" "$source_url/asr-models/sherpa-onnx-
 tar -xjf "$cache/$name/model.tar.bz2" -C "$cache/assets/voice" --strip-components=1 \
     sherpa-onnx-"$name"/{encoder.int8.onnx,decoder.int8.onnx,joiner.int8.onnx,tokens.txt}
 cd android
-export VERSION_NAME=1.0.9 VERSION_CODE=12
+export VERSION_NAME=1.0.10 VERSION_CODE=13
 ./gradlew --max-workers 4 :voiceinput-shared:testDebugUnitTest :testStableDebugUnitTest --tests "*CorrectionHistoryTest" --tests "*FieldInputTest"
 ./gradlew --max-workers 4 assembleStableRelease
 
