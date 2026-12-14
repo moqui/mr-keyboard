@@ -4067,7 +4067,7 @@ index 1134427..e26aa5b 100644
  </resources>
 \ No newline at end of file
 diff --git c/java/res/values/strings-uix.xml w/java/res/values/strings-uix.xml
-index a515d65..6460802 100644
+index a515d65..3a2ce4a 100644
 --- c/java/res/values/strings-uix.xml
 +++ w/java/res/values/strings-uix.xml
 @@ -1,5 +1,6 @@
@@ -4088,7 +4088,7 @@ index a515d65..6460802 100644
      <string name="action_cursor_up_title">Arrow Up</string>
 @@ -45,7 +46,7 @@
      <string name="action_emoji_search_for_emojis">Search</string>
- 
+
      <!-- For voice input action -->
 -    <string name="action_voice_input_title">Voice Input</string>
 +    <string name="action_voice_input_title">Mr. Voice</string>
@@ -4097,7 +4097,7 @@ index a515d65..6460802 100644
      <string name="action_voice_input_no_model_for_language_x_installed">No voice input model installed for <xliff:g name="language" example="español">%s</xliff:g>, tap to check options?</string>
 @@ -142,11 +143,11 @@
      <string name="action_fonttyper_finish">Finish</string>
- 
+
      <!-- Keyboard action kinds -->
 -    <string name="action_kind_action_key">Action Key</string>
 -    <string name="action_kind_pinned_key">Pinned Action(s)</string>
@@ -4109,11 +4109,11 @@ index a515d65..6460802 100644
 +    <string name="action_kind_favorites">Favorites</string>
 +    <string name="action_kind_more">More tools</string>
 +    <string name="action_kind_disabled">Hidden tools</string>
- 
+
      <!-- Keyboard themes -->
      <string name="theme_default_dark">Dark Mode</string>
 @@ -197,7 +198,7 @@
- 
+
      <!-- Talkback descriptions (screen readers) -->
      <!-- Expands the action bar above the keyboard -->
 -    <string name="keyboard_actionbar_expand_actions_talkback">Open Action Bar</string>
@@ -4141,7 +4141,7 @@ index a515d65..6460802 100644
           lives, and usually the user can figure out what option to toggle to show the option. For example,
 @@ -303,7 +304,7 @@
      <string name="setting_section_expanded">Expanded</string>
- 
+
      <!-- When adding a new language -->
 -    <string name="language_settings_title">Languages &amp; Models</string>
 +    <string name="language_settings_title">Languages and models</string>
@@ -4154,12 +4154,12 @@ index a515d65..6460802 100644
      <string name="resource_importer_warning_cfg_backup_is_destructive2">Are you sure you want to import this configuration backup? This will replace all of your settings, personal dictionary (system-wide), learned dictionary words, any imported resources, and more. If you’re unsure, make another backup before this.</string>
 -    <string name="resource_importer_warning_cfg_backup_newer_version">This configuration backup was created by a newer version of FUTO Keyboard, and it might not import properly. Try updating FUTO Keyboard first.</string>
 +    <string name="resource_importer_warning_cfg_backup_newer_version">This backup uses a newer format. Update Mr. Keyboard before importing it.</string>
- 
+
      <string name="settings_export_configuration_title">Settings Backup</string>
      <string name="settings_export_configuration">Export configuration</string>
 @@ -387,7 +388,7 @@
      <string name="action_editor_add_next_action">Add next</string>
- 
+
      <!-- Action settings -->
 -    <string name="action_settings_title">Actions</string>
 +    <string name="action_settings_title">Toolbar</string>
@@ -4168,21 +4168,21 @@ index a515d65..6460802 100644
      <string name="action_settings_quick_option_enable_action_key_subtitle_no_assignment">Show a key to the left of spacebar to quickly access an action. Enabling this will place an emoji key, but it can be customized in “Edit Actions“</string>
 @@ -503,7 +504,7 @@
      <string name="keyboard_settings_hide_when_hardware_keyboard_is_connected">Hide when USB keyboard is detected</string>
- 
+
      <!-- misc titles -->
 -    <string name="settings_keyboard_typing_title">Keyboard &amp; Typing</string>
 +    <string name="settings_keyboard_typing_title">Preferences</string>
- 
+
      <!-- Theme, as in visual style -->
      <string name="theme_settings_title">Theme</string>
 @@ -568,12 +569,12 @@
      <string name="swipe_settings_use_old_swipe_subtitle">The legacy algorithm is very inaccurate and not recommended. If you have to use this, please tell us why at keyboard@futo.org. This option will be removed in the future.</string>
- 
+
      <!-- Voice input settings menu -->
 -    <string name="voice_input_settings_title">Voice Input</string>
 +    <string name="voice_input_settings_title">Voice typing</string>
      <string name="voice_input_settings_builtin_disabled_notice">Built-in voice input is disabled!</string>
- 
+
      <string name="voice_input_settings_builtin_disabled_notice2">Using external engine: %s</string>
      <string name="voice_input_settings_backend_system">External engine</string>
 -    <string name="voice_input_settings_backend_system_internal">None (built-in)</string>
@@ -4198,7 +4198,7 @@ index a515d65..6460802 100644
 +    <string name="voice_input_settings_animate_bubble_subtitle">Show the microphone level as you speak</string>
      <string name="voice_input_settings_change_models">Models</string>
      <string name="voice_input_settings_change_models_subtitle">To change the models, visit Languages &amp; Models menu</string>
- 
+
      <!-- Prediction menu -->
 -    <string name="prediction_settings_title">Text Prediction</string>
 -    <string name="prediction_settings_transformer">Transformer LM</string>
@@ -4213,16 +4213,18 @@ index a515d65..6460802 100644
      <!-- When translating this, you can point out the local language specifically, e.g. for Portuguese, "... This has no effect for typing in Portuguese and other languages" -->
      <string name="prediction_settings_transformer_english_notice">These settings are experimental and only relevant for English. These settings have no effect for other languages.</string>
      <string name="prediction_settings_smart_keyhit_detection">Smart key-hit detection</string>
-@@ -636,20 +637,20 @@
+@@ -635,21 +636,21 @@
+     <string name="help_menu_discord_subtitle">Wanna talk but don\'t like Zulip? Chat here</string>
      <string name="help_menu_futo_chat">FUTO Chat (Zulip)</string>
      <string name="help_menu_futo_chat_subtitle">Wanna talk but don\'t like Discord? Chat here</string>
-     <string name="help_menu_github">Public issue tracker (GitHub)</string>
+-    <string name="help_menu_github">Public issue tracker (GitHub)</string>
 -    <string name="help_menu_github_subtitle">Specific bug or feature request? Post here</string>
-+    <string name="help_menu_github_subtitle">Report an issue with Mr. Keyboard. Leave out private text and recordings.</string>
++    <string name="mr_report_issue">Report an issue</string>
++    <string name="mr_report_issue_subtitle">Prepare a confidential report. Leave out private text and recordings.</string>
      <string name="help_menu_email">Email keyboard@futo.org</string>
      <string name="help_menu_email_subtitle">Private feedback, help, or don\'t use GitHub? Email us</string>
      <string name="help_menu_email_tags">gmail, support, contact, help, broken, bug, error, issue, problem, complaint, ticket, payment, support, glitch, malfunction, fix, customer service, crash, question, inquiry, assistance</string>
- 
+
      <!-- Setup configuration -->
 -    <string name="setup_step_1">Setup - Step 1</string>
 -    <string name="setup_step_2">Setup - Step 2</string>
@@ -4238,17 +4240,17 @@ index a515d65..6460802 100644
 -    <string name="setup_switch_input_methods">Switch Input Methods</string>
 +    <string name="setup_active_input_method">Select Mr. Keyboard in the keyboard picker. You can switch back at any time.</string>
 +    <string name="setup_switch_input_methods">Choose keyboard</string>
- 
+
      <!-- Credits menu -->
      <string name="credits_menu_title">Credits</string>
 @@ -686,15 +687,15 @@
      <string name="japanese_settings_toggle_halfwidth_space_subtitle">Always use half-width space</string>
- 
+
      <!-- Advanced parameters, these are only really relevant for English -->
 -    <string name="prediction_settings_transformer_advanced_params">Advanced Parameters</string>
 +    <string name="prediction_settings_transformer_advanced_params">Correction strength</string>
      <string name="prediction_settings_transformer_advanced_params_experimental_notice">Options below are experimental and may be removed or changed in the future as internal workings of the app change. Changing these values may have an adverse impact on your experience.
- 
+
  Note: These only affect English</string>
 -    <string name="prediction_settings_transformer_advanced_params_transformer_lm_strength">Transformer LM strength</string>
 +    <string name="prediction_settings_transformer_advanced_params_transformer_lm_strength">Context weight</string>
@@ -4383,6 +4385,29 @@ index 83bd4d4..1e3a882 100644
          @SuppressWarnings("deprecation")
          final boolean deprecatedNoMicrophone = InputAttributes.inPrivateImeOptions(
                  null, NO_MICROPHONE_COMPAT, mEditorInfo);
+diff --git c/java/src/org/futo/inputmethod/latin/LatinIME.kt w/java/src/org/futo/inputmethod/latin/LatinIME.kt
+index 3e933a3..b99dd22 100644
+--- c/java/src/org/futo/inputmethod/latin/LatinIME.kt
++++ w/java/src/org/futo/inputmethod/latin/LatinIME.kt
+@@ -398,7 +398,8 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+
+         Subtypes.addDefaultSubtypesIfNecessary(this)
+
+-        getSettingBlocking(THEME_KEY).let {
++        var appliedTheme = getSettingBlocking(THEME_KEY)
++        appliedTheme.let {
+             val themeOption = getThemeOption(this, it).orDefault(this@LatinIME)
+
+             activeThemeOption = themeOption
+@@ -413,6 +414,8 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+
+         launchJob {
+             getSettingFlow(THEME_KEY).collect {
++                if (it == appliedTheme) return@collect
++                appliedTheme = it
+                 val themeOption = getThemeOption(this@LatinIME, it).orDefault(this@LatinIME)
+
+                 activeThemeOption = themeOption
 diff --git c/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java w/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java
 new file mode 100644
 index 0000000..bad4876
@@ -4815,18 +4840,27 @@ index ef230ee..de6d943 100644
  
  val ENGLISH_MODEL_INDEX = SettingsKey(
 diff --git c/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt w/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt
-index f720f50..938a4c9 100644
+index f720f50..bae21f3 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt
 +++ w/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt
+@@ -18,7 +18,7 @@ import org.futo.inputmethod.latin.R
+ import org.futo.inputmethod.latin.uix.Action
+ import org.futo.inputmethod.latin.uix.ActionWindow
+ import org.futo.inputmethod.latin.uix.settings.ScrollableList
+-import org.futo.inputmethod.updates.openURI
++import org.futo.inputmethod.latin.uix.settings.SettingsActivity
+
+
+ data class BugInfo(val name: String, val details: String)
 @@ -123,9 +123,9 @@ val BugViewerAction = Action(
                              }
- 
+
                              TextButton(onClick = {
 -                                manager.getContext().openURI("mailto:keyboard@futo.org", newTask = true)
-+                                manager.getContext().openURI("https://github.com/moqui/mr-keyboard/issues", newTask = true)
++                                SettingsActivity.openToNavDest(manager.getContext(), "issue-report")
                              }) {
 -                                Text("Email us (include the copy)")
-+                                Text("Open issue tracker")
++                                Text(stringResource(R.string.mr_report_issue))
                              }
                          }
                          Text(it.details, style = DebugLabel)
@@ -4985,10 +5019,32 @@ index 7c6b2e1..4f91f1e 100644
  private val englishSpecificSlurPrefixes = listOf("negro")
  private val swearPrefixes = listOf("bitch", "fuck", "shit", "masturbat")
 diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt w/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
-index a87b442..2939eb1 100644
+index a87b442..dff3654 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
 +++ w/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
-@@ -125,9 +125,9 @@ fun ScreenTitle(title: String, showBack: Boolean = false, navController: NavHost
+@@ -1,4 +1,5 @@
+ package org.futo.inputmethod.latin.uix.settings
++import org.moqui.mobile.IssueReport
+
+ import androidx.compose.animation.AnimatedVisibility
+ import androidx.compose.animation.core.animateFloatAsState
+@@ -107,6 +108,15 @@ import org.futo.inputmethod.latin.uix.getSettingBlocking
+ import org.futo.inputmethod.latin.uix.theme.Typography
+ import kotlin.math.pow
+
++@Composable
++fun ReportMenu() {
++    val host = LocalContext.current as? android.app.Activity ?: return
++    androidx.compose.ui.viewinterop.AndroidView(
++        factory = { IssueReport.menu(host) },
++        modifier = Modifier.size(48.dp)
++    )
++}
++
+ @Composable
+ fun ScreenTitle(title: String, showBack: Boolean = false, navController: NavHostController? = LocalNavController.current ?: rememberNavController()) {
+     val rowModifier = if(showBack) {
+@@ -125,9 +135,11 @@ fun ScreenTitle(title: String, showBack: Boolean = false, navController: NavHost
              Icon(Icons.Default.ArrowBack, contentDescription = null, modifier = Modifier.align(CenterVertically))
              Spacer(modifier = Modifier.width(18.dp))
          }
@@ -4996,11 +5052,13 @@ index a87b442..2939eb1 100644
 +        Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier
              .align(CenterVertically)
 -            .padding(0.dp, 16.dp))
++            .weight(1f)
 +            .padding(vertical = 20.dp, horizontal = 4.dp))
++        Box(Modifier.align(CenterVertically)) { ReportMenu() }
      }
  }
- 
-@@ -233,7 +233,9 @@ fun SettingItem(
+
+@@ -233,7 +245,9 @@ fun SettingItem(
      Row(
          modifier = modifier
              .fillMaxWidth()
@@ -5011,9 +5069,9 @@ index a87b442..2939eb1 100644
              .let {
                  if(onClick != null && onSubmenuNavigate == null) {
                      it.clickable(enabled = !disabled, onClick = {
-@@ -700,7 +702,9 @@ fun NavigationItem(title: String, style: NavigationItemStyle, navigate: () -> Un
+@@ -700,7 +714,9 @@ fun NavigationItem(title: String, style: NavigationItemStyle, navigate: () -> Un
                  }
- 
+
                  Canvas(modifier = Modifier.size(48.dp)) {
 -                    drawCircle(circleColor, this.size.maxDimension / 2.4f)
 +                    drawRoundRect(circleColor, topLeft = androidx.compose.ui.geometry.Offset(4.dp.toPx(), 4.dp.toPx()),
@@ -5022,6 +5080,234 @@ index a87b442..2939eb1 100644
                      translate(
                          left = this.size.width / 2.0f - icon.intrinsicSize.width / 2.0f,
                          top = this.size.height / 2.0f - icon.intrinsicSize.height / 2.0f
+diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt w/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
+index cec50c0..8dd4da2 100644
+--- c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
++++ w/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
+@@ -1,10 +1,14 @@
+ package org.futo.inputmethod.latin.uix.settings
++import org.moqui.mobile.IssueReport
+
+ import android.app.Activity
+ import android.content.Context
+ import android.content.Context.INPUT_METHOD_SERVICE
+ import android.content.Intent
++import android.database.ContentObserver
+ import android.graphics.Color
++import android.os.Handler
++import android.os.Looper
+ import android.os.Bundle
+ import android.provider.Settings
+ import android.view.inputmethod.InputMethodManager
+@@ -21,16 +25,11 @@ import androidx.compose.runtime.MutableState
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.toArgb
+-import androidx.lifecycle.Lifecycle
+ import androidx.lifecycle.lifecycleScope
+-import androidx.lifecycle.repeatOnLifecycle
+ import androidx.navigation.NavHostController
+ import androidx.navigation.compose.ComposeNavigator
+ import androidx.navigation.compose.DialogNavigator
+-import kotlinx.coroutines.DelicateCoroutinesApi
+ import kotlinx.coroutines.Dispatchers
+-import kotlinx.coroutines.GlobalScope
+-import kotlinx.coroutines.Job
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.withContext
+@@ -50,7 +49,6 @@ import org.futo.inputmethod.latin.uix.theme.UixThemeAuto
+ import org.futo.inputmethod.latin.uix.theme.getThemeOption
+ import org.futo.inputmethod.latin.uix.theme.orDefault
+ import org.futo.inputmethod.latin.xlm.ModelPaths
+-import org.futo.inputmethod.updates.checkForUpdateAndSaveToPreferences
+ import org.futo.inputmethod.v2keyboard.LayoutManager
+ import java.io.File
+ import kotlin.math.sqrt
+@@ -69,14 +67,7 @@ private fun Context.isInputMethodEnabled(): Boolean {
+     return found
+ }
+
+-private fun Context.isDefaultIMECurrent(): Boolean {
+-    val value = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+-
+-    return value.startsWith("$packageName/")
+-}
+-
+-private fun Context.isDoublePackage(): Boolean {
+-    val value = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
++private fun Context.isDoublePackage(value: String): Boolean {
+     val standalonePackage = "org.futo.inputmethod.latin"
+     val playstorePackage = "org.futo.inputmethod.latin.playstore"
+
+@@ -102,7 +93,6 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+     }
+
+     companion object {
+-        private var pollJob: Job? = null
+
+         @JvmStatic
+         fun openToNavDest(context: Context, navDest: String?) {
+@@ -116,7 +106,6 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+         }
+     }
+
+-    @OptIn(DelicateCoroutinesApi::class)
+     fun updateSystemState() {
+         if(ATLCompat.IsATL) {
+             this.inputMethodEnabled.value = true
+@@ -125,11 +114,12 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+         }
+
+         val inputMethodEnabled = isInputMethodEnabled()
+-        val inputMethodSelected = isDefaultIMECurrent()
++        val current = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD).orEmpty()
++        val inputMethodSelected = current.startsWith("$packageName/")
+         this.inputMethodEnabled.value = inputMethodEnabled
+         this.inputMethodSelected.value = inputMethodSelected
+
+-        this.doublePackage.value = this.doublePackage.value || isDoublePackage()
++        this.doublePackage.value = this.doublePackage.value || isDoublePackage(current)
+
+         if(!inputMethodEnabled) {
+             wasImeEverDisabled = true
+@@ -148,20 +138,27 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+             startActivity(intent)
+         }
+
+-        if(!inputMethodEnabled || !inputMethodSelected) {
+-            if(pollJob == null || !pollJob!!.isActive) {
+-                pollJob = GlobalScope.launch {
+-                    systemStatePoller()
+-                }
+-            }
+-        }
+     }
+
+-    private suspend fun systemStatePoller() {
+-        while(!this.inputMethodEnabled.value || !this.inputMethodSelected.value) {
+-            delay(200)
+-            updateSystemState()
+-        }
++    // Watch only the two settings that drive setup, including changes in Android Settings.
++    private val imeChanges = object : ContentObserver(Handler(Looper.getMainLooper())) {
++        override fun onChange(selfChange: Boolean) = updateSystemState()
++    }
++
++    private var refreshOnResume = false
++    override fun onPause() {
++        refreshOnResume = true
++        super.onPause()
++    }
++
++    override fun onResume() {
++        super.onResume()
++        if (refreshOnResume) updateSystemState()
++    }
++
++    override fun onDestroy() {
++        contentResolver.unregisterContentObserver(imeChanges)
++        super.onDestroy()
+     }
+
+     val navController = NavHostController(this).apply {
+@@ -198,6 +195,11 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+
+     private fun handleIntent(intent: Intent) {
+         val destination = intent.getStringExtra("navDest")
++        if (destination == "issue-report") {
++            intent.removeExtra("navDest")
++            IssueReport.show(this)
++            return
++        }
+         if(destination != null) {
+             lifecycleScope.launch {
+                 // The navigation graph has to initialize, and this can take some time.
+@@ -226,43 +228,34 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+
+         enableEdgeToEdge()
+
+-        lifecycleScope.launch {
+-            repeatOnLifecycle(Lifecycle.State.STARTED) {
+-                updateSystemState()
+-                updateContent()
++        if (!ATLCompat.IsATL) {
++            for (key in listOf(Settings.Secure.ENABLED_INPUT_METHODS, Settings.Secure.DEFAULT_INPUT_METHOD)) {
++                try {
++                    contentResolver.registerContentObserver(Settings.Secure.getUriFor(key), false, imeChanges)
++                } catch (_: SecurityException) {
++                    // Restricted devices refresh when setup returns to this activity.
++                }
+             }
+         }
+-
+-        lifecycleScope.launch {
+-            checkForUpdateAndSaveToPreferences(applicationContext)
++        updateSystemState()
++        // This getter reads DataStoreHelper's in-memory snapshot. Do not wait for disk here.
++        var appliedTheme = getSettingBlocking(THEME_KEY)
++        fun installTheme(key: String) {
++            val option = getThemeOption(this, key).orDefault(this)
++            themeOption.value = option
++            themeProvider = BasicThemeProvider(context = this, colorScheme = option.obtainColors(this))
++            updateEdgeToEdge()
+         }
+-
++        installTheme(appliedTheme)
++        updateContent()
+         lifecycleScope.launch {
+-            getSettingFlow(THEME_KEY).collect {
+-                val themeOption = getThemeOption(this@SettingsActivity, it).orDefault(this@SettingsActivity)
+-
+-                this@SettingsActivity.themeOption.value = themeOption
+-                this@SettingsActivity.themeProvider = BasicThemeProvider(
+-                    context = this@SettingsActivity,
+-                    colorScheme = themeOption.obtainColors(this@SettingsActivity)
+-                )
+-
+-                updateEdgeToEdge()
++            getSettingFlow(THEME_KEY).collect { key ->
++                if (key != appliedTheme) {
++                    appliedTheme = key
++                    installTheme(key)
++                }
+             }
+         }
+-
+-        getSettingBlocking(THEME_KEY).let {
+-            val themeOption = getThemeOption(this, it).orDefault(this@SettingsActivity)
+-
+-            this.themeOption.value = themeOption
+-            this.themeProvider = BasicThemeProvider(
+-                context = this@SettingsActivity,
+-                colorScheme = themeOption.obtainColors(this@SettingsActivity)
+-            )
+-
+-            updateEdgeToEdge()
+-        }
+-
+         intent?.let { handleIntent(it) }
+     }
+
+@@ -272,18 +265,6 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+         handleIntent(intent)
+     }
+
+-    override fun onResume() {
+-        super.onResume()
+-
+-        updateSystemState()
+-    }
+-
+-    override fun onRestart() {
+-        super.onRestart()
+-
+-        updateSystemState()
+-    }
+-
+     val exportInProgress = mutableStateOf(0)
+     @Deprecated("This method has been deprecated in favor of using the Activity Result API\n      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt\n      contracts for common intents available in\n      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for\n      testing, and allow receiving results in separate, testable classes independent from your\n      activity. Use\n      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}\n      with the appropriate {@link ActivityResultContract} and handling the result in the\n      {@link ActivityResultCallback#onActivityResult(Object) callback}.")
+     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
 diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsUtils.kt w/java/src/org/futo/inputmethod/latin/uix/settings/SettingsUtils.kt
 index 02c53b9..c6ab51c 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsUtils.kt
@@ -5036,7 +5322,7 @@ index 02c53b9..c6ab51c 100644
          }
      }
 diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt w/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt
-index 24bd1d3..26813fd 100644
+index 24bd1d3..e30da4e 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt
 +++ w/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt
 @@ -5,6 +5,9 @@ import android.content.Intent
@@ -5049,8 +5335,8 @@ index 24bd1d3..26813fd 100644
  import androidx.compose.foundation.layout.Arrangement
  import androidx.compose.foundation.layout.Box
  import androidx.compose.foundation.layout.Column
-@@ -43,53 +46,26 @@ import org.futo.inputmethod.updates.openURI
- 
+@@ -43,53 +46,27 @@ import org.futo.inputmethod.updates.openURI
+
  @Composable
  fun SetupContainer(inner: @Composable () -> Unit) {
 -    Column(modifier = Modifier.fillMaxSize()) {
@@ -5091,6 +5377,7 @@ index 24bd1d3..26813fd 100644
 +        horizontalAlignment = Alignment.CenterHorizontally,
 +        verticalArrangement = Arrangement.Center
 +    ) {
++        androidx.compose.foundation.layout.Box(Modifier.align(Alignment.End)) { ReportMenu() }
 +        androidx.compose.foundation.Image(
 +            painterResource(R.drawable.mr_keycap), contentDescription = null,
 +            modifier = Modifier.size(164.dp)
@@ -5099,7 +5386,7 @@ index 24bd1d3..26813fd 100644
 +        inner()
      }
  }
- 
+
 -
  @Composable
  fun Step(fraction: Float, text: String) {
@@ -5117,38 +5404,39 @@ index 24bd1d3..26813fd 100644
 +        Text(text, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 24.dp))
      }
  }
- 
-@@ -109,7 +85,7 @@ fun SetupEnableIME() {
- 
+
+@@ -109,7 +86,7 @@ fun SetupEnableIME() {
+
      SetupContainer {
          Column {
 -            Step(fraction = 1.0f/3.0f, text = stringResource(R.string.setup_step_1))
 +            Step(fraction = 0.5f, text = stringResource(R.string.setup_step_1))
- 
+
              Text(
                  stringResource(R.string.setup_welcome_text),
-@@ -149,7 +125,7 @@ fun SetupChangeDefaultIME(doublePackage: Boolean = true) {
+@@ -149,7 +126,7 @@ fun SetupChangeDefaultIME(doublePackage: Boolean = true) {
                  Tip(stringResource(R.string.setup_warning_multiple_versions))
              }
- 
+
 -            Step(fraction = 2.0f/3.0f, text = stringResource(R.string.setup_step_2))
 +            Step(fraction = 1.0f, text = stringResource(R.string.setup_step_2))
- 
+
              Text(
                  stringResource(R.string.setup_active_input_method),
 diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt w/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt
-index 986ebbb..2fdd736 100644
+index 986ebbb..e5b26d7 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt
 +++ w/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt
-@@ -88,54 +88,24 @@ val HelpMenu = UserSettingsMenu(
-                 ))
+@@ -89,53 +89,23 @@ val HelpMenu = UserSettingsMenu(
          },
- 
--        userSettingNavigationItem(
+
+         userSettingNavigationItem(
 -            title = R.string.help_menu_website,
 -            subtitle = R.string.help_menu_website_subtitle,
--            style = NavigationItemStyle.Misc,
--            navigate = { nav ->
++            title = R.string.mr_report_issue,
++            subtitle = R.string.mr_report_issue_subtitle,
+             style = NavigationItemStyle.Misc,
+             navigate = { nav ->
 -                nav.context.openURI("https://futo.tech/")
 -            }
 -        ).copy(searchTags = R.string.help_menu_website_tags),
@@ -5167,9 +5455,10 @@ index 986ebbb..2fdd736 100644
 -            style = NavigationItemStyle.Misc,
 -            navigate = { nav ->
 -                nav.context.openURI("https://keyboard.futo.tech/discord")
--            }
--        ),
--        userSettingNavigationItem(
++                org.futo.inputmethod.latin.uix.settings.SettingsActivity.openToNavDest(nav.context, "issue-report")
+             }
+         ),
+         userSettingNavigationItem(
 -            title = R.string.help_menu_futo_chat,
 -            subtitle = R.string.help_menu_futo_chat_subtitle,
 -            style = NavigationItemStyle.Misc,
@@ -5177,14 +5466,17 @@ index 986ebbb..2fdd736 100644
 -                nav.context.openURI("https://chat.futo.org/")
 -            }
 -        ),
-         userSettingNavigationItem(
-             title = R.string.help_menu_github,
-             subtitle = R.string.help_menu_github_subtitle,
-             style = NavigationItemStyle.Misc,
-             navigate = { nav ->
+-        userSettingNavigationItem(
+-            title = R.string.help_menu_github,
+-            subtitle = R.string.help_menu_github_subtitle,
+-            style = NavigationItemStyle.Misc,
+-            navigate = { nav ->
 -                nav.context.openURI("https://github.com/futo-org/android-keyboard/issues")
-+                nav.context.openURI("https://github.com/moqui/mr-keyboard/issues")
-             }
+-            }
++            title = R.string.mr_guide,
++            subtitle = R.string.mr_guide_summary,
++            style = NavigationItemStyle.ExternalLink,
++            navigate = { nav -> nav.context.openURI("https://github.com/moqui/mr-keyboard#readme") }
          ),
          userSettingNavigationItem(
 -            title = R.string.help_menu_email,
@@ -5194,12 +5486,6 @@ index 986ebbb..2fdd736 100644
 -                nav.context.openURI("mailto:keyboard@futo.org")
 -            }
 -        ).copy(searchTags = R.string.help_menu_email_tags),
-+            title = R.string.mr_guide,
-+            subtitle = R.string.mr_guide_summary,
-+            style = NavigationItemStyle.ExternalLink,
-+            navigate = { nav -> nav.context.openURI("https://github.com/moqui/mr-keyboard#readme") }
-+        ),
-+        userSettingNavigationItem(
 +            title = R.string.mr_engine_docs,
 +            style = NavigationItemStyle.ExternalLink,
 +            navigate = { nav -> nav.context.openURI("https://docs.keyboard.futo.tech/") }
@@ -5209,12 +5495,12 @@ index 986ebbb..2fdd736 100644
 \ No newline at end of file
 +)
 diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt w/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt
-index f413ea5..3bd684b 100644
+index f413ea5..a46b291 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt
 +++ w/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt
 @@ -1,6 +1,11 @@
  package org.futo.inputmethod.latin.uix.settings.pages
- 
+
  import android.content.Intent
 +import androidx.compose.foundation.Image
 +import androidx.compose.foundation.layout.size
@@ -5241,7 +5527,7 @@ index f413ea5..3bd684b 100644
  import org.futo.inputmethod.updates.ConditionalMigrateUpdateNotice
 -import org.futo.inputmethod.updates.openManualUpdateCheck
 +import org.futo.inputmethod.updates.openURI
- 
+
  val HomeScreenLite = UserSettingsMenu(
      title = R.string.settings_home_title,
 @@ -72,7 +75,7 @@ val HomeScreenLite = UserSettingsMenu(
@@ -5251,7 +5537,7 @@ index f413ea5..3bd684b 100644
 -            navigate = { nav -> nav.context.openManualUpdateCheck() }
 +            navigate = { nav -> nav.context.openURI("https://github.com/moqui/mr-keyboard/releases/latest") }
          ),
- 
+
          userSettingNavigationItem(
 @@ -116,7 +119,7 @@ val HomeScreenLite = UserSettingsMenu(
                  style = NavigationItemStyle.HomePrimary,
@@ -5268,9 +5554,9 @@ index f413ea5..3bd684b 100644
      val scrollState = rememberScrollState()
 -    val isDeveloper = useDataStoreValue(IS_DEVELOPER)
      val isPaid = useDataStoreValue(IS_ALREADY_PAID)
- 
+
      Column {
-@@ -194,27 +196,44 @@ fun HomeScreen(navController: NavHostController = rememberNavController()) {
+@@ -194,27 +196,45 @@ fun HomeScreen(navController: NavHostController = rememberNavController()) {
                  .fillMaxWidth()
                  .verticalScroll(scrollState)
          ) {
@@ -5293,7 +5579,8 @@ index f413ea5..3bd684b 100644
 +                verticalAlignment = CenterVertically) {
 +                Text(stringResource(R.string.english_ime_name), style = MaterialTheme.typography.headlineMedium,
 +                    modifier = Modifier.weight(1f))
-+                Image(painterResource(R.drawable.mr_keycap), null, Modifier.size(88.dp))
++                Image(painterResource(R.drawable.mr_keycap), null, Modifier.size(64.dp))
++                org.futo.inputmethod.latin.uix.settings.ReportMenu()
 +            }
 +            Surface(onClick = { navController.navigate("search") },
 +                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
@@ -5304,10 +5591,10 @@ index f413ea5..3bd684b 100644
 +                    Text(stringResource(R.string.mr_search_settings))
                  }
              }
- 
+
              ConditionalMigrateUpdateNotice()
              ConditionalUnpaidNoticeWithNav(navController)
- 
+
 -            HomeScreenLite.render(showTitle = false)
 +            val input = listOf(R.string.language_settings_title, R.string.prediction_settings_title,
 +                SwipeMenu.title, R.string.voice_input_settings_title)
@@ -5327,12 +5614,12 @@ index f413ea5..3bd684b 100644
 +                    Column { HomeScreenLite.copy(settings = items).render(showTitle = false) }
 +                }
 +            }
- 
- 
+
+
              Spacer(modifier = Modifier.height(16.dp))
-@@ -230,22 +249,24 @@ fun HomeScreen(navController: NavHostController = rememberNavController()) {
+@@ -230,22 +250,24 @@ fun HomeScreen(navController: NavHostController = rememberNavController()) {
              }
- 
+
              Text(
 -                "v${BuildConfig.VERSION_NAME}",
 +                stringResource(R.string.mr_about) + "\nv${BuildConfig.VERSION_NAME}",
@@ -5683,6 +5970,282 @@ index 91265b4..7bd0f02 100644
  
      private fun getSubKeyboard(element: KeyboardLayoutElement): org.futo.inputmethod.v2keyboard.Keyboard? {
          return mainLayout.subKeyboards[element.kind]?.let {
+diff --git c/java/src/org/moqui/mobile/IssueReport.java w/java/src/org/moqui/mobile/IssueReport.java
+new file mode 100644
+index 0000000..fdab3ee
+--- /dev/null
++++ w/java/src/org/moqui/mobile/IssueReport.java
+@@ -0,0 +1,270 @@
++// This software is in the public domain under CC0 1.0 Universal plus a Grant of Patent License.
++package org.moqui.mobile;
++
++import android.app.Activity;
++import android.app.AlertDialog;
++import android.content.Context;
++import android.os.Build;
++import android.security.keystore.KeyGenParameterSpec;
++import android.security.keystore.KeyProperties;
++import android.text.InputFilter;
++import android.text.InputType;
++import android.util.AtomicFile;
++import android.view.Gravity;
++import android.view.View;
++import android.view.WindowManager;
++import android.widget.*;
++import java.io.*;
++import java.nio.charset.StandardCharsets;
++import java.security.KeyStore;
++import java.util.UUID;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Executors;
++import javax.crypto.*;
++import javax.crypto.spec.GCMParameterSpec;
++import org.json.JSONObject;
++
++/** A native editor. No page, screenshot, account, keyboard or log data is read or sent. */
++public final class IssueReport {
++    private static final String ALIAS = "issue-report-v1";
++    private static final ExecutorService IO = Executors.newSingleThreadExecutor();
++    // Volatile session only. No account, screen text, URL, key, or exception data.
++    private static final java.util.ArrayDeque<String> events = new java.util.ArrayDeque<>();
++    private static boolean diagnostics;
++    private static long last;
++    static synchronized void consent(boolean on) {
++        if (on != diagnostics) { events.clear(); last = 0; }
++        diagnostics = on;
++    }
++    public static synchronized void trace(String code) {
++        if (!diagnostics || code == null || !code.matches("A(0[1-9]|1[0-6])|E0[1-4]")) return;
++        long now = System.nanoTime() / 1000000;
++        if (last > 0 && now-last > 300000) { events.clear(); last = 0; }
++        if (events.size() >= 20) events.removeFirst();
++        events.addLast(code + "." + (last == 0 ? 0 : Math.min(60000, now-last)));
++        last = now;
++    }
++    static synchronized String snapshot() {
++        if (!diagnostics || System.nanoTime()/1000000-last > 300000) return "";
++        StringBuilder text = new StringBuilder();
++        for (String event : events) { if (text.length() > 0) text.append(","); text.append(event); }
++        return text.toString();
++    }
++    private String frozenTrace = "";
++    private final CheckBox attach;
++    private final Activity host;
++    private final AtomicFile file;
++    private final EditText title, body;
++    private final TextView status;
++    private final Button save, remove;
++    private final AlertDialog dialog;
++    private String id, previousTitle, previousBody;
++
++    public static void add(Activity host, PopupMenu menu) {
++        menu.getMenu().add("Report an issue").setOnMenuItemClickListener(item -> { show(host); return true; });
++    }
++
++    public static Button menu(Activity host) {
++        Button trigger = new Button(host, null, android.R.attr.borderlessButtonStyle);
++        trigger.setText("⋮");
++        trigger.setTextSize(24);
++        trigger.setPadding(0,0,0,0);
++        trigger.setContentDescription("More options");
++        int width = Math.round(48 * host.getResources().getDisplayMetrics().density);
++        trigger.setMinWidth(width);
++        trigger.setMinimumWidth(width);
++        trigger.setMinHeight(width);
++        trigger.setMinimumHeight(width);
++        trigger.setFilterTouchesWhenObscured(true);
++        trigger.setOnClickListener(view -> {
++            PopupMenu popup = new PopupMenu(host, view, Gravity.END);
++            add(host, popup);
++            popup.show();
++        });
++        return trigger;
++    }
++
++    public static void show(Activity host) {
++        if (host.isFinishing() || host.isDestroyed()) return;
++        new IssueReport(host);
++    }
++
++    private IssueReport(Activity owner) {
++        host = owner;
++        file = new AtomicFile(new File(host.getNoBackupFilesDir(), ALIAS));
++        AlertDialog.Builder builder = new AlertDialog.Builder(host);
++        Context context = builder.getContext();
++        ScrollView scroll = new ScrollView(context);
++        LinearLayout form = new LinearLayout(context);
++        form.setOrientation(LinearLayout.VERTICAL);
++        int pad = Math.round(20 * context.getResources().getDisplayMetrics().density);
++        form.setPadding(pad,pad/2,pad,pad/2);
++        scroll.addView(form);
++        TextView note = new TextView(context);
++        note.setText("Only include what happened and what you expected. Omit personal details and secrets. " +
++            "Anyone who can open this app can read its saved draft.");
++        form.addView(note);
++        CheckBox optIn = new CheckBox(context);
++        optIn.setText("Remember the last 20 coded actions and errors for this session. No text or keys.");
++        optIn.setChecked(diagnostics);
++        form.addView(optIn);
++        attach = new CheckBox(context);
++        attach.setText("Include coded actions and timing in this report");
++        attach.setEnabled(false);
++        form.addView(attach);
++        optIn.setOnCheckedChangeListener((b, checked) -> {
++            consent(checked);
++            if (!checked) { attach.setChecked(false); frozenTrace = ""; }
++            attach.setEnabled(checked && !snapshot().isEmpty());
++        });
++        title = field(form, "Issue title", 200, false);
++        body = field(form, "What went wrong?", 4000, true);
++        status = new TextView(context);
++        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
++        status.setText("Opening draft…");
++        form.addView(status);
++        save = action(form,"Save draft", v -> persist());
++        remove = action(form,"Delete draft", v -> new AlertDialog.Builder(host)
++            .setMessage("Delete the saved issue and discard these edits?")
++            .setNegativeButton("Cancel",null).setPositiveButton("Delete",(d,i) -> delete()).show());
++        dialog = builder.setTitle("Report an issue").setView(scroll).setNegativeButton("Close",null).create();
++        dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
++        if (Build.VERSION.SDK_INT >= 26) scroll.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
++        if (Build.VERSION.SDK_INT >= 29) scroll.setImportantForContentCapture(View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS);
++        dialog.show();
++        enabled(false);
++        IO.execute(() -> {
++            try {
++                JSONObject draft = null;
++                try { draft = new JSONObject(decrypt(file.readFully())); }
++                catch (FileNotFoundException absent) { if (file.getBaseFile().exists()) throw absent; }
++                String prior = draft == null ? "" : draft.optString("trace", "");
++                String summary = draft == null ? "" : draft.getString("title");
++                String detail = draft == null ? "" : draft.getString("body");
++                id = draft == null ? UUID.randomUUID().toString() : UUID.fromString(draft.getString("operationId")).toString();
++                update(() -> {
++                    frozenTrace = prior;
++                    attach.setEnabled(!prior.isEmpty() || !snapshot().isEmpty());
++                    attach.setChecked(!prior.isEmpty());
++                    previousTitle = summary;
++                    previousBody = detail;
++                    title.setText(summary);
++                    body.setText(detail);
++                    enabled(true);
++                    status.setText((summary.isEmpty() && detail.isEmpty() ? "" : "Saved on this device. ") + "Draft only. Nothing is sent.");
++                });
++            } catch (Exception e) {
++                update(() -> { status.setText("Cannot read the draft. Close to keep it or delete it."); remove.setEnabled(true); });
++            }
++        });
++    }
++
++    private EditText field(LinearLayout parent, String label, int limit, boolean multi) {
++        EditText field = new EditText(parent.getContext());
++        field.setHint(label);
++        field.setSaveEnabled(false);
++        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS |
++            (multi ? InputType.TYPE_TEXT_FLAG_MULTI_LINE : 0));
++        field.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
++        field.setMinLines(multi ? 3 : 1);
++        field.setGravity(Gravity.TOP | Gravity.START);
++        field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(limit)});
++        parent.addView(field);
++        return field;
++    }
++
++    private Button action(LinearLayout form, String label, View.OnClickListener listener) {
++        Button button = new Button(form.getContext());
++        button.setText(label);
++        button.setAllCaps(false);
++        button.setFilterTouchesWhenObscured(true);
++        button.setOnClickListener(listener);
++        form.addView(button);
++        return button;
++    }
++
++    private void enabled(boolean ready) {
++        title.setEnabled(ready);
++        body.setEnabled(ready);
++        save.setEnabled(ready);
++        remove.setEnabled(ready);
++    }
++
++    private void update(Runnable action) {
++        host.runOnUiThread(() -> { if (dialog.isShowing() && !host.isDestroyed() && !host.isFinishing()) action.run(); });
++    }
++
++    private void delete() {
++        enabled(false);
++        IO.execute(() -> {
++            file.delete();
++            if (file.getBaseFile().exists()) {
++                update(() -> { status.setText("Could not delete the draft."); remove.setEnabled(true); });
++            } else update(dialog::dismiss);
++        });
++    }
++
++    static String operation(String id, String oldTitle, String oldBody, String title, String body) {
++        return title.equals(oldTitle) && body.equals(oldBody) ? id : UUID.randomUUID().toString();
++    }
++
++    private void persist() {
++        String summary = title.getText().toString().trim(), detail = body.getText().toString().trim();
++        enabled(false);
++        final String trail = attach.isChecked() ? (frozenTrace.isEmpty() ? snapshot() : frozenTrace) : "";
++        status.setText("Saving…");
++        IO.execute(() -> {
++            try {
++                String current = operation(id, previousTitle, previousBody, summary, detail);
++                if (!trail.equals(frozenTrace)) current = UUID.randomUUID().toString();
++                JSONObject packet = new JSONObject().put("format","local.issue.v1").put("operationId",current)
++                    .put("title",summary).put("body",detail).put("confidential",true);
++                if (!trail.isEmpty()) packet.put("trace", trail);
++                String json = packet.toString();
++                frozenTrace = trail;
++                write(json);
++                id = current;
++                previousTitle = summary;
++                previousBody = detail;
++                update(() -> {
++                    enabled(true);
++                    status.setText("Saved on this device. Nothing sent.");
++                });
++            } catch (Exception error) {
++                update(() -> { enabled(true); status.setText("Could not save. Keep the editor open and retry."); });
++            }
++        });
++    }
++
++    private static SecretKey key(boolean create) throws Exception {
++        KeyStore store = KeyStore.getInstance("AndroidKeyStore");
++        store.load(null);
++        if (!create || store.containsAlias(ALIAS)) return (SecretKey)store.getKey(ALIAS, null);
++        KeyGenerator generator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
++        generator.init(new KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
++            .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build());
++        return generator.generateKey();
++    }
++
++    private static String decrypt(byte[] bytes) throws Exception {
++        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
++        cipher.init(Cipher.DECRYPT_MODE, key(false), new GCMParameterSpec(128, bytes, 0, 12));
++        return new String(cipher.doFinal(bytes, 12, bytes.length-12), StandardCharsets.UTF_8);
++    }
++
++    private void write(String json) throws Exception {
++        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
++        cipher.init(Cipher.ENCRYPT_MODE,key(true));
++        byte[] sealed = cipher.doFinal(json.getBytes(StandardCharsets.UTF_8));
++        if (cipher.getIV().length != 12) throw new IOException();
++        FileOutputStream out = file.startWrite();
++        try {
++            out.write(cipher.getIV());
++            out.write(sealed);
++            file.finishWrite(out);
++        } catch (Exception e) {
++            file.failWrite(out);
++            throw e;
++        }
++    }
++}
 diff --git c/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt w/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt
 index 4998b5d..2c7fb7a 100644
 --- c/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt

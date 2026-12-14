@@ -35,7 +35,7 @@ fetch_verified "$cache/$name/model.tar.bz2" "$source_url/asr-models/sherpa-onnx-
 tar -xjf "$cache/$name/model.tar.bz2" -C "$cache/assets/voice" --strip-components=1 \
     sherpa-onnx-"$name"/{encoder.int8.onnx,decoder.int8.onnx,joiner.int8.onnx,tokens.txt}
 cd android
-export VERSION_NAME=1.0.7 VERSION_CODE=10
+export VERSION_NAME=1.0.9 VERSION_CODE=12
 ./gradlew --max-workers 4 :voiceinput-shared:testDebugUnitTest :testStableDebugUnitTest --tests "*CorrectionHistoryTest" --tests "*FieldInputTest"
 ./gradlew --max-workers 4 assembleStableRelease
 
@@ -57,4 +57,4 @@ if grep -qE 'assets/(tiny|small)_en_acft' <<< "$assets"; then
     echo "Unexpected offline voice model" >&2
     exit 1
 fi
-cp --remove-destination "$apk" ../Mr-Keyboard-1.0.7-arm64.apk
+cp --remove-destination "$apk" ../Mr-Keyboard-1.0.9-arm64.apk
