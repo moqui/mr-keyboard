@@ -36,12 +36,20 @@ Password and PIN fields disable dictation. Apps must identify their fields corre
 Use Java 21, Android SDK 35, NDK 28.2.13676358, CMake 3.22.1, Git LFS, curl, unzip and tar with bzip2.
 Set ANDROID_HOME to the SDK directory.
 Run `./build.sh` from this directory. The script restores the pinned fork from `android.patch` on a fresh checkout.
-The script writes `Mr-Keyboard-1.0.7-arm64.apk`. Keep the local signing key for updates.
+The script writes `Mr-Keyboard-1.0.15-arm64.apk`. Keep the local signing key for updates.
 After editing the fork, mark new files with `git -C android add -N <path>`.
 Refresh the patch with `git -C android diff --binary --ignore-submodules=dirty HEAD > android.patch`. Refresh layout edits with `git -C android/java/assets/layouts diff --binary HEAD > layouts.patch`.
 The Gradle build uses the local Android debug key unless release signing is configured.
 Run `./moq test mr-keyboard --nobuild --spec Input` from the framework root.
 The regression tests check the model archive digest, field types and correction history. See `hemp/test/Compose.xml` for phone review.
+
+## Sign an Android update
+
+Use a trusted copy of the previous release and the matching keystore on any authorized builder.
+Set `APK_KEYSTORE`, `APK_KEY_ALIAS` and `APK_STORE_PASSWORD_FILE`. Keep signing files outside the checkout.
+Set `APK_KEY_PASSWORD_FILE` only if the key uses a different password.
+Run `./sign-update.sh previous.apk candidate.apk update.apk`. The script checks the package, version, alignment and signing certificate.
+Run `test/sign-update.sh` with Java, OpenSSL and the Android SDK to test a matching update and three rejected updates.
 
 ## FUTO updates
 
