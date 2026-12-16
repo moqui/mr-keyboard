@@ -23,7 +23,7 @@ index baf96c9..af43cd7 100644
  
  The goal is to make a good modern keyboard that stays offline and doesn't spy on you. This keyboard is a fork of [LatinIME, The Android Open-Source Keyboard](https://android.googlesource.com/platform/packages/inputmethods/LatinIME), with significant changes made to it.
 diff --git c/build.gradle w/build.gradle
-index b569e2d..80fd702 100644
+index b569e2d..c14cc16 100644
 --- c/build.gradle
 +++ w/build.gradle
 @@ -84,12 +84,14 @@ final def translationsWithoutEngValues = { final String path ->
@@ -41,7 +41,22 @@ index b569e2d..80fd702 100644
                      var content = matcher.group(2)
  
                      content = content
-@@ -201,7 +203,11 @@ android {
+@@ -181,6 +183,14 @@ tasks.register('updateContributors') {
+ 
+ preBuild.dependsOn updateLocales
+ 
++def dictionaryDir = layout.buildDirectory.dir("dictionaryResources")
++tasks.register("prepareDictionaries", Sync) {
++    from "java/res-large"
++    exclude "**/*.gguf"
++    into dictionaryDir
++}
++preBuild.dependsOn "prepareDictionaries"
++
+ android {
+     namespace 'org.futo.inputmethod.latin'
+ 
+@@ -201,7 +211,11 @@ android {
          versionName getVersionName()
          versionCode getVersionCode()
  
@@ -54,7 +69,7 @@ index b569e2d..80fd702 100644
          testApplicationId 'org.futo.inputmethod.latin.tests'
          testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
          vectorDrawables.useSupportLibrary = false
-@@ -213,12 +219,6 @@ android {
+@@ -213,12 +227,6 @@ android {
          }
      }
  
@@ -67,7 +82,7 @@ index b569e2d..80fd702 100644
      final def keystorePropertiesFile = rootProject.file("keystore.properties")
      def releaseSigning = signingConfigs.debug
      if (keystorePropertiesFile.exists()) {
-@@ -270,6 +270,7 @@ android {
+@@ -270,6 +278,7 @@ android {
                  it.buildConfigField "String", "ACRA_PASSWORD", "\"\""
              }
  
@@ -75,7 +90,7 @@ index b569e2d..80fd702 100644
              //it.buildConfigField "String", "FUTOPAY_URL", "\"https://pay.futo.org/api/PaymentPortal?product=voiceinput&success=futo-keyboard%3a%2f%2flicense%2factivate\""
              it.buildConfigField "String", "FUTOPAY_URL", "\"https://pay2.futo.org/checkout/polar/futo-keyboard/futo-keyboard-voiceinput/checkout-ready?success=redirect-to-organization-page\""
              it.buildConfigField "String", "FUTOPAY_PRICE", "\"~\$6.99\""
-@@ -288,7 +289,7 @@ android {
+@@ -288,7 +297,7 @@ android {
              versionNameSuffix "-unstable"
  
              buildConfigField "boolean", "IS_PLAYSTORE_BUILD", "false"
@@ -84,7 +99,7 @@ index b569e2d..80fd702 100644
              buildConfigField "boolean", "UPDATE_CHECKING_NETWORK", "false"
              buildConfigField "String", "BRANCH", "\"${getBranch()}\""
              getIsDefault().set(true)
-@@ -299,7 +300,7 @@ android {
+@@ -299,7 +308,7 @@ android {
          stable {
              dimension "buildType"
              buildConfigField "boolean", "IS_PLAYSTORE_BUILD", "false"
@@ -93,7 +108,12 @@ index b569e2d..80fd702 100644
              buildConfigField "boolean", "UPDATE_CHECKING_NETWORK", "false"
              buildConfigField "String", "BRANCH", "\"${getBranch()}\""
  
-@@ -336,7 +337,7 @@ android {
+@@ -332,11 +341,11 @@ android {
+                     'java/res',
+                     translationsWithoutEngValues('translations/core'),
+                     translationsWithoutEngValues('translations/core-ign'),
+-                    'java/res-large'
++                    dictionaryDir.get().asFile
              ]
              java.srcDirs = ['common/src', 'java/src']
              manifest.srcFile 'java/AndroidManifest.xml'
@@ -102,17 +122,17 @@ index b569e2d..80fd702 100644
          }
  
          playstore {
-@@ -368,7 +369,8 @@ android {
+@@ -368,7 +377,8 @@ android {
      }
  
      aaptOptions {
 -        noCompress 'dict'
 +        noCompress 'dict', 'bin', 'onnx'
-+        ignoreAssetsPattern 'small_en_acft_q8_0.bin'
++        ignoreAssetsPattern 'small_en_acft_q8_0.bin:*.pte:*.onnx'
      }
  
      packagingOptions {
-@@ -402,6 +404,7 @@ android {
+@@ -402,6 +412,7 @@ android {
  }
  
  dependencies {
@@ -4386,28 +4406,67 @@ index 83bd4d4..1e3a882 100644
          final boolean deprecatedNoMicrophone = InputAttributes.inPrivateImeOptions(
                  null, NO_MICROPHONE_COMPAT, mEditorInfo);
 diff --git c/java/src/org/futo/inputmethod/latin/LatinIME.kt w/java/src/org/futo/inputmethod/latin/LatinIME.kt
-index 3e933a3..b99dd22 100644
+index 3e933a3..3c11192 100644
 --- c/java/src/org/futo/inputmethod/latin/LatinIME.kt
 +++ w/java/src/org/futo/inputmethod/latin/LatinIME.kt
-@@ -398,7 +398,8 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
-
+@@ -1,4 +1,5 @@
+ package org.futo.inputmethod.latin
++import org.moqui.models.ModelJob
+ 
+ import android.content.BroadcastReceiver
+ import android.content.Context
+@@ -385,6 +386,10 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+ 
+         UserBinaryDictionary.resetUserDictionariesRequiringRecreation()
+ 
++        ModelJob.onInstalled {
++            xlmInstall()
++        }
++        if (isDirectBootUnlocked) ModelJob.schedule(this)
+         CanThrowIfDebug = isDirectBootUnlocked
+ 
+         JniUtils.loadNativeLibrary()
+@@ -398,7 +403,8 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+ 
          Subtypes.addDefaultSubtypesIfNecessary(this)
-
+ 
 -        getSettingBlocking(THEME_KEY).let {
 +        var appliedTheme = getSettingBlocking(THEME_KEY)
 +        appliedTheme.let {
              val themeOption = getThemeOption(this, it).orDefault(this@LatinIME)
-
+ 
              activeThemeOption = themeOption
-@@ -413,6 +414,8 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
-
+@@ -413,6 +419,8 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+ 
          launchJob {
              getSettingFlow(THEME_KEY).collect {
 +                if (it == appliedTheme) return@collect
 +                appliedTheme = it
                  val themeOption = getThemeOption(this@LatinIME, it).orDefault(this@LatinIME)
-
+ 
                  activeThemeOption = themeOption
+@@ -514,6 +522,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+         unregisterReceiver(unlockReceiver)
+         stopJobs()
+         viewModelStore.clear()
++        ModelJob.onInstalled(null)
+         uixManager.onDestroy()
+         imeManager.onDestroy()
+         Settings.getInstance().settingsChangedListeners.clear()
+@@ -917,7 +926,13 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+         return super.getCurrentInputEditorInfo()
+     }
+ 
++    private fun xlmInstall() {
++        org.futo.inputmethod.latin.xlm.ModelPaths.installDefault(applicationContext)
++        lifecycleScope.launch { org.futo.inputmethod.latin.xlm.ModelPaths.signalReloadModels() }
++    }
++
+     private fun onDeviceUnlocked() {
++        ModelJob.schedule(this)
+         forceUnlockDatastore(this)
+ 
+         Log.i("LatinIME", "Device has been unlocked, reloading settings")
 diff --git c/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java w/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java
 new file mode 100644
 index 0000000..bad4876
@@ -5109,13 +5168,14 @@ index a87b442..c25e5bf 100644
                          left = this.size.width / 2.0f - icon.intrinsicSize.width / 2.0f,
                          top = this.size.height / 2.0f - icon.intrinsicSize.height / 2.0f
 diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt w/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
-index cec50c0..8dd4da2 100644
+index cec50c0..4f7b159 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
 +++ w/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
-@@ -1,10 +1,14 @@
+@@ -1,10 +1,15 @@
  package org.futo.inputmethod.latin.uix.settings
++import org.moqui.models.ModelJob
 +import org.moqui.mobile.IssueReport
-
+ 
  import android.app.Activity
  import android.content.Context
  import android.content.Context.INPUT_METHOD_SERVICE
@@ -5127,7 +5187,7 @@ index cec50c0..8dd4da2 100644
  import android.os.Bundle
  import android.provider.Settings
  import android.view.inputmethod.InputMethodManager
-@@ -21,16 +25,11 @@ import androidx.compose.runtime.MutableState
+@@ -21,16 +26,11 @@ import androidx.compose.runtime.MutableState
  import androidx.compose.runtime.mutableStateOf
  import androidx.compose.ui.Modifier
  import androidx.compose.ui.graphics.toArgb
@@ -5144,7 +5204,7 @@ index cec50c0..8dd4da2 100644
  import kotlinx.coroutines.delay
  import kotlinx.coroutines.launch
  import kotlinx.coroutines.withContext
-@@ -50,7 +49,6 @@ import org.futo.inputmethod.latin.uix.theme.UixThemeAuto
+@@ -50,7 +50,6 @@ import org.futo.inputmethod.latin.uix.theme.UixThemeAuto
  import org.futo.inputmethod.latin.uix.theme.getThemeOption
  import org.futo.inputmethod.latin.uix.theme.orDefault
  import org.futo.inputmethod.latin.xlm.ModelPaths
@@ -5152,10 +5212,10 @@ index cec50c0..8dd4da2 100644
  import org.futo.inputmethod.v2keyboard.LayoutManager
  import java.io.File
  import kotlin.math.sqrt
-@@ -69,14 +67,7 @@ private fun Context.isInputMethodEnabled(): Boolean {
+@@ -69,14 +68,7 @@ private fun Context.isInputMethodEnabled(): Boolean {
      return found
  }
-
+ 
 -private fun Context.isDefaultIMECurrent(): Boolean {
 -    val value = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
 -
@@ -5167,42 +5227,42 @@ index cec50c0..8dd4da2 100644
 +private fun Context.isDoublePackage(value: String): Boolean {
      val standalonePackage = "org.futo.inputmethod.latin"
      val playstorePackage = "org.futo.inputmethod.latin.playstore"
-
-@@ -102,7 +93,6 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+ 
+@@ -102,7 +94,6 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
      }
-
+ 
      companion object {
 -        private var pollJob: Job? = null
-
+ 
          @JvmStatic
          fun openToNavDest(context: Context, navDest: String?) {
-@@ -116,7 +106,6 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+@@ -116,7 +107,6 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
          }
      }
-
+ 
 -    @OptIn(DelicateCoroutinesApi::class)
      fun updateSystemState() {
          if(ATLCompat.IsATL) {
              this.inputMethodEnabled.value = true
-@@ -125,11 +114,12 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+@@ -125,11 +115,12 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
          }
-
+ 
          val inputMethodEnabled = isInputMethodEnabled()
 -        val inputMethodSelected = isDefaultIMECurrent()
 +        val current = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD).orEmpty()
 +        val inputMethodSelected = current.startsWith("$packageName/")
          this.inputMethodEnabled.value = inputMethodEnabled
          this.inputMethodSelected.value = inputMethodSelected
-
+ 
 -        this.doublePackage.value = this.doublePackage.value || isDoublePackage()
 +        this.doublePackage.value = this.doublePackage.value || isDoublePackage(current)
-
+ 
          if(!inputMethodEnabled) {
              wasImeEverDisabled = true
-@@ -148,20 +138,27 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+@@ -148,20 +139,27 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
              startActivity(intent)
          }
-
+ 
 -        if(!inputMethodEnabled || !inputMethodSelected) {
 -            if(pollJob == null || !pollJob!!.isActive) {
 -                pollJob = GlobalScope.launch {
@@ -5211,7 +5271,7 @@ index cec50c0..8dd4da2 100644
 -            }
 -        }
      }
-
+ 
 -    private suspend fun systemStatePoller() {
 -        while(!this.inputMethodEnabled.value || !this.inputMethodSelected.value) {
 -            delay(200)
@@ -5237,10 +5297,10 @@ index cec50c0..8dd4da2 100644
 +        contentResolver.unregisterContentObserver(imeChanges)
 +        super.onDestroy()
      }
-
+ 
      val navController = NavHostController(this).apply {
-@@ -198,6 +195,11 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
-
+@@ -198,6 +196,11 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+ 
      private fun handleIntent(intent: Intent) {
          val destination = intent.getStringExtra("navDest")
 +        if (destination == "issue-report") {
@@ -5251,10 +5311,16 @@ index cec50c0..8dd4da2 100644
          if(destination != null) {
              lifecycleScope.launch {
                  // The navigation graph has to initialize, and this can take some time.
-@@ -226,43 +228,34 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
-
+@@ -221,48 +224,40 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+ 
+     override fun onCreate(savedInstanceState: Bundle?) {
+         super.onCreate(savedInstanceState)
++        ModelJob.schedule(this)
+ 
+         LayoutManager.init(this)
+ 
          enableEdgeToEdge()
-
+ 
 -        lifecycleScope.launch {
 -            repeatOnLifecycle(Lifecycle.State.STARTED) {
 -                updateSystemState()
@@ -5316,11 +5382,11 @@ index cec50c0..8dd4da2 100644
 -
          intent?.let { handleIntent(it) }
      }
-
-@@ -272,18 +265,6 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
+ 
+@@ -272,18 +267,6 @@ class SettingsActivity : ComponentActivity(), DynamicThemeProviderOwner {
          handleIntent(intent)
      }
-
+ 
 -    override fun onResume() {
 -        super.onResume()
 -
@@ -5937,10 +6003,32 @@ index 85d8481..c99e0b6 100644
      }
  
 diff --git c/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt w/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt
-index 78f50d4..c8dcb8b 100644
+index 78f50d4..bc75302 100644
 --- c/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt
 +++ w/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt
-@@ -159,7 +159,7 @@ object ModelPaths {
+@@ -1,4 +1,5 @@
+ package org.futo.inputmethod.latin.xlm
++import org.moqui.models.ModelJob
+ 
+ import android.content.Context
+ import android.net.Uri
+@@ -8,7 +9,6 @@ import androidx.annotation.Keep
+ import androidx.datastore.preferences.core.stringSetPreferencesKey
+ import kotlinx.coroutines.flow.MutableSharedFlow
+ import org.futo.inputmethod.annotations.ExternallyReferenced
+-import org.futo.inputmethod.latin.R
+ import org.futo.inputmethod.latin.uix.SettingsKey
+ import org.futo.inputmethod.latin.uix.getSetting
+ import org.futo.inputmethod.latin.uix.setSetting
+@@ -17,7 +17,6 @@ import java.io.File
+ import java.io.FileOutputStream
+ 
+ 
+-val BASE_MODEL_RESOURCE = R.raw.ml4_q6_k
+ val BASE_MODEL_NAME = "ml4_q6_k"
+ val DEPRECATED_MODEL_NAME = "ml4_1_f16_meta_fixed"
+ 
+@@ -159,7 +158,7 @@ object ModelPaths {
          }
          if(unsupportedFeatures.isNotEmpty()) {
              file.delete()
@@ -5949,6 +6037,37 @@ index 78f50d4..c8dcb8b 100644
          }
  
          return file
+@@ -229,18 +228,19 @@ object ModelPaths {
+ 
+         val oldFile = File(directory, "$DEPRECATED_MODEL_NAME.gguf")
+         if(oldFile.isFile) oldFile.delete()
++    }
+ 
+-        val tgtFile = File(directory, "$BASE_MODEL_NAME.gguf")
+-        if(!tgtFile.isFile) {
+-            context.resources.openRawResource(BASE_MODEL_RESOURCE).use { inputStream ->
+-                FileOutputStream(tgtFile).use { outputStream ->
+-                    var read = 0
+-                    val bytes = ByteArray(1024)
+-                    while (inputStream.read(bytes).also { read = it } != -1) {
+-                        outputStream.write(bytes, 0, read)
+-                    }
+-                }
+-            }
++    // Only the background installer calls this. Preserve any personalized model.
++    fun installDefault(context: Context) {
++        val target = File(getModelDirectory(context), "$BASE_MODEL_NAME.gguf")
++        if (target.exists()) return
++        val source = File(ModelJob.path("transformer-models/$BASE_MODEL_NAME.gguf"))
++        val tmp = File.createTempFile("prediction", ".part", context.noBackupFilesDir)
++        try {
++            source.copyTo(tmp, overwrite = true)
++            if (!target.exists()) android.system.Os.link(tmp.absolutePath, target.absolutePath)
++        } finally {
++            tmp.delete()
+         }
+     }
+ 
 diff --git c/java/src/org/futo/inputmethod/v2keyboard/Keyboard.kt w/java/src/org/futo/inputmethod/v2keyboard/Keyboard.kt
 index 51eac53..8964dc7 100644
 --- c/java/src/org/futo/inputmethod/v2keyboard/Keyboard.kt
@@ -6570,10 +6689,16 @@ index fc8eb25..2f4837c 100644
      implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.4'
      implementation 'androidx.lifecycle:lifecycle-runtime:2.8.4'
 diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt
-index 22e130b..02d125f 100644
+index 22e130b..65bcbe8 100644
 --- c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt
 +++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt
-@@ -29,6 +29,8 @@ import kotlinx.coroutines.cancelAndJoin
+@@ -1,4 +1,5 @@
+ package org.futo.voiceinput.shared
++import org.moqui.models.ModelJob
+ 
+ import android.Manifest
+ import android.content.Context
+@@ -29,6 +30,8 @@ import kotlinx.coroutines.cancelAndJoin
  import kotlinx.coroutines.launch
  import kotlinx.coroutines.withContext
  import kotlinx.coroutines.yield
@@ -6582,7 +6707,7 @@ index 22e130b..02d125f 100644
  import org.futo.voiceinput.shared.ggml.InferenceCancelledException
  import org.futo.voiceinput.shared.ggml.InvalidModelException
  import org.futo.voiceinput.shared.types.AudioRecognizerListener
-@@ -99,7 +101,10 @@ class AudioRecognizer(
+@@ -99,7 +102,10 @@ class AudioRecognizer(
      private val listener: AudioRecognizerListener,
      private val settings: AudioRecognizerSettings
  ) {
@@ -6594,7 +6719,7 @@ index 22e130b..02d125f 100644
      private var recorder: AudioRecord? = null
  
      private val modelRunner = MultiModelRunner(modelManager)
-@@ -107,7 +112,7 @@ class AudioRecognizer(
+@@ -107,7 +113,7 @@ class AudioRecognizer(
      private val canExpandSpace = settings.recordingConfiguration.canExpandSpace
      private val useVAD = settings.recordingConfiguration.useVADAutoStop
  
@@ -6603,7 +6728,7 @@ index 22e130b..02d125f 100644
      private var recorderJob: Job? = null
      private var modelJob: Job? = null
      private var loadModelJob: Job? = null
-@@ -216,14 +221,16 @@ class AudioRecognizer(
+@@ -216,14 +222,16 @@ class AudioRecognizer(
      }
  
      fun reset() {
@@ -6622,7 +6747,19 @@ index 22e130b..02d125f 100644
  
          modelRunner.cancelAll()
  
-@@ -308,6 +315,32 @@ class AudioRecognizer(
+@@ -255,6 +263,11 @@ class AudioRecognizer(
+     }
+ 
+     fun start() {
++        if (!ModelJob.ready("voice/")) {
++            ModelJob.schedule(context)
++            listener.modelLoadingFailed()
++            return
++        }
+         listener.loading()
+ 
+         if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+@@ -308,6 +321,32 @@ class AudioRecognizer(
          return false
      }
  
@@ -6635,7 +6772,7 @@ index 22e130b..02d125f 100644
 +    private fun startStreaming(input: ReceiveChannel<FloatArray>) {
 +        loadModelJob = lifecycleScope.launch(Dispatchers.Default) {
 +            val text = try {
-+                transcribe(context.assets, input) { partial ->
++                transcribe(context, input) { partial ->
 +                    withContext(Dispatchers.Main) { listener.partialResult(partial) }
 +                }
 +            } catch (e: CancellationException) {
@@ -6655,7 +6792,7 @@ index 22e130b..02d125f 100644
      private suspend fun recordingJob(recorder: AudioRecord, vad: VadModel?) {
          var hasTalked = false
          var anyNoiseAtAll = false
-@@ -330,10 +363,12 @@ class AudioRecognizer(
+@@ -330,10 +369,12 @@ class AudioRecognizer(
          while (isRecording) {
              yield()
              val nRead = recorder.read(samples, 0, 1600, AudioRecord.READ_BLOCKING)
@@ -6671,7 +6808,7 @@ index 22e130b..02d125f 100644
  
              val hasNotTalkedRecently = hasTalked && (numConsecutiveNonSpeech > 66) && useVAD
              if (isRunningOutOfSpace || hasNotTalkedRecently) {
-@@ -374,11 +409,11 @@ class AudioRecognizer(
+@@ -374,11 +415,11 @@ class AudioRecognizer(
                  }
              }
  
@@ -6685,7 +6822,7 @@ index 22e130b..02d125f 100644
              if (!startSoundPassed) {
                  numConsecutiveSpeech = 0
                  numConsecutiveNonSpeech = 0
-@@ -396,7 +431,7 @@ class AudioRecognizer(
+@@ -396,7 +437,7 @@ class AudioRecognizer(
              }
  
              // Check if mic is blocked
@@ -6694,7 +6831,7 @@ index 22e130b..02d125f 100644
              if (!anyNoiseAtAll && canMicBeBlocked && blockCheckTimePassed) {
                  isMicBlocked = true
              }
-@@ -413,25 +448,25 @@ class AudioRecognizer(
+@@ -413,25 +454,25 @@ class AudioRecognizer(
  
              yield()
              withContext(Dispatchers.Main) {
@@ -6724,7 +6861,7 @@ index 22e130b..02d125f 100644
                  } else {
                      break
                  }
-@@ -498,6 +533,7 @@ class AudioRecognizer(
+@@ -498,6 +539,7 @@ class AudioRecognizer(
      }
  
      private fun startRecording() {
@@ -6732,7 +6869,7 @@ index 22e130b..02d125f 100644
          val device = try {
              createRecorderAndJob(settings.recordingConfiguration.preferBluetoothMic)
          } catch (e: SecurityException) {
-@@ -511,6 +547,10 @@ class AudioRecognizer(
+@@ -511,6 +553,10 @@ class AudioRecognizer(
  
          listener.recordingStarted(device)
  
@@ -6743,7 +6880,7 @@ index 22e130b..02d125f 100644
          loadModelJob = lifecycleScope.launch {
              withContext(Dispatchers.Default) {
                  try {
-@@ -534,10 +574,8 @@ class AudioRecognizer(
+@@ -534,10 +580,8 @@ class AudioRecognizer(
              listener.languageDetected(language)
          }
  
@@ -6756,7 +6893,7 @@ index 22e130b..02d125f 100644
      }
  
      private suspend fun runModel() {
-@@ -548,50 +586,50 @@ class AudioRecognizer(
+@@ -548,50 +592,50 @@ class AudioRecognizer(
              }
          }
  
@@ -6881,10 +7018,16 @@ index bb082ed..9819026 100644
  val MULTILINGUAL_MODELS: List<ModelLoader> = listOf(
      ModelDownloadable(
 diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
-index 5a973c6..c489c6e 100644
+index 5a973c6..62fc44c 100644
 --- c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
 +++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
-@@ -119,7 +119,9 @@ class RecognizerView(
+@@ -1,4 +1,5 @@
+ package org.futo.voiceinput.shared
++import org.moqui.models.ModelJob
+ 
+ import android.content.Context
+ import androidx.compose.foundation.clickable
+@@ -119,7 +120,9 @@ class RecognizerView(
                  InnerRecognize(
                      magnitude = magnitudeState,
                      state = statusState,
@@ -6895,7 +7038,17 @@ index 5a973c6..c489c6e 100644
                  )
              }
  
-@@ -178,9 +180,9 @@ class RecognizerView(
+@@ -142,7 +145,8 @@ class RecognizerView(
+                         indication = null,
+                         interactionSource = remember { MutableInteractionSource() })) {
+                     Text(
+-                        stringResource(R.string.model_load_error),
++                        if (ModelJob.ready("voice/")) stringResource(R.string.model_load_error)
++                        else "Voice typing · " + ModelJob.status("voice/"),
+                         modifier = Modifier
+                             .align(Alignment.Center)
+                             .padding(8.dp), textAlign = TextAlign.Center)
+@@ -178,9 +182,9 @@ class RecognizerView(
          }
  
          override fun partialResult(result: String) {
@@ -6906,7 +7059,7 @@ index 5a973c6..c489c6e 100644
                  currentViewState.value = CurrentView.PartialDecodingResult
              }
          }
-@@ -221,6 +223,7 @@ class RecognizerView(
+@@ -221,6 +225,7 @@ class RecognizerView(
  
          override fun recordingStarted(device: MicrophoneDeviceState) {
              updateMagnitude(0.0f, MagnitudeState.NOT_TALKED_YET)
@@ -6916,13 +7069,13 @@ index 5a973c6..c489c6e 100644
          }
 diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/StreamingVoice.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/StreamingVoice.kt
 new file mode 100644
-index 0000000..cf2c6c3
+index 0000000..41290b6
 --- /dev/null
 +++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/StreamingVoice.kt
 @@ -0,0 +1,59 @@
 +package org.futo.voiceinput.shared
 +
-+import android.content.res.AssetManager
++import org.moqui.models.ModelJob
 +import com.k2fsa.sherpa.onnx.OnlineModelConfig
 +import com.k2fsa.sherpa.onnx.OnlineRecognizer
 +import com.k2fsa.sherpa.onnx.OnlineRecognizerConfig
@@ -6932,18 +7085,18 @@ index 0000000..cf2c6c3
 +
 +// One decoder state per dictation. The microphone can keep recording during model startup.
 +internal suspend fun transcribe(
-+    assets: AssetManager?,
++    context: android.content.Context,
 +    frames: ReceiveChannel<FloatArray>,
 +    display: suspend (String) -> Unit
 +): String {
-+    val recognizer = OnlineRecognizer(assets, OnlineRecognizerConfig(
++    val recognizer = OnlineRecognizer(null, OnlineRecognizerConfig(
 +        modelConfig = OnlineModelConfig(
 +            transducer = OnlineTransducerModelConfig(
-+                encoder = "voice/encoder.int8.onnx",
-+                decoder = "voice/decoder.int8.onnx",
-+                joiner = "voice/joiner.int8.onnx"
++                encoder = ModelJob.path("voice/encoder.int8.onnx"),
++                decoder = ModelJob.path("voice/decoder.int8.onnx"),
++                joiner = ModelJob.path("voice/joiner.int8.onnx")
 +            ),
-+            tokens = "voice/tokens.txt",
++            tokens = ModelJob.tokens(context),
 +            numThreads = 2
 +        ),
 +        enableEndpoint = false
@@ -7225,9 +7378,10 @@ index 0623c13..5f348f0 100644
          items(actions, key = { it.name }) {
              ActionItem(it, Modifier.clickable {
                  manager!!.activateAction(it)
-diff --git a/java/AndroidManifest.xml b/java/AndroidManifest.xml
---- a/java/AndroidManifest.xml
-+++ b/java/AndroidManifest.xml
+diff --git c/java/AndroidManifest.xml w/java/AndroidManifest.xml
+index db1ed1a..d605825 100644
+--- c/java/AndroidManifest.xml
++++ w/java/AndroidManifest.xml
 @@ -16,6 +16,7 @@
  
  <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -7236,3 +7390,291 @@ diff --git a/java/AndroidManifest.xml b/java/AndroidManifest.xml
      <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
      <!--<uses-permission android:name="android.permission.READ_PROFILE"/>--> <!-- ? -->
      <uses-permission android:name="android.permission.READ_USER_DICTIONARY"/>
+@@ -33,7 +34,7 @@
+     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"
+         android:minSdkVersion="33" />
+ 
+-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
++    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ 
+     <application android:label="@string/english_ime_name"
+          android:icon="@mipmap/ic_launcher"
+@@ -44,6 +45,7 @@
+          android:enableOnBackInvokedCallback="true"
+          android:name=".CrashLoggingApplication">
+ 
++        <service android:name="org.moqui.models.ModelJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
+         <!-- Services -->
+         <service android:name=".LatinIME"
+              android:label="@string/english_ime_name"
+diff --git c/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt w/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
+index fd19225..e7564c5 100644
+--- c/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
++++ w/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
+@@ -1,4 +1,5 @@
+ package org.futo.inputmethod.latin
++import org.moqui.models.ModelJob
+ 
+ import android.content.Context
+ import android.util.Log
+@@ -275,7 +276,12 @@ class SwipeDecoderDictionary(val context: Context, val locale: Locale) : Diction
+             if(assetName.isEmpty()) return ""
+ 
+             val assets = context.assets
+-            val tmpDir = context.codeCacheDir
++            if (assetName.endsWith(".pte")) {
++                getFilePath(context, metadataFor(assetName))
++                return ModelJob.path(assetName)
++            }
++            val tmpDir = if (assetName.startsWith("futo-swipe/") && ModelJob.ready("futo-swipe/"))
++                File(ModelJob.path("")) else context.codeCacheDir
+             val modelFile = File(tmpDir, assetName)
+ 
+             if (modelFile.exists()) {
+@@ -292,10 +298,6 @@ class SwipeDecoderDictionary(val context: Context, val locale: Locale) : Diction
+ 
+             createdFiles.add(assetName)
+ 
+-            if(assetName.endsWith(".pte")) {
+-                // Ensure metadata is also present
+-                getFilePath(context, metadataFor(assetName))
+-            }
+ 
+             return modelFile.absolutePath
+         }
+@@ -392,6 +394,7 @@ class SwipeDecoderDictionary(val context: Context, val locale: Locale) : Diction
+         trieWeights: FloatArray
+     ): ArrayList<SuggestedWords.SuggestedWordInfo>? {
+         if(context.getSetting(LegacySwipeSetting) == true) return null
++        if (!ModelJob.ready("futo-swipe/")) return null
+ 
+         if(!composedData.mIsBatchMode && composedData.mInputPointers.pointerSize == 0 && composedData.mTypedWord.isEmpty()) {
+             return getPredictions(
+diff --git c/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java w/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java
+new file mode 100644
+index 0000000..8d776f3
+--- /dev/null
++++ w/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java
+@@ -0,0 +1,117 @@
++package org.moqui.models;
++
++import android.app.job.*;
++import android.content.*;
++import android.os.*;
++import java.io.*;
++import java.util.concurrent.*;
++import java.util.concurrent.atomic.AtomicBoolean;
++
++/** One durable, unmetered download job per installation. */
++public final class ModelJob extends JobService {
++    private static final int ID = 71045;
++    private static final ExecutorService IO = Executors.newSingleThreadExecutor();
++    private static volatile ModelStore store;
++    private static volatile Runnable installed;
++    private AtomicBoolean stopped;
++
++    public static void onInstalled(Runnable listener) { installed = listener; }
++
++    private static synchronized ModelStore open(Context c) throws IOException {
++        if (store == null) store = new ModelStore(new File(c.getNoBackupFilesDir(), "models-v1"),
++                c.getAssets().open("models.txt"));
++        return store;
++    }
++
++    public static boolean ready(String prefix) {
++        ModelStore current = store;
++        return current != null && current.ready(prefix);
++    }
++
++    public static String status(String prefix) {
++        ModelStore current = store;
++        if (current == null) return "Preparing offline files…";
++        long saved = 0, total = 0;
++        for (ModelStore.Entry entry : current.models) {
++            if (!entry.path.startsWith(prefix)) continue;
++            total += entry.size;
++            saved += entry.ready() ? entry.size : new File(entry.file.getPath() + ".part").length();
++        }
++        if (current.ready(prefix)) return "Ready offline";
++        if (current.root.exists() && current.root.getUsableSpace() < total - saved + 16777216L)
++            return "Free storage to finish setup";
++        if (saved >= total) return "Checking downloads…";
++        return (saved / 1000000) + " of " + ((total + 999999) / 1000000) + " MB · Automatic on unmetered Wi-Fi";
++    }
++
++    public static String path(String name) { return new File(store.root, name).getAbsolutePath(); }
++
++    public static synchronized String tokens(Context context) throws IOException {
++        File file = new File(store.root, "voice/tokens.txt");
++        if (!file.exists()) {
++            File tmp = new File(store.root, "voice/tokens.tmp");
++            try (InputStream in = context.getAssets().open("voice/tokens.txt");
++                 OutputStream out = new FileOutputStream(tmp)) {
++                byte[] buf = new byte[8192];
++                for (int n; (n = in.read(buf)) != -1;) out.write(buf, 0, n);
++            }
++            if (!tmp.renameTo(file)) throw new IOException("Cannot install vocabulary");
++        }
++        return file.getAbsolutePath();
++    }
++
++    public static void schedule(Context context) {
++        Context app = context.getApplicationContext();
++        IO.execute(() -> {
++            try {
++                if (!app.getSystemService(UserManager.class).isUserUnlocked()) return;
++                ModelStore current = open(app);
++                Runnable callback = installed;
++                if (current.ready("transformer-models/") && callback != null) callback.run();
++                if (current.ready("")) return;
++                JobScheduler scheduler = app.getSystemService(JobScheduler.class);
++                if (scheduler.getPendingJob(ID) == null) {
++                    scheduler.schedule(new JobInfo.Builder(ID, new ComponentName(app, ModelJob.class))
++                            .setRequiredNetworkType(JobInfo.NETWORK_TYPE_UNMETERED)
++                            .setPersisted(true).build());
++                }
++            } catch (IOException | RuntimeException e) { android.util.Log.w("Models", "Cannot queue model setup", e); }
++        });
++    }
++
++    @Override public boolean onStartJob(JobParameters params) {
++        AtomicBoolean cancel = new AtomicBoolean();
++        stopped = cancel;
++        IO.execute(() -> {
++            boolean retry = false;
++            try {
++                ModelStore current = open(this);
++                for (ModelStore.Entry entry : current.models) {
++                    if (cancel.get()) return;
++                    if (entry.ready()) continue;
++                    try {
++                        current.install(entry, cancel);
++                        Runnable callback = installed;
++                        if (entry.path.endsWith(".gguf") && callback != null) callback.run();
++                    } catch (IOException e) {
++                        retry = true;
++                        android.util.Log.w("Models", "Will retry " + entry.path, e);
++                    }
++                }
++            } catch (IOException | RuntimeException e) {
++                retry = true;
++                android.util.Log.w("Models", "Setup interrupted", e);
++            }
++            final boolean again = retry;
++            new Handler(Looper.getMainLooper()).post(() -> {
++                if (!cancel.get()) jobFinished(params, again);
++            });
++        });
++        return true;
++    }
++
++    @Override public boolean onStopJob(JobParameters params) {
++        stopped.set(true);
++        return true;
++    }
++}
+diff --git c/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java w/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java
+new file mode 100644
+index 0000000..e9b6d38
+--- /dev/null
++++ w/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java
+@@ -0,0 +1,99 @@
++package org.moqui.models;
++
++import java.io.*;
++import java.net.*;
++import java.security.*;
++import java.util.*;
++import java.util.concurrent.atomic.AtomicBoolean;
++
++/** Only complete, verified files are visible to inference. */
++public final class ModelStore {
++    final File root;
++    final String base;
++    final List<Entry> models = new ArrayList<>();
++
++    static final class Entry {
++        final File file;
++        final String path, sha;
++        final long size;
++        Entry(File root, String line) {
++            String[] fields = line.split(" ");
++            sha = fields[0];
++            size = Long.parseLong(fields[1]);
++            path = fields[2];
++            file = new File(root, path);
++        }
++        boolean ready() { return file.isFile() && file.length() == size; }
++    }
++
++    public ModelStore(File root, InputStream manifest) throws IOException {
++        this.root = root;
++        try (BufferedReader reader = new BufferedReader(new InputStreamReader(manifest, "UTF-8"))) {
++            base = reader.readLine();
++            for (String line; (line = reader.readLine()) != null;) models.add(new Entry(root, line));
++        }
++    }
++
++    boolean ready(String prefix) {
++        boolean found = false;
++        for (Entry entry : models) if (entry.path.startsWith(prefix)) {
++            if (!entry.ready()) return false;
++            found = true;
++        }
++        return found;
++    }
++
++    static String digest(File file) throws IOException {
++        MessageDigest d;
++        try { d = MessageDigest.getInstance("SHA-256"); }
++        catch (GeneralSecurityException e) { throw new AssertionError(e); }
++        byte[] buf = new byte[131072];
++        try (InputStream in = new FileInputStream(file)) {
++            for (int n; (n = in.read(buf)) != -1;) d.update(buf, 0, n);
++        }
++        StringBuilder hex = new StringBuilder();
++        for (byte b : d.digest()) hex.append(String.format(Locale.ROOT, "%02x", b));
++        return hex.toString();
++    }
++
++    void install(Entry entry, AtomicBoolean stopped) throws IOException {
++        if (entry.ready()) return;
++        File target = entry.file;
++        File dir = target.getParentFile();
++        if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("Model directory unavailable");
++        File part = new File(dir, target.getName() + ".part");
++        if (part.length() > entry.size && !part.delete()) throw new IOException("Invalid partial file");
++        long offset = part.length();
++        if (offset < entry.size) {
++            if (dir.getUsableSpace() < entry.size - offset + 16777216L) throw new IOException("Insufficient storage");
++            URL url = new URL(base + entry.path.replace('/', '-'));
++            HttpURLConnection c = (HttpURLConnection) url.openConnection();
++            try {
++                c.setConnectTimeout(15000);
++                c.setReadTimeout(30000);
++                c.setRequestProperty("Accept-Encoding", "identity");
++                if (offset > 0) c.setRequestProperty("Range", "bytes=" + offset + "-");
++                int code = c.getResponseCode();
++                if (code == 200) offset = 0;
++                else if (code != 206 || !("bytes " + offset + "-" + (entry.size - 1) + "/" + entry.size)
++                        .equals(c.getHeaderField("Content-Range"))) throw new IOException("Invalid model response " + code);
++                try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(part, offset > 0)) {
++                    byte[] buf = new byte[131072];
++                    for (int n; (n = in.read(buf)) != -1;) {
++                        if (stopped.get()) throw new InterruptedIOException();
++                        offset += n;
++                        if (offset > entry.size) throw new IOException("Oversize model");
++                        out.write(buf, 0, n);
++                    }
++                    out.getFD().sync();
++                }
++            } finally { c.disconnect(); }
++        }
++        if (part.length() != entry.size) throw new EOFException("Incomplete model");
++        if (!entry.sha.equals(digest(part))) {
++            part.delete();
++            throw new IOException("Model checksum mismatch");
++        }
++        if (!part.renameTo(target)) throw new IOException("Cannot install model");
++    }
++}
