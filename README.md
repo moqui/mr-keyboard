@@ -1,7 +1,11 @@
 # Mr. Keyboard and Mr. Voice
 
 Mr. Keyboard and Mr. Voice share one Android app. They use the FUTO keyboard core and a streaming English recognizer.
-The app runs offline. The MR Moqui component supplies build defaults and a service to check the model digest.
+Basic typing works offline from first launch. Android downloads swipe, prediction and dictation models automatically on an unmetered connection.
+Allow about 701 MB for downloads and 31 MB for a working prediction model. The keyboard keeps existing personalized predictions.
+The installer verifies the [model files](models.txt) before use. Interrupted transfers resume. Saved files survive updates and work offline.
+Clearing app storage removes the models. No typed text or recordings go into model requests.
+ The MR Moqui component supplies build defaults and a service to check the model digest.
 The phone does not need a server. Changing server settings does not change an installed APK.
 
 ## Install
@@ -53,3 +57,5 @@ This unofficial, modified FUTO Keyboard fork retains FUTO payment features and n
 See [FUTO's license](FUTO-LICENSE.md), [notices](FUTO-NOTICE) and the [streaming voice runtime and models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models).
 
 See [voice attribution](Notice.txt) and the [NVIDIA Open Model License](NVIDIA-License.pdf).
+
+Run `test/models.sh` with a JDK to check download recovery, checksum rejection and offline reuse.
