@@ -15,6 +15,11 @@ Open Mr. Keyboard. Enable it in Android settings, return to the app, then select
 Use the four-square button to open the tools grid. Tap a suggestion to insert it.
 Open settings to search, change languages, adjust text correction or try the keyboard.
 Choose English. Tap the microphone and grant microphone access.
+If setup is incomplete, leave the keyboard open on unmetered Wi-Fi. Tap the progress message to retry.
+Earlier installers stored the models in the APK. Updating replaces that APK. The app restores matching saved files first.
+It downloads missing files and resumes partial downloads. Keep app data intact.
+Tap **Voice ready** to start dictation. Finishing a download does not start the microphone.
+
 Speak, pause as needed, then tap Stop Recording. Cancel discards the draft. Back keeps it.
 The microphone feeds one Nemotron Speech stream as you speak. Each change appears above Stop and in compatible editors.
 Stop drains the microphone and finishes that stream. It never replays the recording.
@@ -36,7 +41,7 @@ Password and PIN fields disable dictation. Apps must identify their fields corre
 Use Java 21, Android SDK 35, NDK 28.2.13676358, CMake 3.22.1, Git LFS, curl, unzip and tar with bzip2.
 Set ANDROID_HOME to the SDK directory.
 Run `./build.sh` from this directory. The script restores the pinned fork from `android.patch` on a fresh checkout.
-The script writes `Mr-Keyboard-1.0.15-arm64.apk`. Keep the local signing key for updates.
+The script writes `Mr-Keyboard-1.0.17-arm64.apk`. Keep the local signing key for updates.
 After editing the fork, mark new files with `git -C android add -N <path>`.
 Refresh the patch with `git -C android diff --binary --ignore-submodules=dirty HEAD > android.patch`. Refresh layout edits with `git -C android/java/assets/layouts diff --binary HEAD > layouts.patch`.
 The Gradle build uses the local Android debug key unless release signing is configured.
