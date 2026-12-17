@@ -4416,10 +4416,10 @@ index fd19225..e7564c5 100644
              return getPredictions(
 diff --git c/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java w/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java
 new file mode 100644
-index 0000000..6ef1ec3
+index 0000000..049656c
 --- /dev/null
 +++ w/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java
-@@ -0,0 +1,28 @@
+@@ -0,0 +1,30 @@
 +package org.futo.inputmethod.latin.inputlogic;
 +
 +import java.math.BigInteger;
@@ -4427,6 +4427,7 @@ index 0000000..6ef1ec3
 +import java.security.MessageDigest;
 +import java.security.NoSuchAlgorithmException;
 +import java.util.Locale;
++import java.text.Normalizer;
 +
 +final class CorrectionHistory {
 +    static String spelling(Locale locale, String typed) {
@@ -4441,6 +4442,7 @@ index 0000000..6ef1ec3
 +        String pair = locale.toLanguageTag() + "\n" + typed.toLowerCase(locale) + "\n"
 +                + replacement.toLowerCase(locale);
 +        try {
++            pair = Normalizer.normalize(pair, Normalizer.Form.NFC);
 +            byte[] digest = MessageDigest.getInstance("SHA-256").digest(pair.getBytes(StandardCharsets.UTF_8));
 +            return new BigInteger(1, digest).toString(16);
 +        } catch (NoSuchAlgorithmException e) {
@@ -4636,7 +4638,7 @@ index 1572fa8..5bd4089 100644
  
  data class DialogRequestItem(
 diff --git c/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt w/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
-index 26f52ad..766d80b 100644
+index 26f52ad..b7eca23 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
 +++ w/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
 @@ -72,7 +72,6 @@ import androidx.compose.ui.draw.rotate
@@ -4797,7 +4799,7 @@ index 26f52ad..766d80b 100644
                          suggestionsExpansion,
                          keyboardHeight,
                          lazyListState,
-@@ -1818,4 +1809,27 @@ fun PreviewActionBarLoadingDynamicDark() {
+@@ -1818,4 +1809,35 @@ fun PreviewActionBarLoadingDynamicDark() {
  @Preview
  fun PreviewExpandedActionBarDynamicDark() {
      PreviewExpandedActionBar(DynamicDarkTheme)
@@ -4807,25 +4809,33 @@ index 26f52ad..766d80b 100644
 +// Only the locale-specific digest lives here. Neither the editor nor its text is retained.
 +object CorrectionOffer {
 +    val pending = androidx.compose.runtime.mutableStateOf<String?>(null)
-+    @JvmStatic fun offer(key: String?) { pending.value=key }
-+    fun clear() { pending.value=null }
++    val justKept = androidx.compose.runtime.mutableStateOf(false)
++    @JvmStatic fun offer(key: String?) { justKept.value=false; pending.value=key }
++    fun clear() { pending.value=null; justKept.value=false }
 +}
 +
 +@Composable
 +private fun KeepSpelling() {
 +    val key = CorrectionOffer.pending.value ?: return
 +    val context = LocalContext.current
-+    androidx.compose.runtime.LaunchedEffect(key) {
++    val kept = CorrectionOffer.justKept.value
++    androidx.compose.runtime.LaunchedEffect(key, kept) {
 +        kotlinx.coroutines.delay(8000)
 +        if (CorrectionOffer.pending.value == key) CorrectionOffer.clear()
 +    }
 +    androidx.compose.material3.TextButton(onClick = {
 +        if (CorrectionOffer.pending.value == key &&
 +            context.getSystemService(android.os.UserManager::class.java).isUserUnlocked) {
-+            context.getSharedPreferences("rejected_corrections",0).edit().putLong(key,System.currentTimeMillis()).apply()
-+            CorrectionOffer.clear()
++            val prefs=context.getSharedPreferences("rejected_corrections",0)
++            if (kept) {
++                prefs.edit().remove(key).apply()
++                CorrectionOffer.clear()
++            } else if (!prefs.contains(key)) {
++                prefs.edit().putLong(key,System.currentTimeMillis()).apply()
++                CorrectionOffer.justKept.value=true
++            } else CorrectionOffer.clear()
 +        }
-+    }) { androidx.compose.material3.Text("Keep spelling") }
++    }) { androidx.compose.material3.Text(if(kept) "Spelling saved · Undo" else "Keep spelling") }
 +}
 diff --git c/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt w/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt
 index 6af2ba2..bb1f5f3 100644
@@ -5957,10 +5967,10 @@ index 27c44e3..4ae3819 100644
  
 diff --git c/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt w/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt
 new file mode 100644
-index 0000000..77ea666
+index 0000000..edb8248
 --- /dev/null
 +++ w/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt
-@@ -0,0 +1,59 @@
+@@ -0,0 +1,66 @@
 +package org.futo.inputmethod.latin.uix.utils
 +
 +import android.text.InputType.*
@@ -5996,6 +6006,13 @@ index 0000000..77ea666
 +            var i = 0
 +            while (i < words.size) {
 +                val word = words[i++]
++                if (kind == TYPE_CLASS_PHONE && (word == "double" || word == "triple")) {
++                    val next = words.getOrNull(i++) ?: return ""
++                    val digit = numbers[next] ?: (if (next == "oh") 0 else next.singleOrNull()?.digitToIntOrNull())
++                    if (digit == null || digit !in 0..9) return ""
++                    append(digit.toString().repeat(if (word == "double") 2 else 3))
++                    continue
++                }
 +                val ten = tens[word]
 +                if (ten == null) {
 +                    append(numbers[word]?.toString() ?: symbols[word] ?: word)
@@ -6174,10 +6191,10 @@ index 91265b4..7bd0f02 100644
          return mainLayout.subKeyboards[element.kind]?.let {
 diff --git c/java/src/org/moqui/mobile/IssueReport.java w/java/src/org/moqui/mobile/IssueReport.java
 new file mode 100644
-index 0000000..d7675bf
+index 0000000..57b611e
 --- /dev/null
 +++ w/java/src/org/moqui/mobile/IssueReport.java
-@@ -0,0 +1,728 @@
+@@ -0,0 +1,732 @@
 +// This software is in the public domain under CC0 1.0 Universal plus a Grant of Patent License.
 +package org.moqui.mobile;
 +
@@ -6677,7 +6694,11 @@ index 0000000..d7675bf
 +                    if (buffer.size()+n > 2048) return false;
 +                    buffer.write(block,0,n);
 +                }
-+                JSONObject receipt = new JSONObject(buffer.toString("UTF-8"));
++                String text = buffer.toString("UTF-8");
++                if (text.indexOf(0) >= 0) return false;
++                org.json.JSONTokener reader = new org.json.JSONTokener(text);
++                JSONObject receipt = new JSONObject(reader);
++                if (reader.nextClean() != 0) return false;
 +                return Boolean.TRUE.equals(receipt.opt("accepted")) && id.equals(receipt.opt("operationId"));
 +            }
 +        } catch (Exception unavailable) { return false; }
@@ -6956,10 +6977,10 @@ index a711254..730c1cd 100644
 +-keep class com.k2fsa.sherpa.onnx.** { *; }
 diff --git c/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java w/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java
 new file mode 100644
-index 0000000..1c29e00
+index 0000000..14a0f74
 --- /dev/null
 +++ w/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,58 @@
 +package org.futo.inputmethod.latin.inputlogic;
 +
 +import java.util.Locale;
@@ -6968,6 +6989,24 @@ index 0000000..1c29e00
 +import static org.junit.Assert.*;
 +
 +public class CorrectionHistoryTest {
++    @Test public void aNewCorrectionClearsThePreviousUndoOffer() {
++        org.futo.inputmethod.latin.uix.CorrectionOffer offer=org.futo.inputmethod.latin.uix.CorrectionOffer.INSTANCE;
++        try {
++            org.futo.inputmethod.latin.uix.CorrectionOffer.offer("literal:one");
++            offer.getJustKept().setValue(true);
++            org.futo.inputmethod.latin.uix.CorrectionOffer.offer("literal:two");
++            assertFalse(offer.getJustKept().getValue());
++            assertEquals("literal:two",offer.getPending().getValue());
++        } finally { offer.clear(); }
++        assertNull(offer.getPending().getValue());
++    }
++
++    @Test public void accentsSurviveDifferentEditorEncodings() {
++        assertEquals(CorrectionHistory.spelling(Locale.US,"José"),
++                CorrectionHistory.spelling(Locale.US,"Jose\u0301"));
++        assertNotEquals(CorrectionHistory.spelling(Locale.US,"Jose"),
++                CorrectionHistory.spelling(Locale.US,"José"));
++    }
 +    @Test public void protectedSpellingHasItsOwnLanguageScopedKey() {
 +        String keep=CorrectionHistory.spelling(Locale.US,"Lehi");
 +        assertEquals(keep,CorrectionHistory.spelling(Locale.US,"lehi"));
@@ -7002,10 +7041,10 @@ index 0000000..1c29e00
 +}
 diff --git c/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt w/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt
 new file mode 100644
-index 0000000..8daba60
+index 0000000..1877572
 --- /dev/null
 +++ w/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt
-@@ -0,0 +1,69 @@
+@@ -0,0 +1,77 @@
 +package org.futo.inputmethod.latin.uix.utils
 +
 +import android.text.InputType.*
@@ -7062,6 +7101,14 @@ index 0000000..8daba60
 +        assertFalse("." in keys(0))
 +        assertTrue("-" in keys(TYPE_NUMBER_FLAG_SIGNED))
 +        assertTrue("." in keys(TYPE_NUMBER_FLAG_DECIMAL))
++    }
++
++    @Test fun repeatedPhoneDigits() {
++        assertEquals("+15550100", FieldInput.format(TYPE_CLASS_PHONE, "plus one triple five oh one double zero"))
++        assertEquals("77000", FieldInput.format(TYPE_CLASS_PHONE, "double 7 triple oh"))
++        assertEquals("", FieldInput.format(TYPE_CLASS_PHONE, "one double"))
++        assertEquals("", FieldInput.format(TYPE_CLASS_PHONE, "double twelve"))
++        assertNull(FieldInput.format(TYPE_CLASS_TEXT, "double five"))
 +    }
 +
 +    @Test fun protectedFieldsRejectDictation() {
