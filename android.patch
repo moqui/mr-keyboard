@@ -7378,7 +7378,7 @@ index bb082ed..9819026 100644
  val MULTILINGUAL_MODELS: List<ModelLoader> = listOf(
      ModelDownloadable(
 diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
-index 5a973c6..1b1faad 100644
+index 5a973c6..2801162 100644
 --- c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
 +++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
 @@ -1,4 +1,5 @@
@@ -7414,7 +7414,7 @@ index 5a973c6..1b1faad 100644
                  )
              }
  
-@@ -130,19 +135,28 @@ class RecognizerView(
+@@ -130,19 +135,31 @@ class RecognizerView(
              }
  
              CurrentView.ModelError -> {
@@ -7432,6 +7432,7 @@ index 5a973c6..1b1faad 100644
                          onClick = {
 -                            listener.openSettings()
 +                            if (ModelJob.ready("voice/")) { failed.value = false; recognizer.start() }
++                            else if (ModelJob.offerDownload() && status.value.contains("Waiting for unmetered")) ModelJob.downloadOnce(context)
 +                            else ModelJob.request(context)
                          },
                          role = null,
@@ -7441,11 +7442,13 @@ index 5a973c6..1b1faad 100644
 -                        stringResource(R.string.model_load_error),
 +                        if (failed.value) "Could not start voice · Tap to retry"
 +                        else if (status.value == "Ready offline") "Voice ready · Tap to dictate"
++                        else if (status.value.contains("Waiting for unmetered"))
++                            status.value + "\n\nTap to download voice now · Up to 662 MB · May use mobile data"
 +                        else "Voice typing · " + status.value,
                          modifier = Modifier
                              .align(Alignment.Center)
                              .padding(8.dp), textAlign = TextAlign.Center)
-@@ -173,14 +187,14 @@ class RecognizerView(
+@@ -173,14 +190,14 @@ class RecognizerView(
          }
  
          override fun modelLoadingFailed() {
@@ -7462,7 +7465,7 @@ index 5a973c6..1b1faad 100644
                  currentViewState.value = CurrentView.PartialDecodingResult
              }
          }
-@@ -221,6 +235,7 @@ class RecognizerView(
+@@ -221,6 +238,7 @@ class RecognizerView(
  
          override fun recordingStarted(device: MicrophoneDeviceState) {
              updateMagnitude(0.0f, MagnitudeState.NOT_TALKED_YET)
@@ -7470,7 +7473,7 @@ index 5a973c6..1b1faad 100644
              currentDeviceState.value = device
              listener.recordingStarted(device)
          }
-@@ -254,6 +269,11 @@ class RecognizerView(
+@@ -254,6 +272,11 @@ class RecognizerView(
      }
  
      fun start() {
@@ -7726,10 +7729,10 @@ index a0fc917..a12d95d 100644
                      callback.partialResult(it)
 diff --git c/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java w/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java
 new file mode 100644
-index 0000000..178fa47
+index 0000000..86b798a
 --- /dev/null
 +++ w/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java
-@@ -0,0 +1,190 @@
+@@ -0,0 +1,222 @@
 +package org.moqui.models;
 +
 +import android.app.job.*;
@@ -7749,9 +7752,30 @@ index 0000000..178fa47
 +    private AtomicBoolean stopped;
 +    private static final AtomicBoolean requested = new AtomicBoolean();
 +    private static final CopyOnWriteArraySet<Runnable> observers = new CopyOnWriteArraySet<>();
-+    private static volatile String message = "Waiting for unmetered Wi-Fi";
++    private static volatile String message = "Checking saved files";
 +    private static volatile java.util.function.Consumer<String> diagnostic;
 +    private static boolean recovered;
++    private static final AtomicBoolean manual = new AtomicBoolean();
++    private static volatile boolean allowOnce;
++    public static boolean offerDownload() { return allowOnce; }
++    private static void waiting() {
++        allowOnce=true;
++        state("Waiting for unmetered Wi-Fi");
++    }
++    // One explicit request. Never save a metered preference or change the scheduled job.
++    public static void downloadOnce(Context context) {
++        if (!allowOnce || !manual.compareAndSet(false,true)) return;
++        Context app=context.getApplicationContext();
++        allowOnce=false;
++        state("Connecting…");
++        IO.execute(() -> {
++            try {
++                if (!app.getSystemService(UserManager.class).isUserUnlocked()) { state("Unlock the phone first"); return; }
++                transfer(app,prepare(app),new AtomicBoolean(),true);
++            } catch (Exception e) { state("Setup interrupted · Tap to retry"); trace("E03"); }
++            finally { manual.set(false); }
++        });
++    }
 +
 +    public static void diagnostics(java.util.function.Consumer<String> value) { diagnostic = value; }
 +    private static void trace(String code) {
@@ -7793,31 +7817,36 @@ index 0000000..178fa47
 +            try {
 +                if (!app.getSystemService(UserManager.class).isUserUnlocked()) { state("Unlock the phone first"); return; }
 +                ModelStore current=prepare(app);
-+                if (!current.ready("")) transfer(app,current,new AtomicBoolean());
++                if (!current.ready("")) transfer(app,current,new AtomicBoolean(),false);
 +                changed();
 +            } catch (Exception e) { state("Setup interrupted · Tap to retry"); trace("E03"); }
 +            finally { requested.set(false); }
 +        });
 +    }
-+    private static boolean transfer(Context app, ModelStore current, AtomicBoolean cancel) {
++    private static boolean transfer(Context app, ModelStore current, AtomicBoolean cancel, boolean once) {
++        allowOnce=false;
++        if (app.checkSelfPermission(android.Manifest.permission.INTERNET) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
++            state("Allow Network in Android app permissions · Tap to retry");
++            return true;
++        }
 +        boolean retry=false;
 +        String error=null;
-+        for (ModelStore.Entry entry:current.models) {
++        for (ModelStore.Entry entry:current.order(once)) {
 +            if (cancel.get()) return true;
 +            if (entry.ready()) continue;
-+            if (!unmetered(app)) { state("Waiting for unmetered Wi-Fi · Tap to retry"); return true; }
++            if (!once && !unmetered(app)) { waiting(); return true; }
 +            state(entry.path.startsWith("voice/") ? "Downloading voice" : "Restoring typing models");
 +            trace("A13");
 +            try {
 +                current.install(entry,cancel,() -> {
-+                    if (!unmetered(app)) throw new CancellationException();
++                    if (!once && !unmetered(app)) throw new CancellationException();
 +                    changed();
 +                });
 +                if (entry.path.endsWith(".gguf")) installed(current);
 +                trace("W01");
 +                changed();
 +            } catch (CancellationException e) {
-+                state("Waiting for unmetered Wi-Fi · Tap to retry"); return true;
++                waiting(); return true;
 +            } catch (IOException e) {
 +                retry=true;
 +                String why=e.getMessage();
@@ -7825,7 +7854,12 @@ index 0000000..178fa47
 +                    "Model checksum mismatch".equals(why) ? "Verification failed" :
 +                    why!=null && why.startsWith("Invalid model response ") ? why :
 +                    "Download interrupted";
++                if (e instanceof java.net.UnknownHostException) error="Cannot reach GitHub · Check Network permission and DNS";
++                else if (e instanceof java.net.SocketTimeoutException) error="Connection timed out";
++                else if (e instanceof javax.net.ssl.SSLException) error="Secure connection failed";
++                else if (e instanceof java.net.SocketException) error="Connection failed · Check Network permission";
 +                trace("W02");
++                if (once || e instanceof java.net.UnknownHostException) break;
 +            }
 +        }
 +        state(error==null ? "Ready offline" : error+" · Tap to retry");
@@ -7848,17 +7882,18 @@ index 0000000..178fa47
 +    public static String status(String prefix) {
 +        ModelStore current = store;
 +        if (current == null) return message;
++        if (current.ready(prefix)) return "Ready offline";
++        if (message.equals("Restoring typing models")) prefix="";
 +        long saved = 0, total = 0;
 +        for (ModelStore.Entry entry : current.models) {
 +            if (!entry.path.startsWith(prefix)) continue;
 +            total += entry.size;
 +            saved += entry.ready() ? entry.size : new File(entry.file.getPath() + ".part").length();
 +        }
-+        if (current.ready(prefix)) return "Ready offline";
 +        if (current.root.exists() && current.root.getUsableSpace() < total - saved + 16777216L)
 +            return "Free storage to finish setup";
 +        if (saved >= total) return "Checking downloads…";
-+        return (saved / 1000000) + " of " + ((total + 999999) / 1000000) + " MB · " + message;
++        return (saved > 0 && saved < 1000000 ? "<1" : Long.toString(saved / 1000000)) + " of " + ((total + 999999) / 1000000) + " MB · " + message;
 +    }
 +
 +    public static String path(String name) { return new File(store.root, name).getAbsolutePath(); }
@@ -7902,7 +7937,7 @@ index 0000000..178fa47
 +        IO.execute(() -> {
 +            boolean retry = false;
 +            try {
-+                retry = transfer(this,prepare(this),cancel);
++                retry = transfer(this,prepare(this),cancel,false);
 +            } catch (IOException | RuntimeException e) {
 +                retry = true;
 +                android.util.Log.w("Models", "Setup interrupted", e);
@@ -7922,10 +7957,10 @@ index 0000000..178fa47
 +}
 diff --git c/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java w/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java
 new file mode 100644
-index 0000000..62acac6
+index 0000000..b439045
 --- /dev/null
 +++ w/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java
-@@ -0,0 +1,133 @@
+@@ -0,0 +1,140 @@
 +package org.moqui.models;
 +
 +import java.io.*;
@@ -7960,6 +7995,13 @@ index 0000000..62acac6
 +            base = reader.readLine();
 +            for (String line; (line = reader.readLine()) != null;) models.add(new Entry(root, line));
 +        }
++    }
++
++    List<Entry> order(boolean voiceOnly) {
++        if (!voiceOnly) return models;
++        List<Entry> voice=new ArrayList<>();
++        for (Entry e:models) if (e.path.startsWith("voice/")) voice.add(e);
++        return voice;
 +    }
 +
 +    boolean ready(String prefix) {
@@ -8037,7 +8079,7 @@ index 0000000..62acac6
 +                        .equals(c.getHeaderField("Content-Range"))) throw new IOException("Invalid model response " + code);
 +                if (code==200 && part.length()>0 && c.getContentLengthLong()!=entry.size)
 +                    throw new IOException("Server did not resume download");
-+                long next = offset + 1000000;
++                long next = offset + 1;
 +                try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(part, offset > 0)) {
 +                    byte[] buf = new byte[131072];
 +                    for (int n; (n = in.read(buf)) != -1;) {
@@ -8114,10 +8156,10 @@ index 0000000..771a242
 +}
 diff --git c/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java w/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java
 new file mode 100644
-index 0000000..e46dc7f
+index 0000000..6f014d8
 --- /dev/null
 +++ w/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,61 @@
 +package org.moqui.models;
 +
 +import java.io.*;
@@ -8131,6 +8173,13 @@ index 0000000..e46dc7f
 +    @Rule public TemporaryFolder tmp = new TemporaryFolder();
 +    private ModelStore store(File root, String manifest) throws Exception {
 +        return new ModelStore(root,new ByteArrayInputStream(("https://example.invalid/\n"+manifest).getBytes("UTF-8")));
++    }
++    @Test public void manualVoiceRequestExcludesTypingAndDoesNotChangeAutomaticOrder() throws Exception {
++        ModelStore s=store(tmp.newFolder(),"a 3 typing\nb 4 voice/decoder\nc 5 voice/encoder\nd 6 voice/joiner");
++        assertEquals(3,s.order(true).size());
++        for (ModelStore.Entry e:s.order(true)) assertTrue(e.path.startsWith("voice/"));
++        assertEquals(4,s.order(false).size());
++        assertEquals("typing",s.order(false).get(0).path);
 +    }
 +    @Test public void preserveExistingAndRecoverOnlyMatchingFiles() throws Exception {
 +        File root=tmp.newFolder(), prior=tmp.newFolder();

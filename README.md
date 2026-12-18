@@ -16,6 +16,7 @@ Use the four-square button to open the tools grid. Tap a suggestion to insert it
 Open settings to search, change languages, adjust text correction or try the keyboard.
 Choose English. Tap the microphone and grant microphone access.
 If setup is incomplete, leave the keyboard open on unmetered Wi-Fi. Tap the progress message to retry.
+If Android reports a metered connection, tap the download prompt to allow mobile data for voice once. This can use up to 662 MB.
 Earlier installers stored the models in the APK. Updating replaces that APK. The app restores matching saved files first.
 It downloads missing files and resumes partial downloads. Keep app data intact.
 Tap **Voice ready** to start dictation. Finishing a download does not start the microphone.
