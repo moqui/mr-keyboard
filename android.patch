@@ -4210,7 +4210,7 @@ index 5906d48..90ddfbe 100644
  
      fun ensureFinished() {
 diff --git c/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt w/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt
-index 1df934a..57fab21 100644
+index 1df934a..bbf630f 100644
 --- c/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt
 +++ w/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt
 @@ -209,6 +209,7 @@ class GeneralIME(val helper: IMEHelper) : IMEInterface, WordLearner, SuggestionS
@@ -4221,35 +4221,10 @@ index 1df934a..57fab21 100644
          languageModelFacilitator.launchProcessor()
          if (context.isDirectBootUnlocked) onDeviceUnlocked()
  
-@@ -243,6 +244,7 @@ class GeneralIME(val helper: IMEHelper) : IMEInterface, WordLearner, SuggestionS
-     private val expandableExpandableCfg = ExpandableSuggestionBarConfiguration(true, false)
-     private var expandableCfg: ExpandableSuggestionBarConfiguration = NonExpandableSuggestionBar
-     override fun onStartInput() {
-+        org.futo.inputmethod.latin.uix.CorrectionOffer.clear()
-         expandableCfg = if(helper.context.getSetting(UseExpandableSuggestionsForGeneralIME)) {
-             expandableExpandableCfg
-         } else {
-@@ -286,6 +288,7 @@ class GeneralIME(val helper: IMEHelper) : IMEInterface, WordLearner, SuggestionS
-     }
- 
-     override fun onFinishInput() {
-+        org.futo.inputmethod.latin.uix.CorrectionOffer.clear()
-         inputLogic.finishInput()
-         dictionaryFacilitator.onFinishInput(context)
-         updateSuggestionJob?.cancel()
-@@ -312,6 +315,7 @@ class GeneralIME(val helper: IMEHelper) : IMEInterface, WordLearner, SuggestionS
-         dictionaryFacilitator.hasAtLeastOneInitializedMainDictionary()
- 
-     private fun onEventInternal(event: Event, ignoreSuggestionUpdate: Boolean = false) {
-+        org.futo.inputmethod.latin.uix.CorrectionOffer.clear()
-         helper.requestCursorUpdate()
- 
-         val cursorBefore = inputLogic.mConnection.mExpectedSelStart
-@@ -749,6 +753,8 @@ class GeneralIME(val helper: IMEHelper) : IMEInterface, WordLearner, SuggestionS
+@@ -749,6 +750,7 @@ class GeneralIME(val helper: IMEHelper) : IMEInterface, WordLearner, SuggestionS
      }
  
      override fun clearUserHistoryDictionaries() {
-+        org.futo.inputmethod.latin.uix.CorrectionOffer.clear()
 +        inputLogic.clearRejectedCorrections()
          dictionaryFacilitator.clearUserHistoryDictionary(context)
          resetDictionaryFacilitator(force = true)
@@ -4291,7 +4266,7 @@ index 83bd4d4..1e3a882 100644
          final boolean deprecatedNoMicrophone = InputAttributes.inPrivateImeOptions(
                  null, NO_MICROPHONE_COMPAT, mEditorInfo);
 diff --git c/java/src/org/futo/inputmethod/latin/LatinIME.kt w/java/src/org/futo/inputmethod/latin/LatinIME.kt
-index 3e933a3..3c11192 100644
+index 3e933a3..b0e8deb 100644
 --- c/java/src/org/futo/inputmethod/latin/LatinIME.kt
 +++ w/java/src/org/futo/inputmethod/latin/LatinIME.kt
 @@ -1,4 +1,5 @@
@@ -4300,18 +4275,19 @@ index 3e933a3..3c11192 100644
  
  import android.content.BroadcastReceiver
  import android.content.Context
-@@ -385,6 +386,10 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+@@ -385,6 +386,11 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
  
          UserBinaryDictionary.resetUserDictionariesRequiringRecreation()
  
++        ModelJob.diagnostics { code -> org.moqui.mobile.IssueReport.trace(code) }
 +        ModelJob.onInstalled {
 +            xlmInstall()
 +        }
-+        if (isDirectBootUnlocked) ModelJob.schedule(this)
++        if (isDirectBootUnlocked) ModelJob.request(this)
          CanThrowIfDebug = isDirectBootUnlocked
  
          JniUtils.loadNativeLibrary()
-@@ -398,7 +403,8 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+@@ -398,7 +404,8 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
  
          Subtypes.addDefaultSubtypesIfNecessary(this)
  
@@ -4321,7 +4297,7 @@ index 3e933a3..3c11192 100644
              val themeOption = getThemeOption(this, it).orDefault(this@LatinIME)
  
              activeThemeOption = themeOption
-@@ -413,6 +419,8 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+@@ -413,6 +420,8 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
  
          launchJob {
              getSettingFlow(THEME_KEY).collect {
@@ -4330,7 +4306,7 @@ index 3e933a3..3c11192 100644
                  val themeOption = getThemeOption(this@LatinIME, it).orDefault(this@LatinIME)
  
                  activeThemeOption = themeOption
-@@ -514,6 +522,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+@@ -514,6 +523,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
          unregisterReceiver(unlockReceiver)
          stopJobs()
          viewModelStore.clear()
@@ -4338,7 +4314,7 @@ index 3e933a3..3c11192 100644
          uixManager.onDestroy()
          imeManager.onDestroy()
          Settings.getInstance().settingsChangedListeners.clear()
-@@ -917,7 +926,13 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
+@@ -917,7 +927,13 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
          return super.getCurrentInputEditorInfo()
      }
  
@@ -4348,7 +4324,7 @@ index 3e933a3..3c11192 100644
 +    }
 +
      private fun onDeviceUnlocked() {
-+        ModelJob.schedule(this)
++        ModelJob.request(this)
          forceUnlockDatastore(this)
  
          Log.i("LatinIME", "Device has been unlocked, reloading settings")
@@ -4416,10 +4392,10 @@ index fd19225..e7564c5 100644
              return getPredictions(
 diff --git c/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java w/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java
 new file mode 100644
-index 0000000..6ef1ec3
+index 0000000..049656c
 --- /dev/null
 +++ w/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java
-@@ -0,0 +1,28 @@
+@@ -0,0 +1,30 @@
 +package org.futo.inputmethod.latin.inputlogic;
 +
 +import java.math.BigInteger;
@@ -4427,6 +4403,7 @@ index 0000000..6ef1ec3
 +import java.security.MessageDigest;
 +import java.security.NoSuchAlgorithmException;
 +import java.util.Locale;
++import java.text.Normalizer;
 +
 +final class CorrectionHistory {
 +    static String spelling(Locale locale, String typed) {
@@ -4441,6 +4418,7 @@ index 0000000..6ef1ec3
 +        String pair = locale.toLanguageTag() + "\n" + typed.toLowerCase(locale) + "\n"
 +                + replacement.toLowerCase(locale);
 +        try {
++            pair = Normalizer.normalize(pair, Normalizer.Form.NFC);
 +            byte[] digest = MessageDigest.getInstance("SHA-256").digest(pair.getBytes(StandardCharsets.UTF_8));
 +            return new BigInteger(1, digest).toString(16);
 +        } catch (NoSuchAlgorithmException e) {
@@ -4449,7 +4427,7 @@ index 0000000..6ef1ec3
 +    }
 +}
 diff --git c/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java w/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java
-index 2281f4c..3bc2a9a 100644
+index 2281f4c..550ceb4 100644
 --- c/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java
 +++ w/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java
 @@ -834,7 +834,9 @@ public final class InputLogic {
@@ -4463,7 +4441,7 @@ index 2281f4c..3bc2a9a 100644
              final SuggestedWordInfo suggestedWordInfo;
              if (suggestedWords.mWillAutoCorrect) {
                  suggestedWordInfo = suggestedWords.getInfo(SuggestedWords.INDEX_OF_AUTO_CORRECTION);
-@@ -2189,6 +2191,50 @@ public final class InputLogic {
+@@ -2189,6 +2191,47 @@ public final class InputLogic {
          }
      }
  
@@ -4489,8 +4467,7 @@ index 2281f4c..3bc2a9a 100644
 +    private boolean shouldKeepTypedWord(SettingsValues settings, String typed, String replacement) {
 +        if (org.futo.inputmethod.latin.uix.settings.BadWordsKt.isTypedSwearWord(typed)) return true;
 +        final String key = correctionKey(settings, typed, replacement);
-+        return key != null && (correctionHistory().contains(key)
-+                || correctionHistory().contains(CorrectionHistory.spelling(settings.mLocale,typed)));
++        return key != null && correctionHistory().contains(key);
 +    }
 +
 +    private void rememberRejection(SettingsValues settings, String typed, String replacement) {
@@ -4507,14 +4484,12 @@ index 2281f4c..3bc2a9a 100644
 +            if (oldest != null) editor.remove(oldest);
 +        }
 +        editor.putLong(key, System.currentTimeMillis()).apply();
-+        org.futo.inputmethod.latin.uix.CorrectionOffer.offer(
-+                CorrectionHistory.spelling(settings.mLocale,typed));
 +    }
 +
      /**
       * Reverts a previous commit with auto-correction.
       *
-@@ -2212,22 +2258,20 @@ public final class InputLogic {
+@@ -2212,22 +2255,20 @@ public final class InputLogic {
          final boolean usePhantomSpace = separatorString.equals(Constants.STRING_SPACE);
          // We want java chars, not codepoints for the following.
          int separatorLength = separatorString.length();
@@ -4547,7 +4522,7 @@ index 2281f4c..3bc2a9a 100644
              unlearnWord(committedWordString, inputTransaction.mSettingsValues,
                      Constants.EVENT_REVERT);
          }
-@@ -2288,6 +2332,7 @@ public final class InputLogic {
+@@ -2288,6 +2329,7 @@ public final class InputLogic {
                      mImeHelper.getCodepointCoordinates(codePoints));
              setComposingTextInternal(getTextWithUnderline(textToCommit.toString()), 1);
          }
@@ -4555,7 +4530,7 @@ index 2281f4c..3bc2a9a 100644
          // Don't restart suggestion yet. We'll restart if the user deletes the separator.
          mLastComposedWord = LastComposedWord.NOT_A_COMPOSED_WORD;
  
-@@ -2723,7 +2768,8 @@ public final class InputLogic {
+@@ -2723,7 +2765,8 @@ public final class InputLogic {
  
          final SuggestedWordInfo autoCorrectionOrNull = mWordComposer.getAutoCorrectionOrNull();
          final String typedWord = mWordComposer.getTypedWord();
@@ -4636,7 +4611,7 @@ index 1572fa8..5bd4089 100644
  
  data class DialogRequestItem(
 diff --git c/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt w/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
-index 26f52ad..766d80b 100644
+index 26f52ad..2efb5ce 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
 +++ w/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
 @@ -72,7 +72,6 @@ import androidx.compose.ui.draw.rotate
@@ -4746,15 +4721,7 @@ index 26f52ad..766d80b 100644
              contentDescription = stringResource(
                  if (!isActionsOpen) R.string.keyboard_actionbar_expand_actions_talkback
                  else R.string.keyboard_actionbar_collapse_actions_talkback
-@@ -878,6 +857,7 @@ fun ActionBar(
-                     )
-                 }
- 
-+                KeepSpelling()
-                 if(oldActionBar.value && isActionsExpanded) {
-                     Box(modifier = Modifier
-                         .weight(1.0f)
-@@ -901,7 +881,7 @@ fun ActionBar(
+@@ -901,7 +880,7 @@ fun ActionBar(
                              InlineSuggestions(inlineSuggestions)
                          } else if(quickClipState != null) {
                              QuickClipView(quickClipState, onQuickClipDismiss)
@@ -4763,7 +4730,7 @@ index 26f52ad..766d80b 100644
                              SuggestionItems(
                                  words,
                                  onClick = {
-@@ -918,6 +898,15 @@ fun ActionBar(
+@@ -918,6 +897,15 @@ fun ActionBar(
                                          words.getInfo(it)
                                      )
                                  })
@@ -4779,7 +4746,7 @@ index 26f52ad..766d80b 100644
                          } else {
                              Spacer(modifier = Modifier.weight(1.0f))
                          }
-@@ -969,6 +958,7 @@ fun ActionWindowBar(
+@@ -969,6 +957,7 @@ fun ActionWindowBar(
                          )
                      }
                  }
@@ -4787,46 +4754,6 @@ index 26f52ad..766d80b 100644
              }
          }
      }
-@@ -1415,7 +1405,8 @@ fun BoxScope.ActionBarWithExpandableCandidates(
-         ) {
-             Row(Modifier.safeKeyboardPadding()) {
-                 if (wordList.isNotEmpty()) {
--                    InlineCandidates(
-+                    KeepSpelling()
-+                InlineCandidates(
-                         suggestionsExpansion,
-                         keyboardHeight,
-                         lazyListState,
-@@ -1818,4 +1809,27 @@ fun PreviewActionBarLoadingDynamicDark() {
- @Preview
- fun PreviewExpandedActionBarDynamicDark() {
-     PreviewExpandedActionBar(DynamicDarkTheme)
--}
-\ No newline at end of file
-+}
-+// Only the locale-specific digest lives here. Neither the editor nor its text is retained.
-+object CorrectionOffer {
-+    val pending = androidx.compose.runtime.mutableStateOf<String?>(null)
-+    @JvmStatic fun offer(key: String?) { pending.value=key }
-+    fun clear() { pending.value=null }
-+}
-+
-+@Composable
-+private fun KeepSpelling() {
-+    val key = CorrectionOffer.pending.value ?: return
-+    val context = LocalContext.current
-+    androidx.compose.runtime.LaunchedEffect(key) {
-+        kotlinx.coroutines.delay(8000)
-+        if (CorrectionOffer.pending.value == key) CorrectionOffer.clear()
-+    }
-+    androidx.compose.material3.TextButton(onClick = {
-+        if (CorrectionOffer.pending.value == key &&
-+            context.getSystemService(android.os.UserManager::class.java).isUserUnlocked) {
-+            context.getSharedPreferences("rejected_corrections",0).edit().putLong(key,System.currentTimeMillis()).apply()
-+            CorrectionOffer.clear()
-+        }
-+    }) { androidx.compose.material3.Text("Keep spelling") }
-+}
 diff --git c/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt w/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt
 index 6af2ba2..bb1f5f3 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt
@@ -5223,7 +5150,7 @@ index a87b442..c25e5bf 100644
                          left = this.size.width / 2.0f - icon.intrinsicSize.width / 2.0f,
                          top = this.size.height / 2.0f - icon.intrinsicSize.height / 2.0f
 diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt w/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
-index cec50c0..4f7b159 100644
+index cec50c0..4df4cd1 100644
 --- c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
 +++ w/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
 @@ -1,10 +1,15 @@
@@ -5370,7 +5297,7 @@ index cec50c0..4f7b159 100644
  
      override fun onCreate(savedInstanceState: Bundle?) {
          super.onCreate(savedInstanceState)
-+        ModelJob.schedule(this)
++        ModelJob.request(this)
  
          LayoutManager.init(this)
  
@@ -5957,10 +5884,10 @@ index 27c44e3..4ae3819 100644
  
 diff --git c/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt w/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt
 new file mode 100644
-index 0000000..77ea666
+index 0000000..edb8248
 --- /dev/null
 +++ w/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt
-@@ -0,0 +1,59 @@
+@@ -0,0 +1,66 @@
 +package org.futo.inputmethod.latin.uix.utils
 +
 +import android.text.InputType.*
@@ -5996,6 +5923,13 @@ index 0000000..77ea666
 +            var i = 0
 +            while (i < words.size) {
 +                val word = words[i++]
++                if (kind == TYPE_CLASS_PHONE && (word == "double" || word == "triple")) {
++                    val next = words.getOrNull(i++) ?: return ""
++                    val digit = numbers[next] ?: (if (next == "oh") 0 else next.singleOrNull()?.digitToIntOrNull())
++                    if (digit == null || digit !in 0..9) return ""
++                    append(digit.toString().repeat(if (word == "double") 2 else 3))
++                    continue
++                }
 +                val ten = tens[word]
 +                if (ten == null) {
 +                    append(numbers[word]?.toString() ?: symbols[word] ?: word)
@@ -6174,10 +6108,10 @@ index 91265b4..7bd0f02 100644
          return mainLayout.subKeyboards[element.kind]?.let {
 diff --git c/java/src/org/moqui/mobile/IssueReport.java w/java/src/org/moqui/mobile/IssueReport.java
 new file mode 100644
-index 0000000..d7675bf
+index 0000000..57b611e
 --- /dev/null
 +++ w/java/src/org/moqui/mobile/IssueReport.java
-@@ -0,0 +1,728 @@
+@@ -0,0 +1,732 @@
 +// This software is in the public domain under CC0 1.0 Universal plus a Grant of Patent License.
 +package org.moqui.mobile;
 +
@@ -6677,7 +6611,11 @@ index 0000000..d7675bf
 +                    if (buffer.size()+n > 2048) return false;
 +                    buffer.write(block,0,n);
 +                }
-+                JSONObject receipt = new JSONObject(buffer.toString("UTF-8"));
++                String text = buffer.toString("UTF-8");
++                if (text.indexOf(0) >= 0) return false;
++                org.json.JSONTokener reader = new org.json.JSONTokener(text);
++                JSONObject receipt = new JSONObject(reader);
++                if (reader.nextClean() != 0) return false;
 +                return Boolean.TRUE.equals(receipt.opt("accepted")) && id.equals(receipt.opt("operationId"));
 +            }
 +        } catch (Exception unavailable) { return false; }
@@ -6956,10 +6894,10 @@ index a711254..730c1cd 100644
 +-keep class com.k2fsa.sherpa.onnx.** { *; }
 diff --git c/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java w/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java
 new file mode 100644
-index 0000000..1c29e00
+index 0000000..d95e1a6
 --- /dev/null
 +++ w/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,46 @@
 +package org.futo.inputmethod.latin.inputlogic;
 +
 +import java.util.Locale;
@@ -6968,6 +6906,12 @@ index 0000000..1c29e00
 +import static org.junit.Assert.*;
 +
 +public class CorrectionHistoryTest {
++    @Test public void accentsSurviveDifferentEditorEncodings() {
++        assertEquals(CorrectionHistory.spelling(Locale.US,"José"),
++                CorrectionHistory.spelling(Locale.US,"Jose\u0301"));
++        assertNotEquals(CorrectionHistory.spelling(Locale.US,"Jose"),
++                CorrectionHistory.spelling(Locale.US,"José"));
++    }
 +    @Test public void protectedSpellingHasItsOwnLanguageScopedKey() {
 +        String keep=CorrectionHistory.spelling(Locale.US,"Lehi");
 +        assertEquals(keep,CorrectionHistory.spelling(Locale.US,"lehi"));
@@ -7002,10 +6946,10 @@ index 0000000..1c29e00
 +}
 diff --git c/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt w/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt
 new file mode 100644
-index 0000000..8daba60
+index 0000000..1877572
 --- /dev/null
 +++ w/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt
-@@ -0,0 +1,69 @@
+@@ -0,0 +1,77 @@
 +package org.futo.inputmethod.latin.uix.utils
 +
 +import android.text.InputType.*
@@ -7062,6 +7006,14 @@ index 0000000..8daba60
 +        assertFalse("." in keys(0))
 +        assertTrue("-" in keys(TYPE_NUMBER_FLAG_SIGNED))
 +        assertTrue("." in keys(TYPE_NUMBER_FLAG_DECIMAL))
++    }
++
++    @Test fun repeatedPhoneDigits() {
++        assertEquals("+15550100", FieldInput.format(TYPE_CLASS_PHONE, "plus one triple five oh one double zero"))
++        assertEquals("77000", FieldInput.format(TYPE_CLASS_PHONE, "double 7 triple oh"))
++        assertEquals("", FieldInput.format(TYPE_CLASS_PHONE, "one double"))
++        assertEquals("", FieldInput.format(TYPE_CLASS_PHONE, "double twelve"))
++        assertNull(FieldInput.format(TYPE_CLASS_TEXT, "double five"))
 +    }
 +
 +    @Test fun protectedFieldsRejectDictation() {
@@ -7426,7 +7378,7 @@ index bb082ed..9819026 100644
  val MULTILINGUAL_MODELS: List<ModelLoader> = listOf(
      ModelDownloadable(
 diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
-index 5a973c6..62fc44c 100644
+index 5a973c6..2801162 100644
 --- c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
 +++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
 @@ -1,4 +1,5 @@
@@ -7435,7 +7387,23 @@ index 5a973c6..62fc44c 100644
  
  import android.content.Context
  import androidx.compose.foundation.clickable
-@@ -119,7 +120,9 @@ class RecognizerView(
+@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.DisposableEffect
+ import androidx.compose.runtime.mutableFloatStateOf
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+@@ -90,6 +92,7 @@ class RecognizerView(
+ 
+     private val loadingCircleText = mutableStateOf("")
+     private val partialDecodingText = mutableStateOf("")
++    private val failed = mutableStateOf(false)
+     private val currentViewState = mutableStateOf(CurrentView.LoadingCircle)
+ 
+     private val currentDeviceState = mutableStateOf(MicrophoneDeviceState(
+@@ -119,7 +122,9 @@ class RecognizerView(
                  InnerRecognize(
                      magnitude = magnitudeState,
                      state = statusState,
@@ -7446,17 +7414,47 @@ index 5a973c6..62fc44c 100644
                  )
              }
  
-@@ -142,7 +145,8 @@ class RecognizerView(
+@@ -130,19 +135,31 @@ class RecognizerView(
+             }
+ 
+             CurrentView.ModelError -> {
++                val status = remember { mutableStateOf("Checking saved files…") }
++                DisposableEffect(this@RecognizerView) {
++                    val observer = Runnable { status.value = ModelJob.status("voice/") }
++                    ModelJob.watch(observer)
++                    onDispose { ModelJob.unwatch(observer) }
++                }
+                 Box(modifier = Modifier
+                     .fillMaxSize()
+                     .clickable(
+                         enabled = true,
+                         onClickLabel = null,
+                         onClick = {
+-                            listener.openSettings()
++                            if (ModelJob.ready("voice/")) { failed.value = false; recognizer.start() }
++                            else if (ModelJob.offerDownload() && status.value.contains("Waiting for unmetered")) ModelJob.downloadOnce(context)
++                            else ModelJob.request(context)
+                         },
+                         role = null,
                          indication = null,
                          interactionSource = remember { MutableInteractionSource() })) {
                      Text(
 -                        stringResource(R.string.model_load_error),
-+                        if (ModelJob.ready("voice/")) stringResource(R.string.model_load_error)
-+                        else "Voice typing · " + ModelJob.status("voice/"),
++                        if (failed.value) "Could not start voice · Tap to retry"
++                        else if (status.value == "Ready offline") "Voice ready · Tap to dictate"
++                        else if (status.value.contains("Waiting for unmetered"))
++                            status.value + "\n\nTap to download voice now · Up to 662 MB · May use mobile data"
++                        else "Voice typing · " + status.value,
                          modifier = Modifier
                              .align(Alignment.Center)
                              .padding(8.dp), textAlign = TextAlign.Center)
-@@ -178,9 +182,9 @@ class RecognizerView(
+@@ -173,14 +190,14 @@ class RecognizerView(
+         }
+ 
+         override fun modelLoadingFailed() {
+-            listener.cancelled()
++            failed.value = ModelJob.ready("voice/")
+             currentViewState.value = CurrentView.ModelError
          }
  
          override fun partialResult(result: String) {
@@ -7467,7 +7465,7 @@ index 5a973c6..62fc44c 100644
                  currentViewState.value = CurrentView.PartialDecodingResult
              }
          }
-@@ -221,6 +225,7 @@ class RecognizerView(
+@@ -221,6 +238,7 @@ class RecognizerView(
  
          override fun recordingStarted(device: MicrophoneDeviceState) {
              updateMagnitude(0.0f, MagnitudeState.NOT_TALKED_YET)
@@ -7475,6 +7473,18 @@ index 5a973c6..62fc44c 100644
              currentDeviceState.value = device
              listener.recordingStarted(device)
          }
+@@ -254,6 +272,11 @@ class RecognizerView(
+     }
+ 
+     fun start() {
++        if(!ModelJob.ready("voice/")) {
++            currentViewState.value = CurrentView.ModelError
++            ModelJob.request(context)
++            return
++        }
+         recognizer.start()
+     }
+ }
 diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/StreamingVoice.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/StreamingVoice.kt
 new file mode 100644
 index 0000000..41290b6
@@ -7719,15 +7729,16 @@ index a0fc917..a12d95d 100644
                      callback.partialResult(it)
 diff --git c/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java w/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java
 new file mode 100644
-index 0000000..8d776f3
+index 0000000..86b798a
 --- /dev/null
 +++ w/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java
-@@ -0,0 +1,117 @@
+@@ -0,0 +1,222 @@
 +package org.moqui.models;
 +
 +import android.app.job.*;
 +import android.content.*;
 +import android.os.*;
++import android.net.*;
 +import java.io.*;
 +import java.util.concurrent.*;
 +import java.util.concurrent.atomic.AtomicBoolean;
@@ -7739,6 +7750,121 @@ index 0000000..8d776f3
 +    private static volatile ModelStore store;
 +    private static volatile Runnable installed;
 +    private AtomicBoolean stopped;
++    private static final AtomicBoolean requested = new AtomicBoolean();
++    private static final CopyOnWriteArraySet<Runnable> observers = new CopyOnWriteArraySet<>();
++    private static volatile String message = "Checking saved files";
++    private static volatile java.util.function.Consumer<String> diagnostic;
++    private static boolean recovered;
++    private static final AtomicBoolean manual = new AtomicBoolean();
++    private static volatile boolean allowOnce;
++    public static boolean offerDownload() { return allowOnce; }
++    private static void waiting() {
++        allowOnce=true;
++        state("Waiting for unmetered Wi-Fi");
++    }
++    // One explicit request. Never save a metered preference or change the scheduled job.
++    public static void downloadOnce(Context context) {
++        if (!allowOnce || !manual.compareAndSet(false,true)) return;
++        Context app=context.getApplicationContext();
++        allowOnce=false;
++        state("Connecting…");
++        IO.execute(() -> {
++            try {
++                if (!app.getSystemService(UserManager.class).isUserUnlocked()) { state("Unlock the phone first"); return; }
++                transfer(app,prepare(app),new AtomicBoolean(),true);
++            } catch (Exception e) { state("Setup interrupted · Tap to retry"); trace("E03"); }
++            finally { manual.set(false); }
++        });
++    }
++
++    public static void diagnostics(java.util.function.Consumer<String> value) { diagnostic = value; }
++    private static void trace(String code) {
++        java.util.function.Consumer<String> sink = diagnostic;
++        if (sink != null) sink.accept(code);
++    }
++    public static void watch(Runnable observer) { observers.add(observer); observer.run(); }
++    public static void unwatch(Runnable observer) { observers.remove(observer); }
++    private static void changed() { for (Runnable observer:observers) observer.run(); }
++    private static void state(String text) { message=text; changed(); }
++    private static boolean unmetered(Context app) {
++        ConnectivityManager cm=app.getSystemService(ConnectivityManager.class);
++        NetworkCapabilities caps=cm.getNetworkCapabilities(cm.getActiveNetwork());
++        return caps!=null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
++            && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
++    }
++    private static void installed(ModelStore current) {
++        Runnable callback = installed;
++        if (callback != null && current.ready("transformer-models/")) {
++            try { callback.run(); } catch (Exception ignored) { trace("W02"); }
++        }
++    }
++    private static ModelStore prepare(Context context) throws IOException {
++        ModelStore current=open(context);
++        if (!recovered) {
++            state("Checking saved files");
++            current.recover(context.getFilesDir(),context.getCodeCacheDir(),context.getCacheDir());
++            recovered=true;
++            changed();
++        }
++        return current;
++    }
++    // Use the same serial writer as JobScheduler. A visible voice request need not wait for a job window.
++    public static void request(Context context) {
++        Context app=context.getApplicationContext();
++        schedule(app);
++        if (!requested.compareAndSet(false,true)) return;
++        IO.execute(() -> {
++            try {
++                if (!app.getSystemService(UserManager.class).isUserUnlocked()) { state("Unlock the phone first"); return; }
++                ModelStore current=prepare(app);
++                if (!current.ready("")) transfer(app,current,new AtomicBoolean(),false);
++                changed();
++            } catch (Exception e) { state("Setup interrupted · Tap to retry"); trace("E03"); }
++            finally { requested.set(false); }
++        });
++    }
++    private static boolean transfer(Context app, ModelStore current, AtomicBoolean cancel, boolean once) {
++        allowOnce=false;
++        if (app.checkSelfPermission(android.Manifest.permission.INTERNET) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
++            state("Allow Network in Android app permissions · Tap to retry");
++            return true;
++        }
++        boolean retry=false;
++        String error=null;
++        for (ModelStore.Entry entry:current.order(once)) {
++            if (cancel.get()) return true;
++            if (entry.ready()) continue;
++            if (!once && !unmetered(app)) { waiting(); return true; }
++            state(entry.path.startsWith("voice/") ? "Downloading voice" : "Restoring typing models");
++            trace("A13");
++            try {
++                current.install(entry,cancel,() -> {
++                    if (!once && !unmetered(app)) throw new CancellationException();
++                    changed();
++                });
++                if (entry.path.endsWith(".gguf")) installed(current);
++                trace("W01");
++                changed();
++            } catch (CancellationException e) {
++                waiting(); return true;
++            } catch (IOException e) {
++                retry=true;
++                String why=e.getMessage();
++                error="Insufficient storage".equals(why) ? "Free storage to resume" :
++                    "Model checksum mismatch".equals(why) ? "Verification failed" :
++                    why!=null && why.startsWith("Invalid model response ") ? why :
++                    "Download interrupted";
++                if (e instanceof java.net.UnknownHostException) error="Cannot reach GitHub · Check Network permission and DNS";
++                else if (e instanceof java.net.SocketTimeoutException) error="Connection timed out";
++                else if (e instanceof javax.net.ssl.SSLException) error="Secure connection failed";
++                else if (e instanceof java.net.SocketException) error="Connection failed · Check Network permission";
++                trace("W02");
++                if (once || e instanceof java.net.UnknownHostException) break;
++            }
++        }
++        state(error==null ? "Ready offline" : error+" · Tap to retry");
++        return retry;
++    }
 +
 +    public static void onInstalled(Runnable listener) { installed = listener; }
 +
@@ -7755,18 +7881,19 @@ index 0000000..8d776f3
 +
 +    public static String status(String prefix) {
 +        ModelStore current = store;
-+        if (current == null) return "Preparing offline files…";
++        if (current == null) return message;
++        if (current.ready(prefix)) return "Ready offline";
++        if (message.equals("Restoring typing models")) prefix="";
 +        long saved = 0, total = 0;
 +        for (ModelStore.Entry entry : current.models) {
 +            if (!entry.path.startsWith(prefix)) continue;
 +            total += entry.size;
 +            saved += entry.ready() ? entry.size : new File(entry.file.getPath() + ".part").length();
 +        }
-+        if (current.ready(prefix)) return "Ready offline";
 +        if (current.root.exists() && current.root.getUsableSpace() < total - saved + 16777216L)
 +            return "Free storage to finish setup";
 +        if (saved >= total) return "Checking downloads…";
-+        return (saved / 1000000) + " of " + ((total + 999999) / 1000000) + " MB · Automatic on unmetered Wi-Fi";
++        return (saved > 0 && saved < 1000000 ? "<1" : Long.toString(saved / 1000000)) + " of " + ((total + 999999) / 1000000) + " MB · " + message;
 +    }
 +
 +    public static String path(String name) { return new File(store.root, name).getAbsolutePath(); }
@@ -7790,9 +7917,9 @@ index 0000000..8d776f3
 +        IO.execute(() -> {
 +            try {
 +                if (!app.getSystemService(UserManager.class).isUserUnlocked()) return;
-+                ModelStore current = open(app);
++                ModelStore current = prepare(app);
 +                Runnable callback = installed;
-+                if (current.ready("transformer-models/") && callback != null) callback.run();
++                if (current.ready("transformer-models/") && callback != null) installed(current);
 +                if (current.ready("")) return;
 +                JobScheduler scheduler = app.getSystemService(JobScheduler.class);
 +                if (scheduler.getPendingJob(ID) == null) {
@@ -7810,19 +7937,7 @@ index 0000000..8d776f3
 +        IO.execute(() -> {
 +            boolean retry = false;
 +            try {
-+                ModelStore current = open(this);
-+                for (ModelStore.Entry entry : current.models) {
-+                    if (cancel.get()) return;
-+                    if (entry.ready()) continue;
-+                    try {
-+                        current.install(entry, cancel);
-+                        Runnable callback = installed;
-+                        if (entry.path.endsWith(".gguf") && callback != null) callback.run();
-+                    } catch (IOException e) {
-+                        retry = true;
-+                        android.util.Log.w("Models", "Will retry " + entry.path, e);
-+                    }
-+                }
++                retry = transfer(this,prepare(this),cancel,false);
 +            } catch (IOException | RuntimeException e) {
 +                retry = true;
 +                android.util.Log.w("Models", "Setup interrupted", e);
@@ -7836,16 +7951,16 @@ index 0000000..8d776f3
 +    }
 +
 +    @Override public boolean onStopJob(JobParameters params) {
-+        stopped.set(true);
++        if (stopped != null) stopped.set(true);
 +        return true;
 +    }
 +}
 diff --git c/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java w/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java
 new file mode 100644
-index 0000000..e9b6d38
+index 0000000..b439045
 --- /dev/null
 +++ w/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java
-@@ -0,0 +1,99 @@
+@@ -0,0 +1,140 @@
 +package org.moqui.models;
 +
 +import java.io.*;
@@ -7882,6 +7997,13 @@ index 0000000..e9b6d38
 +        }
 +    }
 +
++    List<Entry> order(boolean voiceOnly) {
++        if (!voiceOnly) return models;
++        List<Entry> voice=new ArrayList<>();
++        for (Entry e:models) if (e.path.startsWith("voice/")) voice.add(e);
++        return voice;
++    }
++
 +    boolean ready(String prefix) {
 +        boolean found = false;
 +        for (Entry entry : models) if (entry.path.startsWith(prefix)) {
@@ -7904,7 +8026,37 @@ index 0000000..e9b6d38
 +        return hex.toString();
 +    }
 +
++    // Import only the original signed-release bytes. Keep personalized files and partial downloads.
++    void recover(File... roots) {
++        for (Entry e : models) {
++            if (e.ready()) continue;
++            for (File dir : roots) {
++                File old = new File(dir, e.path);
++                if (!old.isFile() || old.length() != e.size) continue;
++                File tmp = null;
++                try {
++                    File parent = e.file.getParentFile();
++                    if (!parent.isDirectory() && !parent.mkdirs()) continue;
++                    if (parent.getUsableSpace() < e.size + 16777216L) continue;
++                    tmp = File.createTempFile("restore", ".tmp", parent);
++                    try (InputStream in = new FileInputStream(old); FileOutputStream out = new FileOutputStream(tmp)) {
++                        byte[] buf = new byte[131072];
++                        for (int n; (n=in.read(buf))!=-1;) out.write(buf,0,n);
++                        out.getFD().sync();
++                    }
++                    if (e.sha.equals(digest(tmp)) && tmp.renameTo(e.file)) break;
++                } catch (IOException ignored) {
++                    // Cache eviction during an update is safe. The downloader can still resume.
++                } finally { if (tmp != null && tmp.exists()) tmp.delete(); }
++            }
++        }
++    }
++
 +    void install(Entry entry, AtomicBoolean stopped) throws IOException {
++        install(entry,stopped,() -> {});
++    }
++
++    void install(Entry entry, AtomicBoolean stopped, Runnable progress) throws IOException {
 +        if (entry.ready()) return;
 +        File target = entry.file;
 +        File dir = target.getParentFile();
@@ -7925,6 +8077,9 @@ index 0000000..e9b6d38
 +                if (code == 200) offset = 0;
 +                else if (code != 206 || !("bytes " + offset + "-" + (entry.size - 1) + "/" + entry.size)
 +                        .equals(c.getHeaderField("Content-Range"))) throw new IOException("Invalid model response " + code);
++                if (code==200 && part.length()>0 && c.getContentLengthLong()!=entry.size)
++                    throw new IOException("Server did not resume download");
++                long next = offset + 1;
 +                try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(part, offset > 0)) {
 +                    byte[] buf = new byte[131072];
 +                    for (int n; (n = in.read(buf)) != -1;) {
@@ -7932,6 +8087,7 @@ index 0000000..e9b6d38
 +                        offset += n;
 +                        if (offset > entry.size) throw new IOException("Oversize model");
 +                        out.write(buf, 0, n);
++                        if (offset >= next) { progress.run(); next = offset + 1000000; }
 +                    }
 +                    out.getFD().sync();
 +                }
@@ -7996,5 +8152,72 @@ index 0000000..771a242
 +        assertSame(next, current.tryReceive().getOrThrow())
 +        frames.finish()
 +        assertTrue(current.tryReceive().isClosed)
++    }
++}
+diff --git c/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java w/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java
+new file mode 100644
+index 0000000..6f014d8
+--- /dev/null
++++ w/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java
+@@ -0,0 +1,61 @@
++package org.moqui.models;
++
++import java.io.*;
++import java.nio.file.Files;
++import java.util.concurrent.atomic.AtomicBoolean;
++import org.junit.*;
++import org.junit.rules.TemporaryFolder;
++import static org.junit.Assert.*;
++
++public class ModelStoreTest {
++    @Rule public TemporaryFolder tmp = new TemporaryFolder();
++    private ModelStore store(File root, String manifest) throws Exception {
++        return new ModelStore(root,new ByteArrayInputStream(("https://example.invalid/\n"+manifest).getBytes("UTF-8")));
++    }
++    @Test public void manualVoiceRequestExcludesTypingAndDoesNotChangeAutomaticOrder() throws Exception {
++        ModelStore s=store(tmp.newFolder(),"a 3 typing\nb 4 voice/decoder\nc 5 voice/encoder\nd 6 voice/joiner");
++        assertEquals(3,s.order(true).size());
++        for (ModelStore.Entry e:s.order(true)) assertTrue(e.path.startsWith("voice/"));
++        assertEquals(4,s.order(false).size());
++        assertEquals("typing",s.order(false).get(0).path);
++    }
++    @Test public void preserveExistingAndRecoverOnlyMatchingFiles() throws Exception {
++        File root=tmp.newFolder(), prior=tmp.newFolder();
++        File sample=new File(prior,"model");
++        Files.write(sample.toPath(),new byte[]{1,2,3});
++        String expected=ModelStore.digest(sample)+" 3 ";
++        ModelStore s=store(root,expected+"voice/start\n"+expected+"model\n"+expected+"custom");
++        File installed=new File(root,"voice/start");
++        assertTrue(installed.getParentFile().mkdirs());
++        Files.write(installed.toPath(),new byte[]{1,2,3});
++        long timestamp=installed.lastModified();
++        File custom=new File(prior,"custom");
++        Files.write(custom.toPath(),new byte[]{4,5,6});
++        s.recover(prior);
++        assertEquals(timestamp,installed.lastModified());
++        assertTrue(s.ready("voice/"));
++        assertTrue(s.ready("model"));
++        assertFalse(s.ready("custom"));
++        assertArrayEquals(new byte[]{4,5,6},Files.readAllBytes(custom.toPath()));
++        assertTrue(sample.exists());
++    }
++    @Test public void interruptedDownloadFinishesOfflineAndSurvivesRestart() throws Exception {
++        File root=tmp.newFolder();
++        File partial=new File(root,"voice.part");
++        Files.write(partial.toPath(),new byte[]{1,2,3});
++        String manifest=ModelStore.digest(partial)+" 3 voice";
++        ModelStore s=store(root,manifest);
++        assertFalse(s.ready("voice"));
++        s.install(s.models.get(0),new AtomicBoolean());
++        assertTrue(store(root,manifest).ready("voice"));
++        assertFalse(partial.exists());
++    }
++    @Test public void corruptPartialIsNeverPublished() throws Exception {
++        File root=tmp.newFolder();
++        File partial=new File(root,"voice.part");
++        Files.write(partial.toPath(),new byte[]{1,2,3});
++        ModelStore s=store(root,"bad 3 voice");
++        try { s.install(s.models.get(0),new AtomicBoolean()); fail(); }
++        catch(IOException expected){assertFalse(s.ready("voice"));}
 +    }
 +}
