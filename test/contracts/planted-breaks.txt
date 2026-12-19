@@ -1,0 +1,10 @@
+# Planted breaks for the voice contract: perl substitutions on the released StreamingVoice.kt.
+# test/run-journeys.sh --contracts --planted runs each one; the contract must fail with it.
+# No end flush: the last words of a recording are lost or come late.
+s/stream\.acceptWaveform\(FloatArray\(19200\), 16000\)\n//
+# Half of each microphone frame is lost.
+s/stream\.acceptWaveform\(frame, 16000\)/stream.acceptWaveform(frame.copyOf(frame.size \/ 2), 16000)/
+# No drafts while speaking: decode only at Stop.
+s/stream\.acceptWaveform\(frame, 16000\)\n                decodeReady\(\)/stream.acceptWaveform(frame, 16000)/
+# A draft that repeats the text it already showed.
+s/text = next\n/text = if (text.isEmpty()) next else "\$text \$next"\n/

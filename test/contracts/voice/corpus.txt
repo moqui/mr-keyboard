@@ -1,0 +1,12 @@
+# The fixed voice corpus of the cdv0b contract. One line per recording: <file> | <voice> | <reference words>.
+# A "/" in the words is a 5-second pause. A file ending in -stop.wav has no silence after the last word, as a
+# tap on Stop right after it. make-corpus.sh made the recordings with espeak-ng; they are kept as made.
+v01.wav | en-us | please send the report before noon on friday
+v02.wav | en-us+f3 | the quick brown fox jumps over the lazy dog
+v03.wav | en-us | meet me at the train station after work
+v04.wav | en-gb | turn left at the second light and park behind the bakery
+v05.wav | en-us+m3 | remember to buy milk eggs and bread on the way home
+v06.wav | en-us | the first phrase ends here / and the second phrase starts after a pause
+v07.wav | en-gb+f2 | can you call me back when you have a minute
+v08.wav | en-us | the weather should be clear and warm all weekend
+v09-stop.wav | en-us | send it now

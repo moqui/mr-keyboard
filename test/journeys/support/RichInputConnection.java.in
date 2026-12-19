@@ -1,0 +1,22 @@
+package org.futo.inputmethod.latin;
+
+import android.view.inputmethod.InputConnection;
+
+/** A test editor behind the released RichInputConnection.stillBeforeCursor. */
+public final class RichInputConnection {
+    public interface InputMethodConnectionProvider { InputConnection getCurrentInputConnection(); }
+    public final StringBuilder text = new StringBuilder();
+    public int selectionStart = -1, selectionEnd = -1;
+    private final InputMethodConnectionProvider mConnectionProvider;
+
+    public RichInputConnection() {
+        mConnectionProvider = () -> (n, flags) -> text.substring(Math.max(0, cursor() - n), cursor());
+    }
+    public int cursor() { return selectionEnd < 0 ? text.length() : selectionEnd; }
+    public boolean hasSelection() { return selectionStart >= 0 && selectionStart != selectionEnd; }
+    public boolean hasSlowInputConnection() { return false; }
+    public void deleteTextBeforeCursor(int n) { int c = cursor(); text.delete(c - n, c); }
+    public void commitText(CharSequence s, int position) { text.insert(cursor(), s); }
+
+//@slice ${SRC}/java/src/org/futo/inputmethod/latin/RichInputConnection.java stillBeforeCursor
+}

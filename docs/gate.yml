@@ -1,5 +1,6 @@
 # The gate: one required check for the default branch ruleset (docs/ruleset.json).
-# Each job runs tests that need no secrets, no emulator and no Android build.
+# Each job runs tests that need no secrets, no emulator and no Android build. Local run of the journeys and
+# contracts: test/run-journeys.sh (see its header).
 # No retries: a test that fails once fails the gate.
 name: gate
 
@@ -96,10 +97,50 @@ jobs:
           persist-credentials: false
       - run: bash test/sign-update.sh
 
+  journeys:
+    name: journeys
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      # The story journeys compile the released sources on the host JVM against fakes of the Android classes.
+      # The pinned FUTO revision is fetched and android.patch applied; the Kotlin jars come from Maven Central with
+      # pinned SHA-256. --planted also proves that each planted break of test/journeys/planted-breaks.txt fails.
+      - name: Story journeys, planted breaks and the host unit tests
+        run: |
+          set -eu
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          test -f "$ANDROID_JAR"
+          bash test/run-journeys.sh --existing --planted
+
+  voice-contract:
+    name: voice-contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      # Contract cdv0b: the released recognizer on the fixed corpus. The voice files (662 MB) come from the
+      # models-v1 release of models.txt and are checked against its SHA-256.
+      - name: Voice contract (cdv0b)
+        run: |
+          set -eu
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar" VOICE_MODELS="$RUNNER_TEMP/models"
+          base=$(head -1 models.txt)
+          grep ' voice/' models.txt | while read -r sha size path; do
+            mkdir -p "$VOICE_MODELS/$(dirname "$path")"
+            curl -fsSL "$base${path//\//-}" -o "$VOICE_MODELS/$path"
+            echo "$sha  $VOICE_MODELS/$path" | sha256sum --check
+          done
+          bash test/run-journeys.sh --contracts
+
   gate:
     name: gate
     if: ${{ always() }}
-    needs: [lock, report, models, sign-update]
+    needs: [lock, report, models, sign-update, journeys, voice-contract]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
