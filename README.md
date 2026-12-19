@@ -73,3 +73,5 @@ See [FUTO's license](FUTO-LICENSE.md), [notices](FUTO-NOTICE) and the [streaming
 See [voice attribution](Notice.txt) and the [NVIDIA Open Model License](NVIDIA-License.pdf).
 
 Run `test/models.sh` with a JDK to check download recovery, checksum rejection and offline reuse.
+
+The keyboard has no crash reporter. Crashes are never mailed or uploaded. Run `test/no-acra.sh` to check that the patched source has no ACRA dependency, build setting or call. `build.sh` runs it before Gradle.

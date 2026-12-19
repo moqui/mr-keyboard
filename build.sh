@@ -11,6 +11,7 @@ if [[ ${CHECK_UPSTREAM:-1} == 1 ]]; then
     ./upstream.sh || echo "Upstream check failed. Building the pinned revision." >&2
 fi
 git -C android apply --reverse --check ../android.patch
+test/no-acra.sh
 git -C android submodule update --init --recursive
 layouts=android/java/assets/layouts
 if ! git -C "$layouts" apply --reverse --check "$PWD/layouts.patch" 2>/dev/null; then

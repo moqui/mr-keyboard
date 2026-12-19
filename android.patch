@@ -23,7 +23,7 @@ index baf96c9..af43cd7 100644
  
  The goal is to make a good modern keyboard that stays offline and doesn't spy on you. This keyboard is a fork of [LatinIME, The Android Open-Source Keyboard](https://android.googlesource.com/platform/packages/inputmethods/LatinIME), with significant changes made to it.
 diff --git c/build.gradle w/build.gradle
-index b569e2d..c14cc16 100644
+index b569e2d..60472fb 100644
 --- c/build.gradle
 +++ w/build.gradle
 @@ -84,12 +84,14 @@ final def translationsWithoutEngValues = { final String path ->
@@ -82,15 +82,42 @@ index b569e2d..c14cc16 100644
      final def keystorePropertiesFile = rootProject.file("keystore.properties")
      def releaseSigning = signingConfigs.debug
      if (keystorePropertiesFile.exists()) {
-@@ -270,6 +278,7 @@ android {
-                 it.buildConfigField "String", "ACRA_PASSWORD", "\"\""
-             }
+@@ -235,15 +243,6 @@ android {
+     }
  
-+
+ 
+-    final def crashReportPropertiesFile = rootProject.file("crashreporting.properties")
+-    final def crashReportProperties = new Properties()
+-    if (crashReportPropertiesFile.exists()) {
+-        crashReportProperties.load(new FileInputStream(crashReportPropertiesFile))
+-    } else {
+-        project.logger.lifecycle('crashreporting.properties not found, crash reporting will be disabled')
+-    }
+-
+-
+     buildTypes {
+         debug {
+             minifyEnabled false
+@@ -258,18 +257,6 @@ android {
+         }
+ 
+         buildTypes.each {
+-            if (crashReportPropertiesFile.exists()) {
+-                it.buildConfigField "boolean", "ENABLE_ACRA", crashReportProperties['acraEnabled']
+-                it.buildConfigField "String", "ACRA_URL", crashReportProperties['acraUrl']
+-                it.buildConfigField "String", "ACRA_USER", crashReportProperties['acraUser']
+-                it.buildConfigField "String", "ACRA_PASSWORD", crashReportProperties['acraPassword']
+-            } else {
+-                it.buildConfigField "boolean", "ENABLE_ACRA", "false"
+-                it.buildConfigField "String", "ACRA_URL", "\"\""
+-                it.buildConfigField "String", "ACRA_USER", "\"\""
+-                it.buildConfigField "String", "ACRA_PASSWORD", "\"\""
+-            }
+-
              //it.buildConfigField "String", "FUTOPAY_URL", "\"https://pay.futo.org/api/PaymentPortal?product=voiceinput&success=futo-keyboard%3a%2f%2flicense%2factivate\""
              it.buildConfigField "String", "FUTOPAY_URL", "\"https://pay2.futo.org/checkout/polar/futo-keyboard/futo-keyboard-voiceinput/checkout-ready?success=redirect-to-organization-page\""
              it.buildConfigField "String", "FUTOPAY_PRICE", "\"~\$6.99\""
-@@ -288,7 +297,7 @@ android {
+@@ -288,7 +275,7 @@ android {
              versionNameSuffix "-unstable"
  
              buildConfigField "boolean", "IS_PLAYSTORE_BUILD", "false"
@@ -99,7 +126,7 @@ index b569e2d..c14cc16 100644
              buildConfigField "boolean", "UPDATE_CHECKING_NETWORK", "false"
              buildConfigField "String", "BRANCH", "\"${getBranch()}\""
              getIsDefault().set(true)
-@@ -299,7 +308,7 @@ android {
+@@ -299,7 +286,7 @@ android {
          stable {
              dimension "buildType"
              buildConfigField "boolean", "IS_PLAYSTORE_BUILD", "false"
@@ -108,7 +135,7 @@ index b569e2d..c14cc16 100644
              buildConfigField "boolean", "UPDATE_CHECKING_NETWORK", "false"
              buildConfigField "String", "BRANCH", "\"${getBranch()}\""
  
-@@ -332,11 +341,11 @@ android {
+@@ -332,11 +319,11 @@ android {
                      'java/res',
                      translationsWithoutEngValues('translations/core'),
                      translationsWithoutEngValues('translations/core-ign'),
@@ -122,7 +149,7 @@ index b569e2d..c14cc16 100644
          }
  
          playstore {
-@@ -368,7 +377,8 @@ android {
+@@ -368,7 +355,8 @@ android {
      }
  
      aaptOptions {
@@ -132,7 +159,7 @@ index b569e2d..c14cc16 100644
      }
  
      packagingOptions {
-@@ -402,6 +412,7 @@ android {
+@@ -402,6 +390,7 @@ android {
  }
  
  dependencies {
@@ -140,6 +167,18 @@ index b569e2d..c14cc16 100644
      implementation 'androidx.core:core-ktx:1.13.1'
      implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.4'
      implementation 'androidx.lifecycle:lifecycle-runtime:2.8.4'
+@@ -424,11 +413,6 @@ dependencies {
+     implementation 'androidx.autofill:autofill:1.1.0'
+     implementation 'androidx.window:window:1.3.0'
+ 
+-    stableImplementation 'ch.acra:acra-mail:5.11.1'
+-    stableImplementation 'ch.acra:acra-dialog:5.11.1'
+-    unstableImplementation 'ch.acra:acra-mail:5.11.1'
+-    unstableImplementation 'ch.acra:acra-dialog:5.11.1'
+-
+     implementation 'sh.calvin.reorderable:reorderable:3.0.0'
+ 
+     //implementation 'com.squareup.okhttp3:okhttp:4.11.0'
 diff --git c/java/AndroidManifest.xml w/java/AndroidManifest.xml
 index db1ed1a..d605825 100644
 --- c/java/AndroidManifest.xml
@@ -6668,18 +6707,143 @@ index 000000000..267636e22
 +    }
 +}
 diff --git c/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt w/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt
-index 4998b5d..2c7fb7a 100644
+index 4998b5d..7f36f14 100644
 --- c/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt
 +++ w/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt
-@@ -51,7 +51,7 @@ class CrashLoggingApplication : Application() /*, Configuration.Provider*/ {
+@@ -2,34 +2,26 @@ package org.futo.inputmethod.latin
+ 
+ import android.app.Application
+ import android.content.Context
+-import android.os.UserManager
+-import androidx.compose.runtime.Composable
+-import androidx.compose.ui.platform.LocalContext
+ import androidx.datastore.preferences.core.Preferences
+-//import androidx.work.Configuration
+-import org.acra.ACRA
+-import org.acra.config.dialog
+-//import org.acra.config.httpSender
+-//import org.acra.sender.HttpSender
+-import org.acra.config.mailSender
+-import org.acra.data.StringFormat
+-import org.acra.ktx.initAcra
+ import androidx.core.content.edit
+-import org.acra.builder.ReportBuilder
+-import org.acra.config.CoreConfigurationBuilder
+-import org.acra.data.CrashReportDataFactory
+-import org.futo.inputmethod.latin.settings.Settings
++//import androidx.work.Configuration
+ import org.futo.inputmethod.latin.uix.isDirectBootUnlocked
+-import org.futo.inputmethod.latin.uix.settings.LocalDataStoreCache
+-import org.futo.inputmethod.latin.uix.settings.NavigationItem
+-import org.futo.inputmethod.latin.uix.settings.NavigationItemStyle
+-import org.futo.inputmethod.latin.uix.settings.pages.copyToClipboard
+-import kotlin.collections.plus
+ 
++// No crash reporter: crashes are never mailed or uploaded. Report problems with the in-app report editor.
+ class CrashLoggingApplication : Application() /*, Configuration.Provider*/ {
+     //override val workManagerConfiguration: Configuration
+     //    get() = Configuration.Builder().build()
+ 
++    companion object {
++        fun logPreferences(preferences: Preferences) {
++
++        }
++
++        fun CopyLogsOption() {
++
++        }
++    }
++
+     override fun attachBaseContext(base: Context?) {
+         super.attachBaseContext(base)
+ 
+@@ -50,85 +42,5 @@ class CrashLoggingApplication : Application() /*, Configuration.Provider*/ {
+                 e.printStackTrace()
              }
          }
- 
+-
 -        if(BuildConfig.DEBUG) return
-+        if(BuildConfig.DEBUG || !BuildConfig.ENABLE_ACRA) return
- 
-         val userManager = getSystemService(Context.USER_SERVICE) as UserManager
-         if(userManager.isUserUnlocked) {
+-
+-        val userManager = getSystemService(Context.USER_SERVICE) as UserManager
+-        if(userManager.isUserUnlocked) {
+-            println("Initializing ACRA, as user is unlocked")
+-            initAcra {
+-                reportFormat = StringFormat.JSON
+-
+-                dialog {
+-                    text = getString(
+-                        //if(BuildConfig.ENABLE_ACRA) {
+-                        //    R.string.crashed_text
+-                        //} else {
+-                        R.string.crashed_text_email
+-                        //}
+-                    )
+-                    title = getString(R.string.crashed_title)
+-                    positiveButtonText = getString(R.string.crash_report_accept)
+-                    negativeButtonText = getString(R.string.crash_report_reject)
+-                    resTheme = android.R.style.Theme_DeviceDefault_Dialog
+-                }
+-
+-
+-                //if(BuildConfig.ENABLE_ACRA) {
+-                //    httpSender {
+-                //        uri = BuildConfig.ACRA_URL
+-                //        basicAuthLogin = BuildConfig.ACRA_USER
+-                //        basicAuthPassword = BuildConfig.ACRA_PASSWORD
+-                //        httpMethod = HttpSender.Method.POST
+-                //    }
+-                //} else {
+-                mailSender {
+-                    mailTo = "keyboard@futo.org"
+-                    reportAsFile = true
+-                    reportFileName = "Crash.txt"
+-                    subject = "Keyboard Crash Report"
+-                    body =
+-                        "I experienced this crash. My version: ${BuildConfig.VERSION_NAME}.\n\n(Enter details here if necessary)"
+-                }
+-                //}
+-            }
+-
+-            acraInitialized = true
+-        } else {
+-            println("Skipping ACRA, as user is locked")
+-        }
+-    }
+-
+-    companion object {
+-        var acraInitialized = false
+-
+-        fun logPreferences(preferences: Preferences) {
+-            if(acraInitialized) {
+-                preferences.asMap().forEach {
+-                    ACRA.errorReporter.putCustomData(it.key.name, it.value.toString())
+-                }
+-            }
+-        }
+-
+-        @Composable fun CopyLogsOption() {
+-            val data = LocalDataStoreCache.current
+-            val context = LocalContext.current
+-            NavigationItem(
+-                title = "Copy logs",
+-                subtitle = "May contain sensitive data",
+-                style = NavigationItemStyle.MiscNoArrow,
+-                navigate = {
+-                    val json = CrashReportDataFactory(context, CoreConfigurationBuilder().build())
+-                        .createCrashData(ReportBuilder().message("Copy logs").customData(
+-                            data!!.currPreferences.asMap().map {
+-                                it.key.name to it.value.toString()
+-                            }.toMap() + mapOf("Settings" to Settings.getInstance().current.dump())
+-                        ))
+-                        .toJSON()
+-
+-                    context.copyToClipboard(json)
+-                },
+-            )
+-        }
+     }
+ }
+\ No newline at end of file
 diff --git c/java/unstable/res/values/strings-appname.xml w/java/unstable/res/values/strings-appname.xml
 index f95e4b0..c2bc18c 100644
 --- c/java/unstable/res/values/strings-appname.xml
