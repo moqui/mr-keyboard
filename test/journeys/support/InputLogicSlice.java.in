@@ -1,0 +1,59 @@
+package org.futo.inputmethod.latin.inputlogic;
+
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.text.style.SuggestionSpan;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
+import javax.annotation.Nonnull;
+import org.futo.inputmethod.event.InputTransaction;
+import org.futo.inputmethod.latin.LastComposedWord;
+import org.futo.inputmethod.latin.NgramContext;
+import org.futo.inputmethod.latin.RichInputConnection;
+import org.futo.inputmethod.latin.WordComposer;
+import org.futo.inputmethod.latin.common.Constants;
+import org.futo.inputmethod.latin.common.StringUtils;
+import org.futo.inputmethod.latin.settings.Settings;
+import org.futo.inputmethod.latin.settings.SettingsValues;
+import org.futo.inputmethod.latin.utils.StatsUtils;
+
+/** The released InputLogic methods for undo, rejected corrections and learning, run against a test editor. */
+public final class InputLogicSlice {
+    private static final String TAG = "InputLogic";
+    /** A fixed clock for the sliced code: each reading is one millisecond after the last. */
+    static final class System {
+        static final AtomicLong now = new AtomicLong(1_750_000_000_000L);
+        static long currentTimeMillis() { return now.incrementAndGet(); }
+    }
+    public interface Ime { void addToHistory(String word, boolean wasAutoCapitalized, NgramContext ngramContext,
+            long timeStampInSeconds, boolean blockPotentiallyOffensive, int importance); }
+    public final class Helper {
+        public android.content.Context getContext() { return context; }
+        public Object getCodepointCoordinates(int[] codePoints) { return null; }
+    }
+    private final android.content.Context context;
+    public final RichInputConnection mConnection = new RichInputConnection();
+    public final WordComposer mWordComposer = new WordComposer();
+    public final List<String> learned = new ArrayList<>(), unlearned = new ArrayList<>();
+    public final Ime mIme = (word, caps, ngram, time, offensive, importance) -> learned.add(word);
+    public final Helper mImeHelper = new Helper();
+    public LastComposedWord mLastComposedWord = LastComposedWord.NOT_A_COMPOSED_WORD;
+    public int mSpaceState = SpaceState.NONE;
+
+    public InputLogicSlice(android.content.Context context) { this.context = context; }
+
+    private void unlearnWord(String word, SettingsValues settings, int eventType) { unlearned.add(word); }
+    private void setComposingTextInternal(CharSequence text, int position) { mConnection.commitText(text, position); }
+    private CharSequence getTextWithUnderline(String text) { return text; }
+
+    // Entry points for the journeys.
+    public void backspaceUndo(InputTransaction t) { revertCommit(t, t.mSettingsValues); }
+    public boolean keepsTypedWord(SettingsValues s, String typed, String replacement) { return shouldKeepTypedWord(s, typed, replacement); }
+    public void reject(SettingsValues s, String typed, String replacement) { rememberRejection(s, typed, replacement); }
+    public void commitWord(SettingsValues s, String word) { performAdditionToUserHistoryDictionary(s, word, NgramContext.EMPTY, 1); }
+
+//@slice ${SRC}/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java correctionHistory userUnlocked clearRejectedCorrections correctionKey shouldKeepTypedWord rememberRejection revertCommit performAdditionToUserHistoryDictionary
+}
