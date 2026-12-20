@@ -97,7 +97,7 @@ echo "# sources: $src"
 released=(java/src/org/futo/inputmethod/latin/InputAttributes.java java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java
     java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java java/src/org/futo/inputmethod/latin/inputlogic/SpaceState.java
     common/src/org/futo/inputmethod/latin/common/Constants.java common/src/org/futo/inputmethod/latin/common/StringUtils.java
-    voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java)
+    voiceinput-shared/src/main/java/org/moqui/models/AttemptEmitter.java voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java)
 kotlin_src=(java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt java/src/org/futo/inputmethod/latin/uix/settings/BadWords.kt)
 sliced=(java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java java/src/org/futo/inputmethod/latin/RichInputConnection.java
     java/src/org/futo/inputmethod/latin/settings/SettingsValues.java)

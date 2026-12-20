@@ -1,7 +1,7 @@
-diff --git c/.gitignore w/.gitignore
+diff --git a/.gitignore b/.gitignore
 index 0159a02..ca81862 100644
---- c/.gitignore
-+++ w/.gitignore
+--- a/.gitignore
++++ b/.gitignore
 @@ -12,4 +12,5 @@ java/res/raw/mozc.data
  .cxx
  java/src/org/futo/inputmethod/keyboard/internal/KeyboardTextsTable.java
@@ -10,10 +10,10 @@ index 0159a02..ca81862 100644
 \ No newline at end of file
 +atl/
 +/java/assets/small_en_acft_q8_0.bin
-diff --git c/README.md w/README.md
+diff --git a/README.md b/README.md
 index baf96c9..af43cd7 100644
---- c/README.md
-+++ w/README.md
+--- a/README.md
++++ b/README.md
 @@ -1,3 +1,7 @@
 +# Mr. Keyboard and Mr. Voice
 +
@@ -22,10 +22,10 @@ index baf96c9..af43cd7 100644
  # FUTO Keyboard
  
  The goal is to make a good modern keyboard that stays offline and doesn't spy on you. This keyboard is a fork of [LatinIME, The Android Open-Source Keyboard](https://android.googlesource.com/platform/packages/inputmethods/LatinIME), with significant changes made to it.
-diff --git c/build.gradle w/build.gradle
+diff --git a/build.gradle b/build.gradle
 index b569e2d..c14cc16 100644
---- c/build.gradle
-+++ w/build.gradle
+--- a/build.gradle
++++ b/build.gradle
 @@ -84,12 +84,14 @@ final def translationsWithoutEngValues = { final String path ->
      tasks.register("prepareResFilter${taskNameSuffix}", Copy) {
          from(sourceDir) {
@@ -140,10 +140,10 @@ index b569e2d..c14cc16 100644
      implementation 'androidx.core:core-ktx:1.13.1'
      implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.4'
      implementation 'androidx.lifecycle:lifecycle-runtime:2.8.4'
-diff --git c/java/AndroidManifest.xml w/java/AndroidManifest.xml
-index db1ed1a..d605825 100644
---- c/java/AndroidManifest.xml
-+++ w/java/AndroidManifest.xml
+diff --git a/java/AndroidManifest.xml b/java/AndroidManifest.xml
+index db1ed1a..bcdb63c 100644
+--- a/java/AndroidManifest.xml
++++ b/java/AndroidManifest.xml
 @@ -16,6 +16,7 @@
  
  <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -169,7 +169,7 @@ index db1ed1a..d605825 100644
          <!-- Services -->
          <service android:name=".LatinIME"
               android:label="@string/english_ime_name"
-@@ -222,7 +224,8 @@
+@@ -222,6 +224,7 @@
  
      <!-- To query enabled input methods for voice IME detection -->
      <queries>
@@ -177,8 +177,7 @@ index db1ed1a..d605825 100644
          <intent>
              <action android:name="android.view.InputMethod" />
          </intent>
-     </queries>
-diff --git c/java/res/drawable-xxxhdpi/mr_keycap.webp w/java/res/drawable-xxxhdpi/mr_keycap.webp
+diff --git a/java/res/drawable-xxxhdpi/mr_keycap.webp b/java/res/drawable-xxxhdpi/mr_keycap.webp
 new file mode 100644
 index 0000000000000000000000000000000000000000..db6ffe56364faf417e32ba3b4a2ccde07232d50c
 GIT binary patch
@@ -397,10 +396,10 @@ lzLH%<ezLa&jhKmuGK@hWB|T253kvauzS{qN;s5}E{{uugqiFyD
 literal 0
 HcmV?d00001
 
-diff --git c/java/res/drawable/ic_launcher_foreground.xml w/java/res/drawable/ic_launcher_foreground.xml
+diff --git a/java/res/drawable/ic_launcher_foreground.xml b/java/res/drawable/ic_launcher_foreground.xml
 index ff7b15d..facd6cc 100644
---- c/java/res/drawable/ic_launcher_foreground.xml
-+++ w/java/res/drawable/ic_launcher_foreground.xml
+--- a/java/res/drawable/ic_launcher_foreground.xml
++++ b/java/res/drawable/ic_launcher_foreground.xml
 @@ -1,52 +1,9 @@
  <vector xmlns:android="http://schemas.android.com/apk/res/android"
 -    android:width="108dp"
@@ -460,20 +459,20 @@ index ff7b15d..facd6cc 100644
      </group>
 -  </group>
  </vector>
-diff --git c/java/res/drawable/mr_tools.xml w/java/res/drawable/mr_tools.xml
+diff --git a/java/res/drawable/mr_tools.xml b/java/res/drawable/mr_tools.xml
 new file mode 100644
 index 0000000..6d8efd5
 --- /dev/null
-+++ w/java/res/drawable/mr_tools.xml
++++ b/java/res/drawable/mr_tools.xml
 @@ -0,0 +1,4 @@
 +<vector xmlns:android="http://schemas.android.com/apk/res/android"
 +    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
 +    <path android:fillColor="#FFFFFFFF" android:pathData="M4,3h6v7h-7v-6Q3,3 4,3Z M14,3h6Q21,3 21,4v6h-7Z M3,14h7v7h-6Q3,21 3,20Z M14,14h7v6Q21,21 20,21h-6Z"/>
 +</vector>
-diff --git c/java/res/mipmap-anydpi-v26/ic_launcher.xml w/java/res/mipmap-anydpi-v26/ic_launcher.xml
+diff --git a/java/res/mipmap-anydpi-v26/ic_launcher.xml b/java/res/mipmap-anydpi-v26/ic_launcher.xml
 index ef49c99..0ee4202 100644
---- c/java/res/mipmap-anydpi-v26/ic_launcher.xml
-+++ w/java/res/mipmap-anydpi-v26/ic_launcher.xml
+--- a/java/res/mipmap-anydpi-v26/ic_launcher.xml
++++ b/java/res/mipmap-anydpi-v26/ic_launcher.xml
 @@ -1,6 +1,6 @@
  <?xml version="1.0" encoding="utf-8"?>
  <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
@@ -483,10 +482,10 @@ index ef49c99..0ee4202 100644
      <monochrome android:drawable="@drawable/ic_launcher_foreground"/>
  </adaptive-icon>
 \ No newline at end of file
-diff --git c/java/res/mipmap-anydpi-v26/ic_launcher_round.xml w/java/res/mipmap-anydpi-v26/ic_launcher_round.xml
+diff --git a/java/res/mipmap-anydpi-v26/ic_launcher_round.xml b/java/res/mipmap-anydpi-v26/ic_launcher_round.xml
 index ef49c99..0ee4202 100644
---- c/java/res/mipmap-anydpi-v26/ic_launcher_round.xml
-+++ w/java/res/mipmap-anydpi-v26/ic_launcher_round.xml
+--- a/java/res/mipmap-anydpi-v26/ic_launcher_round.xml
++++ b/java/res/mipmap-anydpi-v26/ic_launcher_round.xml
 @@ -1,6 +1,6 @@
  <?xml version="1.0" encoding="utf-8"?>
  <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
@@ -496,7 +495,7 @@ index ef49c99..0ee4202 100644
      <monochrome android:drawable="@drawable/ic_launcher_foreground"/>
  </adaptive-icon>
 \ No newline at end of file
-diff --git c/java/res/mipmap-hdpi/ic_launcher.png w/java/res/mipmap-hdpi/ic_launcher.png
+diff --git a/java/res/mipmap-hdpi/ic_launcher.png b/java/res/mipmap-hdpi/ic_launcher.png
 index 08f32206d84a4a24ceace410ac49264400a20146..7e32be0d262838279701d5b14b46c49d4159047e 100644
 GIT binary patch
 literal 6009
@@ -659,7 +658,7 @@ z5sn&l7(ptn3VDM)gKv#GE)#1xdTyxY<egs2$!jb7yUn`5?>QYcpcd3rTHCt@6`N=n
 zcJDFRF*IcGV(_+dpa#@Zo8f((ibu<sRn}FnUR_tMT1{Qms<o^dr~$R0rng{F+ZLdi
 eW}0bc74|Pcp-1b%&qz@K0000<MNUMnLSTZ%+Uu(T
 
-diff --git c/java/res/mipmap-hdpi/ic_launcher_round.png w/java/res/mipmap-hdpi/ic_launcher_round.png
+diff --git a/java/res/mipmap-hdpi/ic_launcher_round.png b/java/res/mipmap-hdpi/ic_launcher_round.png
 index 7939c5c5b38d92d5689cfe4a0f81cefc79987096..7e32be0d262838279701d5b14b46c49d4159047e 100644
 GIT binary patch
 literal 6009
@@ -858,7 +857,7 @@ zrQiXt+y{N_OqNu%;)t}xQg?F`47r@$ZPX;)x}_U%7Q@bhnd1=ToigwlZMbG(ysVC4
 zGX+l_+Kp4{Blfu4AY~dHIbb&6kPg6SwBcH~$G|N{{{wiJyK-26^d<lR002ovPDHLk
 FV1n(ko!<Ze
 
-diff --git c/java/res/mipmap-mdpi/ic_launcher.png w/java/res/mipmap-mdpi/ic_launcher.png
+diff --git a/java/res/mipmap-mdpi/ic_launcher.png b/java/res/mipmap-mdpi/ic_launcher.png
 index 8d8cbadf7dc16c8c6b7710c7c6fbe10f95ae2bf3..b56cffc0e288e9c258c4b619ba9c50747019ad5c 100644
 GIT binary patch
 delta 3461
@@ -962,7 +961,7 @@ zdla$Sp3>B4R4_Sg_^44X)^rm*i^n^8sU%KbEs{xI&HO4RH1|Xe*7ojS4!5*K`=Co6
 zNB{x{Fr6^Ma&+L+W30kQnhCf!t6>gm(bUv$@x21a;S81x&zKpg0k!<+;swGMi$d|F
 hS@D1cJ0yca{sH<@0_oZr2fY9Q002ovPDHLkV1lVy>uUf2
 
-diff --git c/java/res/mipmap-mdpi/ic_launcher_round.png w/java/res/mipmap-mdpi/ic_launcher_round.png
+diff --git a/java/res/mipmap-mdpi/ic_launcher_round.png b/java/res/mipmap-mdpi/ic_launcher_round.png
 index a0275a731fa0f4504b877523420d78d04ff92842..b56cffc0e288e9c258c4b619ba9c50747019ad5c 100644
 GIT binary patch
 delta 3461
@@ -1088,7 +1087,7 @@ z+qCc7-sE^hl-+fSX`L%^XA#%lqb7UdDRqGRVlFYwT?rb{f=BS;%K~Jyl4XYY;o|1C
 zX7a%T#rS3qLsA4>(b3WFmN9KhZi#JI2B42QJd<fa3m)mMs)-HPw<uJKEX1u8yUOn1
 q{~vxP1AWXzgGPFjV#9AZ&i@M-LHjPUhE-tz0000<MNUMnLSTYr^gq)8
 
-diff --git c/java/res/mipmap-xhdpi/ic_launcher.png w/java/res/mipmap-xhdpi/ic_launcher.png
+diff --git a/java/res/mipmap-xhdpi/ic_launcher.png b/java/res/mipmap-xhdpi/ic_launcher.png
 index 3f9fcc38a0897e1fb5640b8a8af85f1c44bbf5a9..c45092218023eff282987be7467ab2ca8affac9e 100644
 GIT binary patch
 literal 9274
@@ -1329,7 +1328,7 @@ z<dQzqz0S&kOCGH2l?)zOzUlQ<FGaq){kpBRrCg_vyyO*GifG_w5xI)Dq^yvp;4jH2
 zDQ)%<AGuK>cV{}qTT%iB<ko-cB;1?C7kvuRYF;;HQA~~n00003U1ObUEr*Ez0i+gJ
 AG5`Po
 
-diff --git c/java/res/mipmap-xhdpi/ic_launcher_round.png w/java/res/mipmap-xhdpi/ic_launcher_round.png
+diff --git a/java/res/mipmap-xhdpi/ic_launcher_round.png b/java/res/mipmap-xhdpi/ic_launcher_round.png
 index d215dad5532bb56c46db4be1e0038f46827012db..c45092218023eff282987be7467ab2ca8affac9e 100644
 GIT binary patch
 literal 9274
@@ -1623,7 +1622,7 @@ zjzP%6(+h(Fxb!N3|Dz5xpmngeEPrP&M`ODfydeX!AhS&yK3I`E1bZzwg@fVn=VNix
 zAf3l+7*zqpaQxvM(0~?g&=x$}4IV{-(S%a~gbV;il|y_k=tR3_UH%Qyad=@WM1-aQ
 O0000<MNUMnLSTYnv9Is|
 
-diff --git c/java/res/mipmap-xxhdpi/ic_launcher.png w/java/res/mipmap-xxhdpi/ic_launcher.png
+diff --git a/java/res/mipmap-xxhdpi/ic_launcher.png b/java/res/mipmap-xxhdpi/ic_launcher.png
 index 3cc404504f7596e5437920e79d175e8a0dff3e32..e0e789376d20ad92d6bc7ac02c6fcd9534e9c569 100644
 GIT binary patch
 literal 16613
@@ -2026,7 +2025,7 @@ znxcH5FSj5!ejdlp4f)=KBsYq~iL}ziJ5#DKGf3O|l%bs2+ffs&<2+5#esg$IA`q_V
 zX1s6`>+>a_JY4rSq5`{Zu)k18sB~~{!@lI<`|ldFyQau-I~B^<yMO}#0Dz{du1cAb
 HP3S)W6U>sj
 
-diff --git c/java/res/mipmap-xxhdpi/ic_launcher_round.png w/java/res/mipmap-xxhdpi/ic_launcher_round.png
+diff --git a/java/res/mipmap-xxhdpi/ic_launcher_round.png b/java/res/mipmap-xxhdpi/ic_launcher_round.png
 index e6e227e8ba8d9404a1a0e26b738f7fd8b3a11bb6..e0e789376d20ad92d6bc7ac02c6fcd9534e9c569 100644
 GIT binary patch
 literal 16613
@@ -2517,7 +2516,7 @@ zGz6v=2p<M5v<Aqa2L6WckOz5DMi2#cp-$9|XW&_QCZ4UHo^;am!=xsZnpA>V&<qeb
 zv;>3?Kx^~{@jddQ49W_ksL7%eW`HLlT$x;IfDCHL->XS7Xvy+FWN3L58siv(00000
 LNkvXXu0mjf=TsC!
 
-diff --git c/java/res/mipmap-xxxhdpi/ic_launcher.png w/java/res/mipmap-xxxhdpi/ic_launcher.png
+diff --git a/java/res/mipmap-xxxhdpi/ic_launcher.png b/java/res/mipmap-xxxhdpi/ic_launcher.png
 index 1f6a82573e6c89f38a188d6ec7306bd9e302389c..7dcee1c189a3870bcd805f568645aedd98842516 100644
 GIT binary patch
 literal 25710
@@ -3121,7 +3120,7 @@ z*TudAJqYUWB0}3y#-lHSx)OqUHfFB<r*z7c!9!C#Xasoy7Dl*(V5*VCDKqa_o}Ch?
 z(HF)`&G%Bj91txff@optZw#1e(syr$jv3E8{kLbzf4TzzX*$Q<Rz=~*0001LkF}JF
 I6)l4P4V?*8W&i*H
 
-diff --git c/java/res/mipmap-xxxhdpi/ic_launcher_round.png w/java/res/mipmap-xxxhdpi/ic_launcher_round.png
+diff --git a/java/res/mipmap-xxxhdpi/ic_launcher_round.png b/java/res/mipmap-xxxhdpi/ic_launcher_round.png
 index c533c4fb922c897f487efe6185a987d361777f43..7dcee1c189a3870bcd805f568645aedd98842516 100644
 GIT binary patch
 literal 25710
@@ -3854,10 +3853,10 @@ z(oXo3>zZhmjPXX;U<A`^m)H|`BhsS?*(5|!!c*cW6%2+5i8i?kEl^TFL74_#(lkMh
 z22s+AHMltFNk4%Qjk03|_flHoK`lhHSW^W}rUa|O1YsWyU<?%AQkxbkQl!60j;tA}
 v8Ne$1YRtQzKt7TkHP5!^gS~zG<r6jT_O;Kg0lyRg003kp6vS&pje`CULaZ}*
 
-diff --git c/java/res/values-sw430dp/config-per-form-factor.xml w/java/res/values-sw430dp/config-per-form-factor.xml
+diff --git a/java/res/values-sw430dp/config-per-form-factor.xml b/java/res/values-sw430dp/config-per-form-factor.xml
 index 8868081..8c5c309 100644
---- c/java/res/values-sw430dp/config-per-form-factor.xml
-+++ w/java/res/values-sw430dp/config-per-form-factor.xml
+--- a/java/res/values-sw430dp/config-per-form-factor.xml
++++ b/java/res/values-sw430dp/config-per-form-factor.xml
 @@ -22,7 +22,7 @@
  <resources>
      <bool name="config_enable_show_key_preview_popup_option">true</bool>
@@ -3867,10 +3866,10 @@ index 8868081..8c5c309 100644
      <bool name="config_default_sound_enabled">false</bool>
      <bool name="config_enable_show_voice_key_option">true</bool>
      <bool name="config_key_selection_by_dragging_finger">true</bool>
-diff --git c/java/res/values-sw600dp/config-per-form-factor.xml w/java/res/values-sw600dp/config-per-form-factor.xml
+diff --git a/java/res/values-sw600dp/config-per-form-factor.xml b/java/res/values-sw600dp/config-per-form-factor.xml
 index 0872458..af30ad0 100644
---- c/java/res/values-sw600dp/config-per-form-factor.xml
-+++ w/java/res/values-sw600dp/config-per-form-factor.xml
+--- a/java/res/values-sw600dp/config-per-form-factor.xml
++++ b/java/res/values-sw600dp/config-per-form-factor.xml
 @@ -22,8 +22,8 @@
  <resources>
      <bool name="config_enable_show_key_preview_popup_option">true</bool>
@@ -3882,10 +3881,10 @@ index 0872458..af30ad0 100644
      <bool name="config_enable_show_voice_key_option">false</bool>
      <bool name="config_key_selection_by_dragging_finger">true</bool>
      <!-- Showing more keys keyboard, just above the touched point if true, aligned to the key if
-diff --git c/java/res/values-sw768dp/config-per-form-factor.xml w/java/res/values-sw768dp/config-per-form-factor.xml
+diff --git a/java/res/values-sw768dp/config-per-form-factor.xml b/java/res/values-sw768dp/config-per-form-factor.xml
 index fe33734..96fed7e 100644
---- c/java/res/values-sw768dp/config-per-form-factor.xml
-+++ w/java/res/values-sw768dp/config-per-form-factor.xml
+--- a/java/res/values-sw768dp/config-per-form-factor.xml
++++ b/java/res/values-sw768dp/config-per-form-factor.xml
 @@ -22,8 +22,8 @@
  <resources>
      <bool name="config_enable_show_key_preview_popup_option">true</bool>
@@ -3897,10 +3896,10 @@ index fe33734..96fed7e 100644
      <bool name="config_enable_show_voice_key_option">false</bool>
      <bool name="config_key_selection_by_dragging_finger">true</bool>
      <!-- Showing more keys keyboard, just above the touched point if true, aligned to the key if
-diff --git c/java/res/values/config-common.xml w/java/res/values/config-common.xml
+diff --git a/java/res/values/config-common.xml b/java/res/values/config-common.xml
 index 5acb28e..e3d7f1c 100644
---- c/java/res/values/config-common.xml
-+++ w/java/res/values/config-common.xml
+--- a/java/res/values/config-common.xml
++++ b/java/res/values/config-common.xml
 @@ -19,7 +19,7 @@
  -->
  
@@ -3910,10 +3909,10 @@ index 5acb28e..e3d7f1c 100644
      <!-- Default value for next word prediction: after entering a word and a space only, should we
           look at input history to suggest a hopefully helpful suggestions for the next word? -->
      <bool name="config_default_next_word_prediction">true</bool>
-diff --git c/java/res/values/config-per-form-factor.xml w/java/res/values/config-per-form-factor.xml
+diff --git a/java/res/values/config-per-form-factor.xml b/java/res/values/config-per-form-factor.xml
 index 67fc751..ba63ff2 100644
---- c/java/res/values/config-per-form-factor.xml
-+++ w/java/res/values/config-per-form-factor.xml
+--- a/java/res/values/config-per-form-factor.xml
++++ b/java/res/values/config-per-form-factor.xml
 @@ -22,7 +22,7 @@
  <resources>
      <bool name="config_enable_show_key_preview_popup_option">true</bool>
@@ -3923,10 +3922,10 @@ index 67fc751..ba63ff2 100644
      <bool name="config_default_sound_enabled">false</bool>
      <bool name="config_enable_show_voice_key_option">true</bool>
      <bool name="config_key_selection_by_dragging_finger">true</bool>
-diff --git c/java/res/values/strings-appname.xml w/java/res/values/strings-appname.xml
+diff --git a/java/res/values/strings-appname.xml b/java/res/values/strings-appname.xml
 index 1134427..e26aa5b 100644
---- c/java/res/values/strings-appname.xml
-+++ w/java/res/values/strings-appname.xml
+--- a/java/res/values/strings-appname.xml
++++ b/java/res/values/strings-appname.xml
 @@ -1,14 +1,14 @@
  <?xml version="1.0" encoding="utf-8"?>
  <resources>
@@ -3947,10 +3946,10 @@ index 1134427..e26aa5b 100644
 +    <string name="android_spell_checker_settings">Mr. Spell Checker Settings</string>
  </resources>
 \ No newline at end of file
-diff --git c/java/res/values/strings-uix.xml w/java/res/values/strings-uix.xml
+diff --git a/java/res/values/strings-uix.xml b/java/res/values/strings-uix.xml
 index a515d65..3a2ce4a 100644
---- c/java/res/values/strings-uix.xml
-+++ w/java/res/values/strings-uix.xml
+--- a/java/res/values/strings-uix.xml
++++ b/java/res/values/strings-uix.xml
 @@ -1,5 +1,6 @@
  <?xml version="1.0" encoding="utf-8"?>
  <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
@@ -4159,10 +4158,10 @@ index a515d65..3a2ce4a 100644
 +    <string name="mr_engine_docs">FUTO engine documentation</string>
 +    <string name="mr_activated">Mr. Keyboard is active</string>
  </resources>
-diff --git c/java/res/xml/method.xml w/java/res/xml/method.xml
+diff --git a/java/res/xml/method.xml b/java/res/xml/method.xml
 index d112e27..16d1304 100644
---- c/java/res/xml/method.xml
-+++ w/java/res/xml/method.xml
+--- a/java/res/xml/method.xml
++++ b/java/res/xml/method.xml
 @@ -6,7 +6,7 @@
      android:supportsSwitchingToNextInputMethod="true"
      android:supportsInlineSuggestions="true"
@@ -4172,10 +4171,10 @@ index d112e27..16d1304 100644
          android:label="@string/english_ime_name"
          android:imeSubtypeMode="keyboard"
          android:isAsciiCapable="true"
-diff --git c/java/src/org/futo/inputmethod/engine/general/ActionInputTransactionIME.kt w/java/src/org/futo/inputmethod/engine/general/ActionInputTransactionIME.kt
+diff --git a/java/src/org/futo/inputmethod/engine/general/ActionInputTransactionIME.kt b/java/src/org/futo/inputmethod/engine/general/ActionInputTransactionIME.kt
 index 5906d48..90ddfbe 100644
---- c/java/src/org/futo/inputmethod/engine/general/ActionInputTransactionIME.kt
-+++ w/java/src/org/futo/inputmethod/engine/general/ActionInputTransactionIME.kt
+--- a/java/src/org/futo/inputmethod/engine/general/ActionInputTransactionIME.kt
++++ b/java/src/org/futo/inputmethod/engine/general/ActionInputTransactionIME.kt
 @@ -16,8 +16,8 @@ import org.futo.inputmethod.latin.uix.utils.TextContext
  import org.futo.inputmethod.v2keyboard.KeyboardLayoutSetV2
  
@@ -4218,10 +4217,10 @@ index 5906d48..90ddfbe 100644
      }
  
      fun ensureFinished() {
-diff --git c/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt w/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt
+diff --git a/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt b/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt
 index 1df934a..bbf630f 100644
---- c/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt
-+++ w/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt
+--- a/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt
++++ b/java/src/org/futo/inputmethod/engine/general/GeneralIME.kt
 @@ -209,6 +209,7 @@ class GeneralIME(val helper: IMEHelper) : IMEInterface, WordLearner, SuggestionS
      }
  
@@ -4238,10 +4237,10 @@ index 1df934a..bbf630f 100644
          dictionaryFacilitator.clearUserHistoryDictionary(context)
          resetDictionaryFacilitator(force = true)
      }
-diff --git c/java/src/org/futo/inputmethod/latin/InputAttributes.java w/java/src/org/futo/inputmethod/latin/InputAttributes.java
+diff --git a/java/src/org/futo/inputmethod/latin/InputAttributes.java b/java/src/org/futo/inputmethod/latin/InputAttributes.java
 index 83bd4d4..1e3a882 100644
---- c/java/src/org/futo/inputmethod/latin/InputAttributes.java
-+++ w/java/src/org/futo/inputmethod/latin/InputAttributes.java
+--- a/java/src/org/futo/inputmethod/latin/InputAttributes.java
++++ b/java/src/org/futo/inputmethod/latin/InputAttributes.java
 @@ -102,12 +102,12 @@ public final class InputAttributes {
                          + " imeOptions=0x%08x", inputType, editorInfo.imeOptions));
              }
@@ -4274,10 +4273,10 @@ index 83bd4d4..1e3a882 100644
          @SuppressWarnings("deprecation")
          final boolean deprecatedNoMicrophone = InputAttributes.inPrivateImeOptions(
                  null, NO_MICROPHONE_COMPAT, mEditorInfo);
-diff --git c/java/src/org/futo/inputmethod/latin/LatinIME.kt w/java/src/org/futo/inputmethod/latin/LatinIME.kt
+diff --git a/java/src/org/futo/inputmethod/latin/LatinIME.kt b/java/src/org/futo/inputmethod/latin/LatinIME.kt
 index 3e933a3..b0e8deb 100644
---- c/java/src/org/futo/inputmethod/latin/LatinIME.kt
-+++ w/java/src/org/futo/inputmethod/latin/LatinIME.kt
+--- a/java/src/org/futo/inputmethod/latin/LatinIME.kt
++++ b/java/src/org/futo/inputmethod/latin/LatinIME.kt
 @@ -1,4 +1,5 @@
  package org.futo.inputmethod.latin
 +import org.moqui.models.ModelJob
@@ -4337,10 +4336,10 @@ index 3e933a3..b0e8deb 100644
          forceUnlockDatastore(this)
  
          Log.i("LatinIME", "Device has been unlocked, reloading settings")
-diff --git c/java/src/org/futo/inputmethod/latin/RichInputConnection.java w/java/src/org/futo/inputmethod/latin/RichInputConnection.java
+diff --git a/java/src/org/futo/inputmethod/latin/RichInputConnection.java b/java/src/org/futo/inputmethod/latin/RichInputConnection.java
 index e4f1428..8f90bed 100644
---- c/java/src/org/futo/inputmethod/latin/RichInputConnection.java
-+++ w/java/src/org/futo/inputmethod/latin/RichInputConnection.java
+--- a/java/src/org/futo/inputmethod/latin/RichInputConnection.java
++++ b/java/src/org/futo/inputmethod/latin/RichInputConnection.java
 @@ -147,6 +147,14 @@ public final class RichInputConnection implements PrivateCommandPerformer {
          mNestLevel = 0;
      }
@@ -4356,10 +4355,10 @@ index e4f1428..8f90bed 100644
      public boolean isConnected() {
          return mIC != null;
      }
-diff --git c/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt w/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
+diff --git a/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt b/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
 index fd19225..e7564c5 100644
---- c/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
-+++ w/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
+--- a/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
++++ b/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
 @@ -1,4 +1,5 @@
  package org.futo.inputmethod.latin
 +import org.moqui.models.ModelJob
@@ -4399,11 +4398,11 @@ index fd19225..e7564c5 100644
  
          if(!composedData.mIsBatchMode && composedData.mInputPointers.pointerSize == 0 && composedData.mTypedWord.isEmpty()) {
              return getPredictions(
-diff --git c/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java w/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java
+diff --git a/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java b/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java
 new file mode 100644
 index 0000000..049656c
 --- /dev/null
-+++ w/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java
++++ b/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java
 @@ -0,0 +1,30 @@
 +package org.futo.inputmethod.latin.inputlogic;
 +
@@ -4435,11 +4434,48 @@ index 0000000..049656c
 +        }
 +    }
 +}
-diff --git c/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java w/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java
-index 2281f4c..550ceb4 100644
---- c/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java
-+++ w/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java
-@@ -834,7 +834,9 @@ public final class InputLogic {
+diff --git a/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java b/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java
+index 2281f4c..d8f13cc 100644
+--- a/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java
++++ b/java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java
+@@ -748,8 +748,20 @@ public final class InputLogic {
+         mImeHelper.updateBoostedCodePoints(boostedCodePoints);
+     }
+ 
++    private static boolean allowsTelemetry(final SettingsValues settingsValues) {
++        return settingsValues != null && settingsValues.mInputAttributes != null
++                && !settingsValues.mInputAttributes.mNoLearning
++                && !settingsValues.mInputAttributes.mIsPasswordField
++                && !settingsValues.mInputAttributes.mIsEmailField
++                && !settingsValues.mInputAttributes.mIsUriField;
++    }
++
+     public void onStartBatchInput(final SettingsValues settingsValues,
+             final KeyboardSwitcher keyboardSwitcher) {
++        if (allowsTelemetry(settingsValues)) {
++            org.moqui.models.AttemptEmitter.start(org.moqui.models.AttemptEmitter.TASK_SWIPE_WORD);
++            org.moqui.models.AttemptEmitter.pointer(org.moqui.models.AttemptEmitter.TASK_SWIPE_WORD);
++        }
+         mWordBeingCorrectedByCursor = null;
+         mInputLogicHandler.onStartBatchInput();
+ 
+@@ -816,11 +828,15 @@ public final class InputLogic {
+     }
+ 
+     public void onEndBatchInput(final InputPointers batchPointers) {
++        org.moqui.models.AttemptEmitter.step(org.moqui.models.AttemptEmitter.TASK_SWIPE_WORD);
++        org.moqui.models.AttemptEmitter.waitStart(org.moqui.models.AttemptEmitter.TASK_SWIPE_WORD);
+         mInputLogicHandler.updateTailBatchInput(batchPointers, mAutoCommitSequenceNumber);
+         ++mAutoCommitSequenceNumber;
+     }
+ 
+     public void onCancelBatchInput() {
++        org.moqui.models.AttemptEmitter.end(org.moqui.models.AttemptEmitter.TASK_SWIPE_WORD,
++                org.moqui.models.AttemptEmitter.OUTCOME_CANCELLED);
+         mInputLogicHandler.onCancelBatchInput();
+         mIme.setNeutralSuggestionStrip();
+     }
+@@ -834,7 +850,9 @@ public final class InputLogic {
          }
          if (!suggestedWords.isEmpty()) {
              suggestedWords.mWillAutoCorrect = suggestedWords.mWillAutoCorrect
@@ -4450,7 +4486,46 @@ index 2281f4c..550ceb4 100644
              final SuggestedWordInfo suggestedWordInfo;
              if (suggestedWords.mWillAutoCorrect) {
                  suggestedWordInfo = suggestedWords.getInfo(SuggestedWords.INDEX_OF_AUTO_CORRECTION);
-@@ -2189,6 +2191,47 @@ public final class InputLogic {
+@@ -1108,6 +1126,10 @@ public final class InputLogic {
+      */
+     private void handleNonSeparatorEvent(final Event event, final SettingsValues settingsValues,
+             final InputTransaction inputTransaction) {
++        if (allowsTelemetry(settingsValues)) {
++            org.moqui.models.AttemptEmitter.ensureStarted(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD);
++            org.moqui.models.AttemptEmitter.key(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD);
++        }
+         final int codePoint = event.mCodePoint;
+         // TODO: refactor this method to stop flipping isComposingWord around all the time, and
+         // make it shorter (possibly cut into several pieces). Also factor
+@@ -1456,6 +1478,9 @@ public final class InputLogic {
+                     unlearnWord(rejectedSuggestion, inputTransaction.mSettingsValues,
+                             Constants.EVENT_REJECTION);
+                 }
++                if (allowsTelemetry(inputTransaction.mSettingsValues)) {
++                    org.moqui.models.AttemptEmitter.undo(org.moqui.models.AttemptEmitter.UNDO_SWIPE);
++                }
+                 StatsUtils.onBackspaceWordDelete(rejectedSuggestion.length());
+             } else if(deleteWholeWords) {
+                 final String removedWord = mWordComposer.getTypedWord();
+@@ -1464,8 +1489,17 @@ public final class InputLogic {
+                     unlearnWord(removedWord, inputTransaction.mSettingsValues,
+                             Constants.EVENT_BACKSPACE);
+                 }
++                if (allowsTelemetry(inputTransaction.mSettingsValues)
++                        && org.moqui.models.AttemptEmitter.isActive(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD)) {
++                    org.moqui.models.AttemptEmitter.backtrack(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD);
++                }
+             } else {
+                 mWordComposer.applyProcessedEvent(event);
++                if (allowsTelemetry(inputTransaction.mSettingsValues)
++                        && org.moqui.models.AttemptEmitter.isActive(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD)) {
++                    org.moqui.models.AttemptEmitter.key(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD);
++                    org.moqui.models.AttemptEmitter.backtrack(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD);
++                }
+                 StatsUtils.onBackspacePressed(1);
+             }
+             if (mWordComposer.isComposingWord()) {
+@@ -2189,6 +2223,47 @@ public final class InputLogic {
          }
      }
  
@@ -4498,7 +4573,7 @@ index 2281f4c..550ceb4 100644
      /**
       * Reverts a previous commit with auto-correction.
       *
-@@ -2212,22 +2255,20 @@ public final class InputLogic {
+@@ -2212,22 +2287,20 @@ public final class InputLogic {
          final boolean usePhantomSpace = separatorString.equals(Constants.STRING_SPACE);
          // We want java chars, not codepoints for the following.
          int separatorLength = separatorString.length();
@@ -4531,15 +4606,51 @@ index 2281f4c..550ceb4 100644
              unlearnWord(committedWordString, inputTransaction.mSettingsValues,
                      Constants.EVENT_REVERT);
          }
-@@ -2288,6 +2329,7 @@ public final class InputLogic {
+@@ -2288,6 +2361,10 @@ public final class InputLogic {
                      mImeHelper.getCodepointCoordinates(codePoints));
              setComposingTextInternal(getTextWithUnderline(textToCommit.toString()), 1);
          }
-+        if (diagnostic) org.moqui.mobile.IssueReport.trace("S01");
++        if (diagnostic) {
++            org.moqui.mobile.IssueReport.trace("S01");
++            org.moqui.models.AttemptEmitter.undo(org.moqui.models.AttemptEmitter.UNDO_AUTOCORRECT);
++        }
          // Don't restart suggestion yet. We'll restart if the user deletes the separator.
          mLastComposedWord = LastComposedWord.NOT_A_COMPOSED_WORD;
  
-@@ -2723,7 +2765,8 @@ public final class InputLogic {
+@@ -2642,8 +2719,19 @@ public final class InputLogic {
+             final boolean distinct) {
+         final String batchInputText = suggestedWords.isEmpty() ? null : suggestedWords.getWord(0);
+         if (TextUtils.isEmpty(batchInputText)) {
++            if (allowsTelemetry(settingsValues)) {
++                org.moqui.models.AttemptEmitter.waitEnd(org.moqui.models.AttemptEmitter.TASK_SWIPE_WORD);
++                org.moqui.models.AttemptEmitter.end(org.moqui.models.AttemptEmitter.TASK_SWIPE_WORD,
++                        org.moqui.models.AttemptEmitter.OUTCOME_FAILED, "no_match");
++            }
+             return;
+         }
++        if (allowsTelemetry(settingsValues)) {
++            org.moqui.models.AttemptEmitter.waitEnd(org.moqui.models.AttemptEmitter.TASK_SWIPE_WORD);
++            org.moqui.models.AttemptEmitter.step(org.moqui.models.AttemptEmitter.TASK_SWIPE_WORD);
++            org.moqui.models.AttemptEmitter.end(org.moqui.models.AttemptEmitter.TASK_SWIPE_WORD,
++                    org.moqui.models.AttemptEmitter.OUTCOME_OK);
++        }
+ 
+         rememberSuggestedWords(mConnection.getExpectedSelectionStart(), batchInputText, suggestedWords);
+ 
+@@ -2692,6 +2780,12 @@ public final class InputLogic {
+             final boolean isBatchMode = mWordComposer.isBatchMode();
+             commitChosenWord(settingsValues, typedWord,
+                     LastComposedWord.COMMIT_TYPE_USER_TYPED_WORD, separatorString, -1);
++            if (!isBatchMode && allowsTelemetry(settingsValues)
++                    && org.moqui.models.AttemptEmitter.isActive(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD)) {
++                org.moqui.models.AttemptEmitter.step(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD);
++                org.moqui.models.AttemptEmitter.end(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD,
++                        org.moqui.models.AttemptEmitter.OUTCOME_OK);
++            }
+             StatsUtils.onWordCommitUserTyped(typedWord, isBatchMode);
+         }
+     }
+@@ -2723,7 +2817,8 @@ public final class InputLogic {
  
          final SuggestedWordInfo autoCorrectionOrNull = mWordComposer.getAutoCorrectionOrNull();
          final String typedWord = mWordComposer.getTypedWord();
@@ -4549,10 +4660,23 @@ index 2281f4c..550ceb4 100644
                  ? autoCorrectionOrNull.mWord : typedWord;
          if (stringToCommit != null) {
              if (TextUtils.isEmpty(typedWord)) {
-diff --git c/java/src/org/futo/inputmethod/latin/settings/Settings.java w/java/src/org/futo/inputmethod/latin/settings/Settings.java
+@@ -2733,6 +2828,12 @@ public final class InputLogic {
+             final boolean isBatchMode = mWordComposer.isBatchMode();
+             commitChosenWord(settingsValues, stringToCommit,
+                     LastComposedWord.COMMIT_TYPE_DECIDED_WORD, separator, 0);
++            if (!isBatchMode && allowsTelemetry(settingsValues)
++                    && org.moqui.models.AttemptEmitter.isActive(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD)) {
++                org.moqui.models.AttemptEmitter.step(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD);
++                org.moqui.models.AttemptEmitter.end(org.moqui.models.AttemptEmitter.TASK_TYPE_WORD,
++                        org.moqui.models.AttemptEmitter.OUTCOME_OK);
++            }
+             if (!typedWord.equals(stringToCommit)) {
+                 // This will make the correction flash for a short while as a visual clue
+                 // to the user that auto-correction happened. It has no other effect; in particular
+diff --git a/java/src/org/futo/inputmethod/latin/settings/Settings.java b/java/src/org/futo/inputmethod/latin/settings/Settings.java
 index 055c166..d098162 100644
---- c/java/src/org/futo/inputmethod/latin/settings/Settings.java
-+++ w/java/src/org/futo/inputmethod/latin/settings/Settings.java
+--- a/java/src/org/futo/inputmethod/latin/settings/Settings.java
++++ b/java/src/org/futo/inputmethod/latin/settings/Settings.java
 @@ -155,7 +155,7 @@ public final class Settings implements SharedPreferences.OnSharedPreferenceChang
  
      public static final String PREF_USE_WESTERN_NUMERALS = "pref_use_western_numerals";
@@ -4571,10 +4695,10 @@ index 055c166..d098162 100644
          return prefs.getBoolean(PREF_BLOCK_POTENTIALLY_OFFENSIVE_2, legacyValue);
      }
  
-diff --git c/java/src/org/futo/inputmethod/latin/settings/SettingsValues.java w/java/src/org/futo/inputmethod/latin/settings/SettingsValues.java
+diff --git a/java/src/org/futo/inputmethod/latin/settings/SettingsValues.java b/java/src/org/futo/inputmethod/latin/settings/SettingsValues.java
 index 30803dc..b3c3677 100644
---- c/java/src/org/futo/inputmethod/latin/settings/SettingsValues.java
-+++ w/java/src/org/futo/inputmethod/latin/settings/SettingsValues.java
+--- a/java/src/org/futo/inputmethod/latin/settings/SettingsValues.java
++++ b/java/src/org/futo/inputmethod/latin/settings/SettingsValues.java
 @@ -160,7 +160,7 @@ public class SettingsValues {
          mInputAttributes = inputAttributes;
  
@@ -4602,10 +4726,10 @@ index 30803dc..b3c3677 100644
                  && inputAttributes.mIsGeneralTextInput;
          mBlockPotentiallyOffensive = Settings.readBlockPotentiallyOffensive(prefs, res);
          mBlockSlurs = Settings.readBlockSlurs(prefs, res);
-diff --git c/java/src/org/futo/inputmethod/latin/uix/Action.kt w/java/src/org/futo/inputmethod/latin/uix/Action.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/Action.kt b/java/src/org/futo/inputmethod/latin/uix/Action.kt
 index 1572fa8..5bd4089 100644
---- c/java/src/org/futo/inputmethod/latin/uix/Action.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/Action.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/Action.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/Action.kt
 @@ -36,10 +36,12 @@ import org.futo.inputmethod.v2keyboard.KeyboardSizingCalculator
  import java.util.Locale
  
@@ -4619,10 +4743,10 @@ index 1572fa8..5bd4089 100644
  }
  
  data class DialogRequestItem(
-diff --git c/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt w/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt b/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
 index 26f52ad..2efb5ce 100644
---- c/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/ActionBar.kt
 @@ -72,7 +72,6 @@ import androidx.compose.ui.draw.rotate
  import androidx.compose.ui.geometry.Offset
  import androidx.compose.ui.graphics.Brush
@@ -4763,10 +4887,10 @@ index 26f52ad..2efb5ce 100644
              }
          }
      }
-diff --git c/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt w/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt b/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt
 index 6af2ba2..bb1f5f3 100644
---- c/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/BasicThemeProvider.kt
 @@ -421,13 +421,10 @@ class BasicThemeProvider(val context: Context, val colorScheme: KeyboardColorSch
          keyboardBackground = coloredRectangle(0x00000000)
  
@@ -4793,10 +4917,10 @@ index 6af2ba2..bb1f5f3 100644
                  )
              } else {
                  makeVisualStyle(
-diff --git c/java/src/org/futo/inputmethod/latin/uix/ColorScheme.kt w/java/src/org/futo/inputmethod/latin/uix/ColorScheme.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/ColorScheme.kt b/java/src/org/futo/inputmethod/latin/uix/ColorScheme.kt
 index aeaec0c..a347715 100644
---- c/java/src/org/futo/inputmethod/latin/uix/ColorScheme.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/ColorScheme.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/ColorScheme.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/ColorScheme.kt
 @@ -335,7 +335,7 @@ fun wrapDarkColorScheme(scheme: ColorScheme): KeyboardColorScheme {
              keyboardSurface = scheme.surface,
              keyboardSurfaceDim = scheme.surfaceContainerLowest,
@@ -4815,10 +4939,10 @@ index aeaec0c..a347715 100644
              onKeyboardContainer = scheme.onSurface,
              keyboardPress = scheme.inversePrimary,
              keyboardBackgroundGradient = null,
-diff --git c/java/src/org/futo/inputmethod/latin/uix/SettingsExporter.kt w/java/src/org/futo/inputmethod/latin/uix/SettingsExporter.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/SettingsExporter.kt b/java/src/org/futo/inputmethod/latin/uix/SettingsExporter.kt
 index 0a680f3..bc79c2a 100644
---- c/java/src/org/futo/inputmethod/latin/uix/SettingsExporter.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/SettingsExporter.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/SettingsExporter.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/SettingsExporter.kt
 @@ -466,7 +466,7 @@ object SettingsExporter {
          val date = Date()
          val formatter = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", context.resources.configuration.locale)
@@ -4828,10 +4952,10 @@ index 0a680f3..bc79c2a 100644
          val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
              addCategory(Intent.CATEGORY_OPENABLE)
              type = "application/octet-stream"
-diff --git c/java/src/org/futo/inputmethod/latin/uix/UixManager.kt w/java/src/org/futo/inputmethod/latin/uix/UixManager.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/UixManager.kt b/java/src/org/futo/inputmethod/latin/uix/UixManager.kt
 index f1c0040..5ca7e66 100644
---- c/java/src/org/futo/inputmethod/latin/uix/UixManager.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/UixManager.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/UixManager.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/UixManager.kt
 @@ -617,11 +617,7 @@ class UixManager(private val latinIME: LatinIME) {
  
      private var isActionsExpanded = mutableStateOf(false)
@@ -4868,10 +4992,10 @@ index f1c0040..5ca7e66 100644
  
          latinIME.lifecycleScope.launch(Dispatchers.Main) {
              WindowInfoTracker.getOrCreate(latinIME).windowLayoutInfo(latinIME).collect {
-diff --git c/java/src/org/futo/inputmethod/latin/uix/VoiceInputSettingKeys.kt w/java/src/org/futo/inputmethod/latin/uix/VoiceInputSettingKeys.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/VoiceInputSettingKeys.kt b/java/src/org/futo/inputmethod/latin/uix/VoiceInputSettingKeys.kt
 index ef230ee..de6d943 100644
---- c/java/src/org/futo/inputmethod/latin/uix/VoiceInputSettingKeys.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/VoiceInputSettingKeys.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/VoiceInputSettingKeys.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/VoiceInputSettingKeys.kt
 @@ -46,7 +46,7 @@ val AUDIO_FOCUS = SettingsKey(
  
  val USE_VAD_AUTOSTOP = SettingsKey(
@@ -4881,10 +5005,10 @@ index ef230ee..de6d943 100644
  )
  
  val ENGLISH_MODEL_INDEX = SettingsKey(
-diff --git c/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt w/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt b/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt
 index f720f50..bae21f3 100644
---- c/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/actions/BugViewer.kt
 @@ -18,7 +18,7 @@ import org.futo.inputmethod.latin.R
  import org.futo.inputmethod.latin.uix.Action
  import org.futo.inputmethod.latin.uix.ActionWindow
@@ -4906,10 +5030,56 @@ index f720f50..bae21f3 100644
                              }
                          }
                          Text(it.details, style = DebugLabel)
-diff --git c/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt w/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/actions/EmojiAction.kt b/java/src/org/futo/inputmethod/latin/uix/actions/EmojiAction.kt
+index dee6000..7249da8 100644
+--- a/java/src/org/futo/inputmethod/latin/uix/actions/EmojiAction.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/actions/EmojiAction.kt
+@@ -836,6 +836,13 @@ fun EmojiGrid(
+                 } ?: listOf(item.emoji.description)
+             }.take(30).distinctBy { it.emoji.emoji }
+ 
++        val matchCount = emojiList.size
++        LaunchedEffect(searchFilter, matchCount) {
++            if (searchFilter.isNotBlank()) {
++                org.moqui.models.AttemptEmitter.onEmojiSearchResults(matchCount)
++            }
++        }
++
+         if(emojiList.isEmpty()) {
+             // Note: this gets matched and auto translated by localizedCategoryNameMap, don't
+             // update this string without also updating it there
+@@ -1180,6 +1187,7 @@ val EmojiAction = Action(
+                 val view = LocalView.current
+                 PersistentEmojiState.emojis.value?.let { emojis ->
+                     EmojiGrid(onClick = {
++                        org.moqui.models.AttemptEmitter.onEmojiPicked(searching.value)
+                         if(it.category == "ASCII") {
+                             manager.typeTextSurroundedByWhitespace(it.emoji)
+                         } else {
+@@ -1190,6 +1198,7 @@ val EmojiAction = Action(
+                         }
+                         manager.performHapticAndAudioFeedback(Constants.CODE_EMOJI, view)
+                     }, onExit = {
++                        org.moqui.models.AttemptEmitter.onEmojiClosed()
+                         manager.closeActionWindow()
+                         manager.performHapticAndAudioFeedback(Constants.CODE_SWITCH_ALPHA_SYMBOL, view)
+                     }, onSpace = {
+@@ -1223,7 +1232,10 @@ val EmojiAction = Action(
+                             .minimumInteractiveComponentSize()
+                             .padding(2.dp)
+                             .width(128.dp),
+-                        onClick = { searching.value = true }
++                        onClick = {
++                            searching.value = true
++                            org.moqui.models.AttemptEmitter.onEmojiSearchStart()
++                        }
+                     ) {
+                         Box(modifier = Modifier.padding(8.dp), contentAlignment = Alignment.CenterStart) {
+                             Row {
+diff --git a/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt b/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt
 index 0623c13..5f348f0 100644
---- c/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/actions/MoreActions.kt
 @@ -151,6 +151,11 @@ fun MoreActionsView() {
          horizontalArrangement = Arrangement.spacedBy(16.dp),
          verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -4922,10 +5092,10 @@ index 0623c13..5f348f0 100644
          items(actions, key = { it.name }) {
              ActionItem(it, Modifier.clickable {
                  manager!!.activateAction(it)
-diff --git c/java/src/org/futo/inputmethod/latin/uix/actions/Registry.kt w/java/src/org/futo/inputmethod/latin/uix/actions/Registry.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/actions/Registry.kt b/java/src/org/futo/inputmethod/latin/uix/actions/Registry.kt
 index 75f2f97..164acbb 100644
---- c/java/src/org/futo/inputmethod/latin/uix/actions/Registry.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/actions/Registry.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/actions/Registry.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/actions/Registry.kt
 @@ -264,7 +264,7 @@ fun String.toActionList(): List<Action> = split(",").mapNotNull { AllActionsMap[
  val DefaultActionSettings = mapOf(
      ActionCategory.ActionKey to listOf(EmojiAction),
@@ -4935,10 +5105,10 @@ index 75f2f97..164acbb 100644
      ActionCategory.More to listOf(), // Remaining actions get populated automatically by ensureWellFormed
      ActionCategory.Disabled to listOf(MemoryDebugAction, SystemVoiceInputAction, BugViewerAction)
  )
-diff --git c/java/src/org/futo/inputmethod/latin/uix/actions/VoiceInputAction.kt w/java/src/org/futo/inputmethod/latin/uix/actions/VoiceInputAction.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/actions/VoiceInputAction.kt b/java/src/org/futo/inputmethod/latin/uix/actions/VoiceInputAction.kt
 index b518539..972a0fd 100644
---- c/java/src/org/futo/inputmethod/latin/uix/actions/VoiceInputAction.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/actions/VoiceInputAction.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/actions/VoiceInputAction.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/actions/VoiceInputAction.kt
 @@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
  import androidx.compose.foundation.layout.fillMaxSize
  import androidx.compose.foundation.layout.padding
@@ -5054,10 +5224,10 @@ index b518539..972a0fd 100644
          }
      }
  
-diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/BadWords.kt w/java/src/org/futo/inputmethod/latin/uix/settings/BadWords.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/settings/BadWords.kt b/java/src/org/futo/inputmethod/latin/uix/settings/BadWords.kt
 index 7c6b2e1..4f91f1e 100644
---- c/java/src/org/futo/inputmethod/latin/uix/settings/BadWords.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/settings/BadWords.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/settings/BadWords.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/settings/BadWords.kt
 @@ -59,7 +59,7 @@ private val swearWords = listOf(
      "shitty",
      "slut",
@@ -5076,10 +5246,10 @@ index 7c6b2e1..4f91f1e 100644
  private val slurPrefixes = listOf("nigger", "nigga", "fagg")
  private val englishSpecificSlurPrefixes = listOf("negro")
  private val swearPrefixes = listOf("bitch", "fuck", "shit", "masturbat")
-diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt w/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt b/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
 index a87b442..c25e5bf 100644
---- c/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/settings/Components.kt
 @@ -1,4 +1,6 @@
  package org.futo.inputmethod.latin.uix.settings
 +import androidx.compose.ui.semantics.contentDescription
@@ -5158,10 +5328,10 @@ index a87b442..c25e5bf 100644
                      translate(
                          left = this.size.width / 2.0f - icon.intrinsicSize.width / 2.0f,
                          top = this.size.height / 2.0f - icon.intrinsicSize.height / 2.0f
-diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt w/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt b/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
 index cec50c0..4df4cd1 100644
---- c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/settings/SettingsActivity.kt
 @@ -1,10 +1,15 @@
  package org.futo.inputmethod.latin.uix.settings
 +import org.moqui.models.ModelJob
@@ -5393,10 +5563,10 @@ index cec50c0..4df4cd1 100644
      val exportInProgress = mutableStateOf(0)
      @Deprecated("This method has been deprecated in favor of using the Activity Result API\n      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt\n      contracts for common intents available in\n      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for\n      testing, and allow receiving results in separate, testable classes independent from your\n      activity. Use\n      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}\n      with the appropriate {@link ActivityResultContract} and handling the result in the\n      {@link ActivityResultCallback#onActivityResult(Object) callback}.")
      override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsUtils.kt w/java/src/org/futo/inputmethod/latin/uix/settings/SettingsUtils.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/settings/SettingsUtils.kt b/java/src/org/futo/inputmethod/latin/uix/settings/SettingsUtils.kt
 index 02c53b9..c6ab51c 100644
---- c/java/src/org/futo/inputmethod/latin/uix/settings/SettingsUtils.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/settings/SettingsUtils.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/settings/SettingsUtils.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/settings/SettingsUtils.kt
 @@ -24,7 +24,7 @@ fun SetupOrMain(inputMethodEnabled: Boolean, inputMethodSelected: Boolean, doubl
              AccessibilityUtils.init(context)
              if(AccessibilityUtils.getInstance().isAccessibilityEnabled) {
@@ -5406,10 +5576,10 @@ index 02c53b9..c6ab51c 100644
              }
          }
      }
-diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt w/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt b/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt
 index 24bd1d3..e30da4e 100644
---- c/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/settings/Setup.kt
 @@ -5,6 +5,9 @@ import android.content.Intent
  import android.os.Build
  import android.provider.Settings
@@ -5508,10 +5678,10 @@ index 24bd1d3..e30da4e 100644
  
              Text(
                  stringResource(R.string.setup_active_input_method),
-diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt w/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt b/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt
 index 986ebbb..e5b26d7 100644
---- c/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/settings/pages/Help.kt
 @@ -89,53 +89,23 @@ val HelpMenu = UserSettingsMenu(
          },
  
@@ -5579,10 +5749,10 @@ index 986ebbb..e5b26d7 100644
 -)
 \ No newline at end of file
 +)
-diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt w/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt b/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt
 index f413ea5..a46b291 100644
---- c/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/settings/pages/Home.kt
 @@ -1,6 +1,11 @@
  package org.futo.inputmethod.latin.uix.settings.pages
  
@@ -5732,10 +5902,10 @@ index f413ea5..a46b291 100644
      }
  }
 \ No newline at end of file
-diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/pages/PredictiveText.kt w/java/src/org/futo/inputmethod/latin/uix/settings/pages/PredictiveText.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/settings/pages/PredictiveText.kt b/java/src/org/futo/inputmethod/latin/uix/settings/pages/PredictiveText.kt
 index 1e70132..df7b19d 100644
---- c/java/src/org/futo/inputmethod/latin/uix/settings/pages/PredictiveText.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/settings/pages/PredictiveText.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/settings/pages/PredictiveText.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/settings/pages/PredictiveText.kt
 @@ -27,37 +27,6 @@ val PredictiveTextMenu = UserSettingsMenu(
      title = R.string.prediction_settings_title,
      navPath = "predictiveText", registerNavPath = true,
@@ -5815,10 +5985,10 @@ index 1e70132..df7b19d 100644
      )
  )
 \ No newline at end of file
-diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/pages/Typing.kt w/java/src/org/futo/inputmethod/latin/uix/settings/pages/Typing.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/settings/pages/Typing.kt b/java/src/org/futo/inputmethod/latin/uix/settings/pages/Typing.kt
 index 0218653..990ad51 100644
---- c/java/src/org/futo/inputmethod/latin/uix/settings/pages/Typing.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/settings/pages/Typing.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/settings/pages/Typing.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/settings/pages/Typing.kt
 @@ -698,7 +698,7 @@ val NumberRowSettingMenu = UserSettingsMenu(
          userSettingDecorationOnly {
              PrimarySettingToggleDataStoreItem(
@@ -5869,10 +6039,10 @@ index 0218653..990ad51 100644
              icon = {
                  Text(".", style = Typography.Body.MediumMl, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.75f))
              }
-diff --git c/java/src/org/futo/inputmethod/latin/uix/settings/pages/WordBlacklist.kt w/java/src/org/futo/inputmethod/latin/uix/settings/pages/WordBlacklist.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/settings/pages/WordBlacklist.kt b/java/src/org/futo/inputmethod/latin/uix/settings/pages/WordBlacklist.kt
 index 27c44e3..4ae3819 100644
---- c/java/src/org/futo/inputmethod/latin/uix/settings/pages/WordBlacklist.kt
-+++ w/java/src/org/futo/inputmethod/latin/uix/settings/pages/WordBlacklist.kt
+--- a/java/src/org/futo/inputmethod/latin/uix/settings/pages/WordBlacklist.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/settings/pages/WordBlacklist.kt
 @@ -54,7 +54,7 @@ private val blockOffensiveWordsSetting =
          subtitle = R.string.prefs_block_potentially_offensive_summary,
          key = Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE_2,
@@ -5891,11 +6061,11 @@ index 27c44e3..4ae3819 100644
              useSharedPrefsBool(Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE_2, legacyVal).value == false
          })
  
-diff --git c/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt w/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt
+diff --git a/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt b/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt
 new file mode 100644
 index 0000000..edb8248
 --- /dev/null
-+++ w/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt
++++ b/java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt
 @@ -0,0 +1,66 @@
 +package org.futo.inputmethod.latin.uix.utils
 +
@@ -5963,10 +6133,10 @@ index 0000000..edb8248
 +        return if (value.any { it.isDigit() } && value.matches(Regex(pattern))) value else ""
 +    }
 +}
-diff --git c/java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java w/java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java
+diff --git a/java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java b/java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java
 index 0ac6d73..47a95fa 100644
---- c/java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java
-+++ w/java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java
+--- a/java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java
++++ b/java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java
 @@ -34,6 +34,9 @@ public final class InputTypeUtils implements InputType {
              TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_VISIBLE_PASSWORD;
  
@@ -5977,10 +6147,10 @@ index 0ac6d73..47a95fa 100644
          InputType.TYPE_TEXT_VARIATION_PASSWORD,
          InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD,
          InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
-diff --git c/java/src/org/futo/inputmethod/latin/xlm/LanguageModelFacilitator.kt w/java/src/org/futo/inputmethod/latin/xlm/LanguageModelFacilitator.kt
+diff --git a/java/src/org/futo/inputmethod/latin/xlm/LanguageModelFacilitator.kt b/java/src/org/futo/inputmethod/latin/xlm/LanguageModelFacilitator.kt
 index 85d8481..c99e0b6 100644
---- c/java/src/org/futo/inputmethod/latin/xlm/LanguageModelFacilitator.kt
-+++ w/java/src/org/futo/inputmethod/latin/xlm/LanguageModelFacilitator.kt
+--- a/java/src/org/futo/inputmethod/latin/xlm/LanguageModelFacilitator.kt
++++ b/java/src/org/futo/inputmethod/latin/xlm/LanguageModelFacilitator.kt
 @@ -36,7 +36,7 @@ import kotlin.math.ceil
  
  val AutocorrectThresholdSetting = SettingsKey(
@@ -6000,10 +6170,10 @@ index 85d8481..c99e0b6 100644
          return suggestedWords
      }
  
-diff --git c/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt w/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt
+diff --git a/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt b/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt
 index 78f50d4..bc75302 100644
---- c/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt
-+++ w/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt
+--- a/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt
++++ b/java/src/org/futo/inputmethod/latin/xlm/ModelPaths.kt
 @@ -1,4 +1,5 @@
  package org.futo.inputmethod.latin.xlm
 +import org.moqui.models.ModelJob
@@ -6066,10 +6236,10 @@ index 78f50d4..bc75302 100644
          }
      }
  
-diff --git c/java/src/org/futo/inputmethod/v2keyboard/Keyboard.kt w/java/src/org/futo/inputmethod/v2keyboard/Keyboard.kt
+diff --git a/java/src/org/futo/inputmethod/v2keyboard/Keyboard.kt b/java/src/org/futo/inputmethod/v2keyboard/Keyboard.kt
 index 51eac53..8964dc7 100644
---- c/java/src/org/futo/inputmethod/v2keyboard/Keyboard.kt
-+++ w/java/src/org/futo/inputmethod/v2keyboard/Keyboard.kt
+--- a/java/src/org/futo/inputmethod/v2keyboard/Keyboard.kt
++++ b/java/src/org/futo/inputmethod/v2keyboard/Keyboard.kt
 @@ -1,5 +1,6 @@
  package org.futo.inputmethod.v2keyboard
  import android.content.Context
@@ -6100,10 +6270,10 @@ index 51eac53..8964dc7 100644
      private fun ensureRowsValid(rows: List<Row>) {
          assert(rows.first().isNumberRow) { "The first row in a keyboard must be the number row" }
          assert(rows.last().isBottomRow)  { "The last row in a keyboard must be the bottom row" }
-diff --git c/java/src/org/futo/inputmethod/v2keyboard/KeyboardLayoutSet.kt w/java/src/org/futo/inputmethod/v2keyboard/KeyboardLayoutSet.kt
+diff --git a/java/src/org/futo/inputmethod/v2keyboard/KeyboardLayoutSet.kt b/java/src/org/futo/inputmethod/v2keyboard/KeyboardLayoutSet.kt
 index 91265b4..7bd0f02 100644
---- c/java/src/org/futo/inputmethod/v2keyboard/KeyboardLayoutSet.kt
-+++ w/java/src/org/futo/inputmethod/v2keyboard/KeyboardLayoutSet.kt
+--- a/java/src/org/futo/inputmethod/v2keyboard/KeyboardLayoutSet.kt
++++ b/java/src/org/futo/inputmethod/v2keyboard/KeyboardLayoutSet.kt
 @@ -194,7 +194,9 @@ Layout: $layoutName
      val numberLayout = safeGetLayout(mainLayout.layoutSetOverrides.number)
      val phoneLayout = safeGetLayout(mainLayout.layoutSetOverrides.phone)
@@ -6115,11 +6285,11 @@ index 91265b4..7bd0f02 100644
  
      private fun getSubKeyboard(element: KeyboardLayoutElement): org.futo.inputmethod.v2keyboard.Keyboard? {
          return mainLayout.subKeyboards[element.kind]?.let {
-diff --git c/java/src/org/moqui/mobile/IssueReport.java w/java/src/org/moqui/mobile/IssueReport.java
+diff --git a/java/src/org/moqui/mobile/IssueReport.java b/java/src/org/moqui/mobile/IssueReport.java
 new file mode 100644
-index 000000000..267636e22
+index 0000000..267636e
 --- /dev/null
-+++ w/java/src/org/moqui/mobile/IssueReport.java
++++ b/java/src/org/moqui/mobile/IssueReport.java
 @@ -0,0 +1,546 @@
 +// This software is in the public domain under CC0 1.0 Universal plus a Grant of Patent License.
 +package org.moqui.mobile;
@@ -6667,10 +6837,10 @@ index 000000000..267636e22
 +        finally { synchronized(this) { if (token == generation) flight=null; } }
 +    }
 +}
-diff --git c/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt w/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt
+diff --git a/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt b/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt
 index 4998b5d..2c7fb7a 100644
---- c/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt
-+++ w/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt
+--- a/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt
++++ b/java/stable/java/org/futo/inputmethod/latin/CrashLoggingApplication.kt
 @@ -51,7 +51,7 @@ class CrashLoggingApplication : Application() /*, Configuration.Provider*/ {
              }
          }
@@ -6680,10 +6850,10 @@ index 4998b5d..2c7fb7a 100644
  
          val userManager = getSystemService(Context.USER_SERVICE) as UserManager
          if(userManager.isUserUnlocked) {
-diff --git c/java/unstable/res/values/strings-appname.xml w/java/unstable/res/values/strings-appname.xml
+diff --git a/java/unstable/res/values/strings-appname.xml b/java/unstable/res/values/strings-appname.xml
 index f95e4b0..c2bc18c 100644
---- c/java/unstable/res/values/strings-appname.xml
-+++ w/java/unstable/res/values/strings-appname.xml
+--- a/java/unstable/res/values/strings-appname.xml
++++ b/java/unstable/res/values/strings-appname.xml
 @@ -1,14 +1,14 @@
  <?xml version="1.0" encoding="utf-8"?>
  <resources>
@@ -6703,10 +6873,10 @@ index f95e4b0..c2bc18c 100644
 -    <string name="android_spell_checker_settings">FUTO Spell Checker Settings [Dev Build]</string>
 +    <string name="android_spell_checker_settings">Mr. Spell Checker Settings [Dev Build]</string>
  </resources>
-diff --git c/proguard-rules.pro w/proguard-rules.pro
+diff --git a/proguard-rules.pro b/proguard-rules.pro
 index a711254..730c1cd 100644
---- c/proguard-rules.pro
-+++ w/proguard-rules.pro
+--- a/proguard-rules.pro
++++ b/proguard-rules.pro
 @@ -66,4 +66,5 @@
  -keep class org.mozc.android.inputmethod.japanese.protobuf.** { *; }
  
@@ -6715,11 +6885,11 @@ index a711254..730c1cd 100644
 \ No newline at end of file
 +-keep class org.futo.ml.inference.** { *; }
 +-keep class com.k2fsa.sherpa.onnx.** { *; }
-diff --git c/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java w/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java
+diff --git a/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java b/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java
 new file mode 100644
 index 0000000..d95e1a6
 --- /dev/null
-+++ w/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java
++++ b/src/test/java/org/futo/inputmethod/latin/inputlogic/CorrectionHistoryTest.java
 @@ -0,0 +1,46 @@
 +package org.futo.inputmethod.latin.inputlogic;
 +
@@ -6767,11 +6937,11 @@ index 0000000..d95e1a6
 +        assertNull(CorrectionHistory.key(Locale.US, "right", null));
 +    }
 +}
-diff --git c/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt w/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt
+diff --git a/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt b/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt
 new file mode 100644
 index 0000000..1877572
 --- /dev/null
-+++ w/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt
++++ b/src/test/java/org/futo/inputmethod/latin/uix/utils/FieldInputTest.kt
 @@ -0,0 +1,77 @@
 +package org.futo.inputmethod.latin.uix.utils
 +
@@ -6850,10 +7020,10 @@ index 0000000..1877572
 +        }
 +    }
 +}
-diff --git c/voiceinput-shared/build.gradle w/voiceinput-shared/build.gradle
+diff --git a/voiceinput-shared/build.gradle b/voiceinput-shared/build.gradle
 index fc8eb25..2f4837c 100644
---- c/voiceinput-shared/build.gradle
-+++ w/voiceinput-shared/build.gradle
+--- a/voiceinput-shared/build.gradle
++++ b/voiceinput-shared/build.gradle
 @@ -90,6 +90,7 @@ android {
  
      sourceSets {
@@ -6871,10 +7041,10 @@ index fc8eb25..2f4837c 100644
      implementation 'androidx.core:core-ktx:1.13.1'
      implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.4'
      implementation 'androidx.lifecycle:lifecycle-runtime:2.8.4'
-diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt
+diff --git a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt
 index 22e130b..65bcbe8 100644
---- c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt
-+++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt
+--- a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt
++++ b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/AudioRecognizer.kt
 @@ -1,4 +1,5 @@
  package org.futo.voiceinput.shared
 +import org.moqui.models.ModelJob
@@ -7156,10 +7326,10 @@ index 22e130b..65bcbe8 100644
              }
          }
      }
-diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/Models.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/Models.kt
+diff --git a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/Models.kt b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/Models.kt
 index bb082ed..9819026 100644
---- c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/Models.kt
-+++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/Models.kt
+--- a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/Models.kt
++++ b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/Models.kt
 @@ -1,31 +1,16 @@
  package org.futo.voiceinput.shared
  
@@ -7200,17 +7370,18 @@ index bb082ed..9819026 100644
  
  val MULTILINGUAL_MODELS: List<ModelLoader> = listOf(
      ModelDownloadable(
-diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
-index 5a973c6..2801162 100644
---- c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
-+++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
-@@ -1,4 +1,5 @@
+diff --git a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
+index 5a973c6..84fab52 100644
+--- a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
++++ b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/RecognizerView.kt
+@@ -1,4 +1,6 @@
  package org.futo.voiceinput.shared
++import org.moqui.models.AttemptEmitter
 +import org.moqui.models.ModelJob
  
  import android.content.Context
  import androidx.compose.foundation.clickable
-@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
+@@ -9,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
  import androidx.compose.foundation.layout.padding
  import androidx.compose.material3.Text
  import androidx.compose.runtime.Composable
@@ -7218,7 +7389,7 @@ index 5a973c6..2801162 100644
  import androidx.compose.runtime.mutableFloatStateOf
  import androidx.compose.runtime.mutableStateOf
  import androidx.compose.runtime.remember
-@@ -90,6 +92,7 @@ class RecognizerView(
+@@ -90,6 +93,7 @@ class RecognizerView(
  
      private val loadingCircleText = mutableStateOf("")
      private val partialDecodingText = mutableStateOf("")
@@ -7226,7 +7397,7 @@ index 5a973c6..2801162 100644
      private val currentViewState = mutableStateOf(CurrentView.LoadingCircle)
  
      private val currentDeviceState = mutableStateOf(MicrophoneDeviceState(
-@@ -119,7 +122,9 @@ class RecognizerView(
+@@ -119,7 +123,9 @@ class RecognizerView(
                  InnerRecognize(
                      magnitude = magnitudeState,
                      state = statusState,
@@ -7237,7 +7408,7 @@ index 5a973c6..2801162 100644
                  )
              }
  
-@@ -130,19 +135,31 @@ class RecognizerView(
+@@ -130,19 +136,31 @@ class RecognizerView(
              }
  
              CurrentView.ModelError -> {
@@ -7254,7 +7425,7 @@ index 5a973c6..2801162 100644
                          onClickLabel = null,
                          onClick = {
 -                            listener.openSettings()
-+                            if (ModelJob.ready("voice/")) { failed.value = false; recognizer.start() }
++                            if (ModelJob.ready("voice/")) { failed.value = false; AttemptEmitter.onDictateStart(true); recognizer.start() }
 +                            else if (ModelJob.offerDownload() && status.value.contains("Waiting for unmetered")) ModelJob.downloadOnce(context)
 +                            else ModelJob.request(context)
                          },
@@ -7271,11 +7442,36 @@ index 5a973c6..2801162 100644
                          modifier = Modifier
                              .align(Alignment.Center)
                              .padding(8.dp), textAlign = TextAlign.Center)
-@@ -173,14 +190,14 @@ class RecognizerView(
+@@ -152,19 +170,23 @@ class RecognizerView(
+     }
+ 
+     fun finish() {
++        AttemptEmitter.onDictateStopTapped()
+         recognizer.finish()
+     }
+ 
+     fun cancel() {
++        AttemptEmitter.onDictateCancelled()
+         recognizer.cancel()
+     }
+ 
+     private val audioRecognizerListener = object : AudioRecognizerListener {
+         override fun cancelled() {
++            AttemptEmitter.onDictateCancelled()
+             listener.cancelled()
+         }
+ 
+         override fun finished(result: String) {
++            AttemptEmitter.onDictateFinished(result.isNotBlank())
+             listener.finished(result)
+         }
+ 
+@@ -173,14 +195,15 @@ class RecognizerView(
          }
  
          override fun modelLoadingFailed() {
 -            listener.cancelled()
++            AttemptEmitter.onDictateModelError()
 +            failed.value = ModelJob.ready("voice/")
              currentViewState.value = CurrentView.ModelError
          }
@@ -7288,31 +7484,48 @@ index 5a973c6..2801162 100644
                  currentViewState.value = CurrentView.PartialDecodingResult
              }
          }
-@@ -221,6 +238,7 @@ class RecognizerView(
+@@ -209,18 +232,22 @@ class RecognizerView(
+                     onResult(true)
+                 },
+                 onRejected = {
++                    AttemptEmitter.onDictatePermissionError()
+                     onResult(false)
+                     currentViewState.value = CurrentView.PermissionError
+                 }
+             )
+ 
+             if(!shown) {
++                AttemptEmitter.onDictatePermissionError()
+                 currentViewState.value = CurrentView.PermissionError
+             }
+         }
  
          override fun recordingStarted(device: MicrophoneDeviceState) {
++            AttemptEmitter.onDictateRecordingStarted()
              updateMagnitude(0.0f, MagnitudeState.NOT_TALKED_YET)
 +            partialDecodingText.value = ""
              currentDeviceState.value = device
              listener.recordingStarted(device)
          }
-@@ -254,6 +272,11 @@ class RecognizerView(
+@@ -254,6 +281,13 @@ class RecognizerView(
      }
  
      fun start() {
 +        if(!ModelJob.ready("voice/")) {
++            AttemptEmitter.onDictateStart(false)
 +            currentViewState.value = CurrentView.ModelError
 +            ModelJob.request(context)
 +            return
 +        }
++        AttemptEmitter.onDictateStart(true)
          recognizer.start()
      }
  }
-diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/StreamingVoice.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/StreamingVoice.kt
+diff --git a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/StreamingVoice.kt b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/StreamingVoice.kt
 new file mode 100644
 index 0000000..41290b6
 --- /dev/null
-+++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/StreamingVoice.kt
++++ b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/StreamingVoice.kt
 @@ -0,0 +1,59 @@
 +package org.futo.voiceinput.shared
 +
@@ -7373,11 +7586,11 @@ index 0000000..41290b6
 +        recognizer.release()
 +    }
 +}
-diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/VoiceFrames.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/VoiceFrames.kt
+diff --git a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/VoiceFrames.kt b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/VoiceFrames.kt
 new file mode 100644
 index 0000000..59a24ed
 --- /dev/null
-+++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/VoiceFrames.kt
++++ b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/VoiceFrames.kt
 @@ -0,0 +1,26 @@
 +package org.futo.voiceinput.shared
 +
@@ -7405,10 +7618,10 @@ index 0000000..59a24ed
 +        queue?.cancel()
 +    }
 +}
-diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/ui/RecognizeViews.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/ui/RecognizeViews.kt
+diff --git a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/ui/RecognizeViews.kt b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/ui/RecognizeViews.kt
 index 65d423d..6516745 100644
---- c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/ui/RecognizeViews.kt
-+++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/ui/RecognizeViews.kt
+--- a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/ui/RecognizeViews.kt
++++ b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/ui/RecognizeViews.kt
 @@ -69,17 +69,18 @@ data class MicrophoneDeviceState(
  )
  
@@ -7496,10 +7709,10 @@ index 65d423d..6516745 100644
          color = MaterialTheme.colorScheme.primary
      )
      Spacer(modifier = Modifier.height(8.dp))
-diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/ModelManager.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/ModelManager.kt
+diff --git a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/ModelManager.kt b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/ModelManager.kt
 index 5a092fd..3467f94 100644
---- c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/ModelManager.kt
-+++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/ModelManager.kt
+--- a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/ModelManager.kt
++++ b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/ModelManager.kt
 @@ -8,15 +8,11 @@ import org.futo.voiceinput.shared.types.ModelLoader
  class ModelManager(
      val context: Context
@@ -7518,10 +7731,10 @@ index 5a092fd..3467f94 100644
      }
  
      fun cancelAll() {
-diff --git c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/MultiModelRunner.kt w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/MultiModelRunner.kt
+diff --git a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/MultiModelRunner.kt b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/MultiModelRunner.kt
 index a0fc917..a12d95d 100644
---- c/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/MultiModelRunner.kt
-+++ w/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/MultiModelRunner.kt
+--- a/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/MultiModelRunner.kt
++++ b/voiceinput-shared/src/main/java/org/futo/voiceinput/shared/whisper/MultiModelRunner.kt
 @@ -52,7 +52,8 @@ class MultiModelRunner(
          samples: FloatArray,
          runConfiguration: MultiModelRunConfiguration,
@@ -7550,12 +7763,465 @@ index a0fc917..a12d95d 100644
                  suppressNonSpeechTokens = decodingConfiguration.suppressSymbols,
                  partialResultCallback = {
                      callback.partialResult(it)
-diff --git c/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java w/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java
+diff --git a/voiceinput-shared/src/main/java/org/moqui/models/AttemptEmitter.java b/voiceinput-shared/src/main/java/org/moqui/models/AttemptEmitter.java
 new file mode 100644
-index 0000000..86b798a
+index 0000000..759cc21
 --- /dev/null
-+++ w/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java
-@@ -0,0 +1,222 @@
++++ b/voiceinput-shared/src/main/java/org/moqui/models/AttemptEmitter.java
+@@ -0,0 +1,447 @@
++package org.moqui.models;
++
++import java.util.ArrayDeque;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.concurrent.ConcurrentHashMap;
++import java.util.function.LongSupplier;
++
++/**
++ * Off-by-default client telemetry emitter for keyboard attempts and events.
++ * Matches the framework client telemetry schema (moqui.attempt, moqui.undo, moqui.search, app.widget.click).
++ * Records counts, timings, and coded identifiers only; never typed words, characters, or search queries.
++ */
++public final class AttemptEmitter {
++    public enum Level {
++        OFF, CRASH, ERROR, INTERACTION;
++
++        public static Level of(String text) {
++            if (text == null) return OFF;
++            switch (text.trim()) {
++                case "crash": return CRASH;
++                case "error": return ERROR;
++                case "interaction": return INTERACTION;
++                default: return OFF;
++            }
++        }
++    }
++
++    public static final int MAX_QUEUE = 512;
++    public static final int MAX_STRING = 64;
++
++    public static final String SPAN_ATTEMPT = "moqui.attempt";
++    public static final String EVENT_UNDO = "moqui.undo";
++    public static final String EVENT_SEARCH = "moqui.search";
++    public static final String EVENT_WIDGET_CLICK = "app.widget.click";
++
++    public static final String OUTCOME_OK = "ok";
++    public static final String OUTCOME_FAILED = "failed";
++    public static final String OUTCOME_CANCELLED = "cancelled";
++    public static final String OUTCOME_ABANDONED = "abandoned";
++    public static final String OUTCOME_TIMEOUT = "timeout";
++    public static final String OUTCOME_UNKNOWN = "unknown";
++
++    // Story tasks (<product>:<StoryName>/<activityId>)
++    public static final String TASK_TYPE_WORD = "mr-keyboard:CorrectText/acaut";
++    public static final String TASK_SWIPE_WORD = "mr-keyboard:SwipeType/awcom";
++    public static final String TASK_DICTATE = "mr-keyboard:Dictate/avstp";
++    public static final String TASK_GET_VOICE_MODEL = "mr-keyboard:DownloadModels/amrdy";
++    public static final String TASK_FIND_EMOJI = "mr-keyboard:UseEmoji/aeins";
++
++    public static final String UNDO_AUTOCORRECT = "mr-keyboard:CorrectText/acund";
++    public static final String UNDO_SWIPE = "mr-keyboard:SwipeType/awdel";
++    public static final String SEARCH_SCOPE_EMOJI = "emoji";
++
++    public static final class Record {
++        public final String kind; // "span" or "event"
++        public final String name;
++        public final long startMs;
++        public final long endMs;
++        public final Map<String, Object> attributes;
++
++        Record(String kind, String name, long startMs, long endMs, Map<String, Object> attributes) {
++            this.kind = kind;
++            this.name = name;
++            this.startMs = startMs;
++            this.endMs = endMs;
++            this.attributes = Collections.unmodifiableMap(attributes);
++        }
++    }
++
++    private static final class ActiveAttempt {
++        final String task;
++        final long startMs;
++        int steps;
++        int backtracks;
++        int inputs;
++        int keys;
++        int pointer;
++        long waitMs;
++        long waitFrom = -1L;
++
++        ActiveAttempt(String task, long startMs) {
++            this.task = task;
++            this.startMs = startMs;
++        }
++
++        synchronized void waitStart(long at) {
++            if (waitFrom < 0L) waitFrom = at;
++        }
++
++        synchronized void waitEnd(long at) {
++            if (waitFrom >= 0L) {
++                waitMs += Math.max(0L, at - waitFrom);
++                waitFrom = -1L;
++            }
++        }
++
++        synchronized Map<String, Object> toAttributes(long endMs, String outcome, String reason) {
++            waitEnd(endMs);
++            long elapsed = Math.max(0L, endMs - startMs);
++            Map<String, Object> attrs = new LinkedHashMap<>();
++            attrs.put("moqui.attempt.task", task);
++            attrs.put("moqui.attempt.outcome", outcome);
++            if (reason != null && !reason.isEmpty()) {
++                attrs.put("moqui.attempt.reason", reason);
++            }
++            attrs.put("moqui.attempt.steps", (long) steps);
++            attrs.put("moqui.attempt.backtracks", (long) backtracks);
++            attrs.put("moqui.input.count", (long) inputs);
++            attrs.put("moqui.input.keys", (long) keys);
++            attrs.put("moqui.input.pointer", (long) pointer);
++            attrs.put("moqui.wait.ms", waitMs);
++            attrs.put("moqui.active.ms", Math.max(0L, elapsed - waitMs));
++            return attrs;
++        }
++    }
++
++    private static volatile Level level = Level.OFF;
++    private static volatile LongSupplier clock = System::currentTimeMillis;
++    private static final ConcurrentHashMap<String, ActiveAttempt> active = new ConcurrentHashMap<>();
++    private static final ArrayDeque<Record> queue = new ArrayDeque<>();
++
++    private AttemptEmitter() {}
++
++    public static Level getLevel() {
++        return level;
++    }
++
++    public static void setLevel(Level next) {
++        Level resolved = next == null ? Level.OFF : next;
++        level = resolved;
++        if (resolved == Level.OFF) {
++            clear();
++        }
++    }
++
++    public static void setLevel(String text) {
++        setLevel(Level.of(text));
++    }
++
++    public static void setClock(LongSupplier nextClock) {
++        clock = nextClock == null ? System::currentTimeMillis : nextClock;
++    }
++
++    public static void reset() {
++        level = Level.OFF;
++        clock = System::currentTimeMillis;
++        clear();
++    }
++
++    public static void clear() {
++        active.clear();
++        synchronized (queue) {
++            queue.clear();
++        }
++    }
++
++    public static List<Record> snapshot() {
++        synchronized (queue) {
++            return new ArrayList<>(queue);
++        }
++    }
++
++    public static List<Record> drain() {
++        synchronized (queue) {
++            List<Record> out = new ArrayList<>(queue);
++            queue.clear();
++            return out;
++        }
++    }
++
++    public static boolean allowsAttempt(Level current, String outcome) {
++        if (current == null || current == Level.OFF || current == Level.CRASH) return false;
++        if (OUTCOME_FAILED.equals(outcome) || OUTCOME_TIMEOUT.equals(outcome)) {
++            return current.ordinal() >= Level.ERROR.ordinal();
++        }
++        return current.ordinal() >= Level.INTERACTION.ordinal();
++    }
++
++    public static String resultsBucket(int total) {
++        if (total <= 0) return "0";
++        if (total == 1) return "1";
++        if (total <= 10) return "2-10";
++        if (total <= 100) return "11-100";
++        return ">100";
++    }
++
++    /** Validates and bounds a coded identifier so free text or PII can never enter telemetry. */
++    public static String safeCode(String value) {
++        if (value == null) return null;
++        String trimmed = value.trim();
++        if (trimmed.isEmpty() || trimmed.length() > MAX_STRING) return null;
++        int digits = 0;
++        for (int i = 0; i < trimmed.length(); i++) {
++            char c = trimmed.charAt(i);
++            boolean ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
++                    || (c >= '0' && c <= '9') || c == '_' || c == '.' || c == ':' || c == '/' || c == '-';
++            if (!ok) return null;
++            if (c >= '0' && c <= '9') {
++                if (++digits >= 7) return null;
++            } else {
++                digits = 0;
++            }
++        }
++        return trimmed;
++    }
++
++    private static String normalizeOutcome(String outcome) {
++        if (outcome == null) return OUTCOME_UNKNOWN;
++        switch (outcome) {
++            case OUTCOME_OK:
++            case OUTCOME_FAILED:
++            case OUTCOME_CANCELLED:
++            case OUTCOME_ABANDONED:
++            case OUTCOME_TIMEOUT:
++            case OUTCOME_UNKNOWN:
++                return outcome;
++            default:
++                return OUTCOME_UNKNOWN;
++        }
++    }
++
++    private static void enqueue(Record record) {
++        synchronized (queue) {
++            while (queue.size() >= MAX_QUEUE) {
++                queue.pollFirst();
++            }
++            queue.addLast(record);
++        }
++    }
++
++    public static boolean isActive(String task) {
++        String code = safeCode(task);
++        return code != null && active.containsKey(code);
++    }
++
++    public static void start(String task) {
++        if (level.ordinal() < Level.ERROR.ordinal()) return;
++        String code = safeCode(task);
++        if (code == null) return;
++        if (active.containsKey(code)) {
++            end(code, OUTCOME_CANCELLED, null);
++        }
++        active.put(code, new ActiveAttempt(code, clock.getAsLong()));
++    }
++
++    public static void ensureStarted(String task) {
++        if (level.ordinal() < Level.ERROR.ordinal()) return;
++        String code = safeCode(task);
++        if (code == null) return;
++        active.computeIfAbsent(code, key -> new ActiveAttempt(key, clock.getAsLong()));
++    }
++
++    public static void step(String task) {
++        if (level.ordinal() < Level.ERROR.ordinal()) return;
++        ActiveAttempt current = task == null ? null : active.get(task);
++        if (current != null) {
++            synchronized (current) { current.steps++; }
++        }
++    }
++
++    public static void backtrack(String task) {
++        if (level.ordinal() < Level.ERROR.ordinal()) return;
++        ActiveAttempt current = task == null ? null : active.get(task);
++        if (current != null) {
++            synchronized (current) { current.backtracks++; }
++        }
++    }
++
++    public static void input(String task) {
++        if (level.ordinal() < Level.ERROR.ordinal()) return;
++        ActiveAttempt current = task == null ? null : active.get(task);
++        if (current != null) {
++            synchronized (current) { current.inputs++; }
++        }
++    }
++
++    public static void key(String task) {
++        if (level.ordinal() < Level.ERROR.ordinal()) return;
++        ActiveAttempt current = task == null ? null : active.get(task);
++        if (current != null) {
++            synchronized (current) {
++                current.keys++;
++                current.inputs++;
++            }
++        }
++    }
++
++    public static void pointer(String task) {
++        if (level.ordinal() < Level.ERROR.ordinal()) return;
++        ActiveAttempt current = task == null ? null : active.get(task);
++        if (current != null) {
++            synchronized (current) {
++                current.pointer++;
++                current.inputs++;
++            }
++        }
++    }
++
++    public static void waitStart(String task) {
++        if (level.ordinal() < Level.ERROR.ordinal()) return;
++        ActiveAttempt current = task == null ? null : active.get(task);
++        if (current != null) {
++            current.waitStart(clock.getAsLong());
++        }
++    }
++
++    public static void waitEnd(String task) {
++        if (level.ordinal() < Level.ERROR.ordinal()) return;
++        ActiveAttempt current = task == null ? null : active.get(task);
++        if (current != null) {
++            current.waitEnd(clock.getAsLong());
++        }
++    }
++
++    public static void end(String task, String outcome, String reason) {
++        if (task == null) return;
++        ActiveAttempt done = active.remove(task);
++        if (done == null) return;
++        String resolvedOutcome = normalizeOutcome(outcome);
++        if (!allowsAttempt(level, resolvedOutcome)) return;
++        String safeReason = safeCode(reason);
++        if (OUTCOME_FAILED.equals(resolvedOutcome) && safeReason == null) {
++            safeReason = "unknown";
++        }
++        long endMs = clock.getAsLong();
++        enqueue(new Record("span", SPAN_ATTEMPT, done.startMs, endMs,
++                done.toAttributes(endMs, resolvedOutcome, safeReason)));
++    }
++
++    public static void end(String task, String outcome) {
++        end(task, outcome, null);
++    }
++
++    public static void undo(String actionOf) {
++        if (level.ordinal() < Level.INTERACTION.ordinal()) return;
++        String code = safeCode(actionOf);
++        if (code == null) return;
++        long at = clock.getAsLong();
++        Map<String, Object> attrs = new LinkedHashMap<>();
++        attrs.put("moqui.undo.of", code);
++        attrs.put("otel.event.name", EVENT_UNDO);
++        enqueue(new Record("event", EVENT_UNDO, at, at, attrs));
++    }
++
++    public static void search(String scope, int resultCount, boolean partial) {
++        if (level.ordinal() < Level.INTERACTION.ordinal()) return;
++        String safeScope = safeCode(scope);
++        if (safeScope == null) return;
++        long at = clock.getAsLong();
++        Map<String, Object> attrs = new LinkedHashMap<>();
++        attrs.put("moqui.search.scope", safeScope);
++        attrs.put("moqui.search.results", resultsBucket(resultCount));
++        attrs.put("moqui.search.partial", partial);
++        attrs.put("otel.event.name", EVENT_SEARCH);
++        enqueue(new Record("event", EVENT_SEARCH, at, at, attrs));
++    }
++
++    public static void widgetClick(String widgetId, String screenName) {
++        if (level.ordinal() < Level.INTERACTION.ordinal()) return;
++        String safeWidget = safeCode(widgetId);
++        if (safeWidget == null) return;
++        long at = clock.getAsLong();
++        Map<String, Object> attrs = new LinkedHashMap<>();
++        attrs.put("app.widget.id", safeWidget);
++        String safeScreen = safeCode(screenName);
++        if (safeScreen != null) attrs.put("app.screen.name", safeScreen);
++        attrs.put("otel.event.name", EVENT_WIDGET_CLICK);
++        enqueue(new Record("event", EVENT_WIDGET_CLICK, at, at, attrs));
++    }
++
++    // ---- Helper methods for Emoji search lifecycle (testable on host JVM without Compose) ----
++
++    public static void onEmojiSearchStart() {
++        start(TASK_FIND_EMOJI);
++        pointer(TASK_FIND_EMOJI);
++    }
++
++    public static void onEmojiSearchResults(int resultCount) {
++        ensureStarted(TASK_FIND_EMOJI);
++        input(TASK_FIND_EMOJI);
++        step(TASK_FIND_EMOJI);
++        search(SEARCH_SCOPE_EMOJI, resultCount, false);
++    }
++
++    public static void onEmojiPicked(boolean wasSearching) {
++        if (wasSearching || isActive(TASK_FIND_EMOJI)) {
++            ensureStarted(TASK_FIND_EMOJI);
++            pointer(TASK_FIND_EMOJI);
++            step(TASK_FIND_EMOJI);
++            end(TASK_FIND_EMOJI, OUTCOME_OK);
++        }
++    }
++
++    public static void onEmojiClosed() {
++        if (isActive(TASK_FIND_EMOJI)) {
++            end(TASK_FIND_EMOJI, OUTCOME_ABANDONED);
++        }
++    }
++
++    // ---- Helper methods for Dictation lifecycle (testable on host JVM without Compose) ----
++
++    public static void onDictateStart(boolean modelReady) {
++        start(TASK_DICTATE);
++        pointer(TASK_DICTATE);
++        if (!modelReady) {
++            end(TASK_DICTATE, OUTCOME_FAILED, "model_error");
++        } else {
++            waitStart(TASK_DICTATE);
++        }
++    }
++
++    public static void onDictateRecordingStarted() {
++        waitEnd(TASK_DICTATE);
++        step(TASK_DICTATE);
++    }
++
++    public static void onDictateStopTapped() {
++        pointer(TASK_DICTATE);
++        waitStart(TASK_DICTATE);
++    }
++
++    public static void onDictateFinished(boolean hasText) {
++        waitEnd(TASK_DICTATE);
++        step(TASK_DICTATE);
++        if (hasText) {
++            end(TASK_DICTATE, OUTCOME_OK);
++        } else {
++            end(TASK_DICTATE, OUTCOME_FAILED, "empty");
++        }
++    }
++
++    public static void onDictateCancelled() {
++        end(TASK_DICTATE, OUTCOME_CANCELLED, "cancel");
++    }
++
++    public static void onDictatePermissionError() {
++        end(TASK_DICTATE, OUTCOME_FAILED, "permission_error");
++    }
++
++    public static void onDictateModelError() {
++        end(TASK_DICTATE, OUTCOME_FAILED, "model_error");
++    }
++}
+diff --git a/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java b/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java
+new file mode 100644
+index 0000000..fa0042e
+--- /dev/null
++++ b/voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java
+@@ -0,0 +1,265 @@
 +package org.moqui.models;
 +
 +import android.app.job.*;
@@ -7595,7 +8261,10 @@ index 0000000..86b798a
 +            try {
 +                if (!app.getSystemService(UserManager.class).isUserUnlocked()) { state("Unlock the phone first"); return; }
 +                transfer(app,prepare(app),new AtomicBoolean(),true);
-+            } catch (Exception e) { state("Setup interrupted · Tap to retry"); trace("E03"); }
++            } catch (Exception e) {
++                AttemptEmitter.end(AttemptEmitter.TASK_GET_VOICE_MODEL, AttemptEmitter.OUTCOME_FAILED, "interrupted");
++                state("Setup interrupted · Tap to retry"); trace("E03");
++            }
 +            finally { manual.set(false); }
 +        });
 +    }
@@ -7642,36 +8311,70 @@ index 0000000..86b798a
 +                ModelStore current=prepare(app);
 +                if (!current.ready("")) transfer(app,current,new AtomicBoolean(),false);
 +                changed();
-+            } catch (Exception e) { state("Setup interrupted · Tap to retry"); trace("E03"); }
++            } catch (Exception e) {
++                AttemptEmitter.end(AttemptEmitter.TASK_GET_VOICE_MODEL, AttemptEmitter.OUTCOME_FAILED, "interrupted");
++                state("Setup interrupted · Tap to retry"); trace("E03");
++            }
 +            finally { requested.set(false); }
 +        });
 +    }
++    private static String failureReason(IOException e) {
++        String why = e.getMessage();
++        if ("Insufficient storage".equals(why)) return "storage";
++        if ("Model checksum mismatch".equals(why)) return "verify";
++        if (e instanceof java.net.SocketTimeoutException) return "timeout";
++        if (e instanceof java.net.UnknownHostException
++                || e instanceof javax.net.ssl.SSLException
++                || e instanceof java.net.SocketException) return "unreachable";
++        if (why != null && why.startsWith("Invalid model response ")) return "invalid_response";
++        return "interrupted";
++    }
++
 +    private static boolean transfer(Context app, ModelStore current, AtomicBoolean cancel, boolean once) {
 +        allowOnce=false;
++        AttemptEmitter.start(AttemptEmitter.TASK_GET_VOICE_MODEL);
++        if (once) AttemptEmitter.pointer(AttemptEmitter.TASK_GET_VOICE_MODEL);
 +        if (app.checkSelfPermission(android.Manifest.permission.INTERNET) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
 +            state("Allow Network in Android app permissions · Tap to retry");
++            AttemptEmitter.end(AttemptEmitter.TASK_GET_VOICE_MODEL, AttemptEmitter.OUTCOME_FAILED, "no_network");
 +            return true;
 +        }
 +        boolean retry=false;
 +        String error=null;
++        String reason=null;
 +        for (ModelStore.Entry entry:current.order(once)) {
-+            if (cancel.get()) return true;
++            if (cancel.get()) {
++                AttemptEmitter.end(AttemptEmitter.TASK_GET_VOICE_MODEL, AttemptEmitter.OUTCOME_FAILED, "interrupted");
++                return true;
++            }
 +            if (entry.ready()) continue;
-+            if (!once && !unmetered(app)) { waiting(); return true; }
++            if (!once && !unmetered(app)) {
++                waiting();
++                AttemptEmitter.end(AttemptEmitter.TASK_GET_VOICE_MODEL, AttemptEmitter.OUTCOME_FAILED, "network.unmetered");
++                return true;
++            }
 +            state(entry.path.startsWith("voice/") ? "Downloading voice" : "Restoring typing models");
 +            trace("A13");
++            AttemptEmitter.step(AttemptEmitter.TASK_GET_VOICE_MODEL);
++            AttemptEmitter.waitStart(AttemptEmitter.TASK_GET_VOICE_MODEL);
 +            try {
 +                current.install(entry,cancel,() -> {
 +                    if (!once && !unmetered(app)) throw new CancellationException();
 +                    changed();
 +                });
++                AttemptEmitter.waitEnd(AttemptEmitter.TASK_GET_VOICE_MODEL);
 +                if (entry.path.endsWith(".gguf")) installed(current);
 +                trace("W01");
 +                changed();
 +            } catch (CancellationException e) {
-+                waiting(); return true;
++                AttemptEmitter.waitEnd(AttemptEmitter.TASK_GET_VOICE_MODEL);
++                waiting();
++                AttemptEmitter.end(AttemptEmitter.TASK_GET_VOICE_MODEL, AttemptEmitter.OUTCOME_FAILED, "network.unmetered");
++                return true;
 +            } catch (IOException e) {
++                AttemptEmitter.waitEnd(AttemptEmitter.TASK_GET_VOICE_MODEL);
 +                retry=true;
++                reason=failureReason(e);
 +                String why=e.getMessage();
 +                error="Insufficient storage".equals(why) ? "Free storage to resume" :
 +                    "Model checksum mismatch".equals(why) ? "Verification failed" :
@@ -7686,6 +8389,12 @@ index 0000000..86b798a
 +            }
 +        }
 +        state(error==null ? "Ready offline" : error+" · Tap to retry");
++        if (error == null) {
++            AttemptEmitter.end(AttemptEmitter.TASK_GET_VOICE_MODEL, AttemptEmitter.OUTCOME_OK);
++        } else {
++            AttemptEmitter.end(AttemptEmitter.TASK_GET_VOICE_MODEL, AttemptEmitter.OUTCOME_FAILED,
++                    reason == null ? "interrupted" : reason);
++        }
 +        return retry;
 +    }
 +
@@ -7778,11 +8487,11 @@ index 0000000..86b798a
 +        return true;
 +    }
 +}
-diff --git c/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java w/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java
+diff --git a/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java b/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java
 new file mode 100644
 index 0000000..b439045
 --- /dev/null
-+++ w/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java
++++ b/voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java
 @@ -0,0 +1,140 @@
 +package org.moqui.models;
 +
@@ -7924,10 +8633,10 @@ index 0000000..b439045
 +        if (!part.renameTo(target)) throw new IOException("Cannot install model");
 +    }
 +}
-diff --git c/voiceinput-shared/src/main/res/values/strings-voiceinput.xml w/voiceinput-shared/src/main/res/values/strings-voiceinput.xml
+diff --git a/voiceinput-shared/src/main/res/values/strings-voiceinput.xml b/voiceinput-shared/src/main/res/values/strings-voiceinput.xml
 index f9df4d5..516f961 100644
---- c/voiceinput-shared/src/main/res/values/strings-voiceinput.xml
-+++ w/voiceinput-shared/src/main/res/values/strings-voiceinput.xml
+--- a/voiceinput-shared/src/main/res/values/strings-voiceinput.xml
++++ b/voiceinput-shared/src/main/res/values/strings-voiceinput.xml
 @@ -39,6 +39,7 @@
      <!-- Model name for the base english model -->
      <string name="base_en_name">English-74 (slower, more accurate)</string>
@@ -7936,11 +8645,11 @@ index f9df4d5..516f961 100644
      <string name="small_en_name">English-244 (slow)</string>
  
      <!-- Model name for the tiny model -->
-diff --git c/voiceinput-shared/src/test/java/org/futo/voiceinput/shared/VoiceFramesTest.kt w/voiceinput-shared/src/test/java/org/futo/voiceinput/shared/VoiceFramesTest.kt
+diff --git a/voiceinput-shared/src/test/java/org/futo/voiceinput/shared/VoiceFramesTest.kt b/voiceinput-shared/src/test/java/org/futo/voiceinput/shared/VoiceFramesTest.kt
 new file mode 100644
 index 0000000..771a242
 --- /dev/null
-+++ w/voiceinput-shared/src/test/java/org/futo/voiceinput/shared/VoiceFramesTest.kt
++++ b/voiceinput-shared/src/test/java/org/futo/voiceinput/shared/VoiceFramesTest.kt
 @@ -0,0 +1,35 @@
 +package org.futo.voiceinput.shared
 +
@@ -7977,11 +8686,11 @@ index 0000000..771a242
 +        assertTrue(current.tryReceive().isClosed)
 +    }
 +}
-diff --git c/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java w/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java
+diff --git a/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java b/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java
 new file mode 100644
 index 0000000..6f014d8
 --- /dev/null
-+++ w/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java
++++ b/voiceinput-shared/src/test/java/org/moqui/models/ModelStoreTest.java
 @@ -0,0 +1,61 @@
 +package org.moqui.models;
 +
