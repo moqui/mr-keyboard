@@ -33,8 +33,8 @@ rm -f "$cache"/assets/voice/*.onnx
 cp models.txt "$cache/assets/"
 cp voice-tokens.txt "$cache/assets/voice/tokens.txt"
 cd android
-export VERSION_NAME=1.0.20 VERSION_CODE=23
-./gradlew --no-daemon --max-workers=2 :voiceinput-shared:testDebugUnitTest :testStableDebugUnitTest --tests "*CorrectionHistoryTest" --tests "*FieldInputTest" --tests "*TypingCorrectionTest"
+export VERSION_NAME=1.0.21 VERSION_CODE=24
+./gradlew --no-daemon --max-workers=2 :voiceinput-shared:testDebugUnitTest :testStableDebugUnitTest --tests "*CorrectionHistoryTest" --tests "*FieldInputTest" --tests "*TypingCorrectionTest" --tests "*UrlSpacingTest"
 ./gradlew --no-daemon --max-workers=2 assembleStableRelease
 
 apk=build/outputs/apk/stable/release/android-stable-release.apk
@@ -55,4 +55,4 @@ if grep -qE 'assets/(tiny|small)_en_acft|[.](onnx|pte|gguf)$' <<< "$assets"; the
     echo "Unexpected bundled model" >&2
     exit 1
 fi
-cp --remove-destination "$apk" ../Mr-Keyboard-1.0.20-arm64.apk
+cp --remove-destination "$apk" ../Mr-Keyboard-1.0.21-arm64.apk

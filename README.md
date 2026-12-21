@@ -32,7 +32,7 @@ Press Backspace immediately after a wrong automatic change. Personalization reme
 
 ## Field types
 
-The number pad follows Android’s signed and decimal flags. Email and URL fields suppress automatic spaces.
+The number pad follows Android’s signed and decimal flags. Email fields suppress automatic spaces. URL address bars allow spaces for search queries and avoid adding spaces after periods.
 For voice input, say “alex at example dot com”, “minus one point five”, or “twelve colon forty five”.
 Speak phone numbers digit by digit. Number, phone and date fields receive the formatted value at Stop.
 Password and PIN fields disable dictation. Apps must identify their fields correctly.
