@@ -1,0 +1,48 @@
+# Planted breaks: each line changes the released source in a copy and names the steps that must then fail.
+# test/run-journeys.sh --planted runs every line. A line fails when its change does not apply, or when a named step
+# still passes. Format: <step ids, comma-separated> | <file under ANDROID_SRC> | <perl substitution>
+cdm1q | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/\.setPersisted\(true\)/.setPersisted(false)/
+cdm1q | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/JobInfo\.NETWORK_TYPE_UNMETERED/JobInfo.NETWORK_TYPE_ANY/
+cdm2c | voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java | s/if \(e\.sha\.equals\(digest\(tmp\)\) && tmp\.renameTo/if (tmp.renameTo/
+cdm2c | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/current\.recover\(context\.getFilesDir\(\),context\.getCodeCacheDir\(\),context\.getCacheDir\(\)\);/current.recover(context.getFilesDir());/
+cdm2d | voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java | s/next = offset \+ 1000000;/next = offset + 100000000;/
+cdm2d | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/"Downloading voice" : "Restoring typing models"/"Downloading" : "Restoring typing models"/
+cdm3w,cdm3s | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/if \(!once && !unmetered\(app\)\) \{ waiting\(\); return true; \}/if (false) { waiting(); return true; }/
+cdm3w | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/allowOnce=true;\n/\n/
+cdm3w | voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java | s/if \(e\.path\.startsWith\("voice\/"\)\) voice\.add\(e\);/voice.add(e);/
+cdm3w | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/state\("Connecting…"\);/state("Downloading voice");/
+cdm3w | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/allowOnce=false;\n        state\("Connecting…"\);/allowOnce=false; app.getSharedPreferences("models",0);\n        state("Connecting…");/
+cdm3w | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/transfer\(app,prepare\(app\),new AtomicBoolean\(\),true\);/transfer(app,prepare(app),new AtomicBoolean(),true); app.getSystemService(JobScheduler.class).schedule(new JobInfo.Builder(ID, new ComponentName(app, ModelJob.class)).build());/
+cdm3s | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/state\("Waiting for unmetered Wi-Fi"\);/state("Waiting for unmetered Wi-Fi" + (message.endsWith(" ") ? "" : " "));/
+cdm4n | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/if \(app\.checkSelfPermission/if (false && app.checkSelfPermission/
+cdm4h | voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java | s/part\.delete\(\);\n            throw new IOException\("Model checksum mismatch"\);/throw new IOException("Model checksum mismatch");/
+cdm4h | voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java | s/if \(!entry\.sha\.equals\(digest\(part\)\)\) \{/if (false) {/
+cdm4r | voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java | s/else if \(code != 206 \|\| !\("bytes "/else if (code != 206 && !("bytes "/
+cdm5t | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/finally \{ requested\.set\(false\); \}/finally { }/
+cdm5r | voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java | s/if \(offset > 0\) c\.setRequestProperty\("Range"[^;]*;//
+cdm5r | voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java | s/new FileOutputStream\(part, offset > 0\)/new FileOutputStream(part, false)/
+cdm6o,cin4u | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/if \(current\.ready\(""\)\) return;\n                JobScheduler/JobScheduler/
+cct2w | java/src/org/futo/inputmethod/latin/uix/settings/BadWords.kt | s/word != null && word\.lowercase\(\) in swearWords/word != null \&\& word in swearWords.take(0)/
+cct3u | java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java | s/mConnection\.deleteTextBeforeCursor\(deleteLength\);\n        if \(!TextUtils\.isEmpty\(committedWord\)\) \{\n            rememberRejection/mConnection.deleteTextBeforeCursor(deleteLength - 1);\n        if (!TextUtils.isEmpty(committedWord)) {\n            rememberRejection/
+cct3c | java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java | s/ \|\| !mConnection\.stillBeforeCursor\(committedWordString \+ separatorString\)//
+cct3c | java/src/org/futo/inputmethod/latin/RichInputConnection.java | s/if \(hasSelection\(\) \|\| expected\.isEmpty\(\)\) return false;/if (expected.isEmpty()) return false;/
+cct4r | java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java | s/rememberRejection\(settingsValues, originallyTypedWordString, committedWordString\);//
+cct4r | java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java | s/ \+ "\\n"\n\s*\+ replacement\.toLowerCase\(locale\);/;/
+cct4l | java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java | s/if \(!settings\.isPersonalizationEnabled\(\) \|\| /if (/
+cct4l | java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java | s/ \|\| !userUnlocked\(\)\) return null;/) return null;/
+cct4f | java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java | s/entries\.size\(\) >= 500/entries.size() >= 5000/
+cct4f | java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java | s/history\.getLong\(entry,0\) < history\.getLong\(oldest,0\)/history.getLong(entry,0) > history.getLong(oldest,0)/
+ctt7n | java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java | s/if \(settingsValues\.mInputAttributes\.mNoLearning\) return;\n//
+cct5l | java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java | s/if \(!settingsValues\.mAutoCorrectionEnabledPerTextFieldSettings\) return;\n//
+cct5l,ctt6e | java/src/org/futo/inputmethod/latin/InputAttributes.java | s/\|\| InputType\.TYPE_TEXT_VARIATION_URI == variation\n//
+cct5l | java/src/org/futo/inputmethod/latin/settings/SettingsValues.java | s/mAutoCorrectionEnabledPerTextFieldSettings = !mInputAttributes\.mInputTypeNoAutoCorrect;/mAutoCorrectionEnabledPerTextFieldSettings = true;/
+ctt6e | java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java | s/InputType\.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,\n\s*InputType\.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS,\n\s*InputType\.TYPE_TEXT_VARIATION_URI,\n//
+ctt6n | java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt | s/fun signed\(type: Int\) = type and TYPE_NUMBER_FLAG_SIGNED != 0 && !InputTypeUtils\.isPasswordInputType\(type\)/fun signed(type: Int) = type and TYPE_NUMBER_FLAG_SIGNED != 0/
+ctt6n | java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt | s/fun decimal\(type: Int\) = type and TYPE_NUMBER_FLAG_DECIMAL != 0/fun decimal(type: Int) = type and TYPE_NUMBER_FLAG_SIGNED != 0/
+ctt7p | java/src/org/futo/inputmethod/latin/InputAttributes.java | s/mNoLearning = noLearning \|\| mIsPasswordField \|\| mIsCodeField;/mNoLearning = noLearning || mIsCodeField;/
+ctt7p | java/src/org/futo/inputmethod/latin/InputAttributes.java | s/final boolean shouldSuppressSuggestions = mIsPasswordField\n\s*\|\| /final boolean shouldSuppressSuggestions = /
+ctt7p,cdv1p | java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt | s/!InputTypeUtils\.isPasswordInputType\(type\) && !InputTypeUtils\.isVisiblePasswordInputType\(type\)\n/!InputTypeUtils.isVisiblePasswordInputType(type)\n/
+ctt7n | java/src/org/futo/inputmethod/latin/InputAttributes.java | s/noLearning = \(mEditorInfo\.imeOptions & EditorInfo\.IME_FLAG_NO_PERSONALIZED_LEARNING\) != 0;/noLearning = false;/
+cdv1p | java/src/org/futo/inputmethod/latin/InputAttributes.java | s/return noMicrophone \|\| deprecatedNoMicrophone;/return deprecatedNoMicrophone;/
+cdv4i | java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt | s/"at" to "@"/"at" to "at"/
+cdv4i | java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt | s/if \(kind == TYPE_CLASS_PHONE && \(word == "double"/if (kind == TYPE_CLASS_PHONE \&\& (word == "twice"/
