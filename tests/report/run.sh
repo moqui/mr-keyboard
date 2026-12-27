@@ -6,7 +6,7 @@ set -eu
 root=$(cd "$(dirname "$0")/../.." && pwd)
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-awk -v f='+++ w/java/src/org/moqui/mobile/IssueReport.java' '/^diff --git /{on=0} on&&/^\+/{print substr($0,2)} $0==f{getline;on=1}' "$root/android.patch" >"$out/IssueReport.java"
+awk '/^diff --git /{on=0} on&&/^\+/{print substr($0,2)} /^\+\+\+ [bw]\/java\/src\/org\/moqui\/mobile\/IssueReport\.java$/{getline;on=1}' "$root/android.patch" >"$out/IssueReport.java"
 cp="$JSON_JAR:$ANDROID_JAR"
 javac -J-Xmx256m --release 8 -nowarn -cp "$cp" -d "$out" "$out/IssueReport.java" \
     "$root/tests/report/ReportContract.java" "$root/tests/report/ReportOutcomes.java"
