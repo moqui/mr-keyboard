@@ -26,16 +26,19 @@ Tap **Voice ready** to start dictation. Finishing a download does not start the 
 
 Speak, pause as needed, then tap Stop Recording. Cancel discards the draft. Back keeps it.
 The microphone feeds one Nemotron Speech stream as you speak. Each change appears above Stop and in compatible editors.
-Stop drains the microphone and finishes that stream. It never replays the recording.
+Dictation leaves out filler sounds such as um and uh. Stop drains the microphone and finishes that stream. It never replays the recording.
 Imported Whisper models process audio only at Stop. Remove an English override to use live dictation.
 
 The number row starts on. Only suggestions add a space automatically. Auto-capitalization, double-space period, key popups and key sounds start off. Swear words are allowed in suggestions by default. Saved settings take priority.
 Autocorrect keeps exact swear words as typed.
+Autocorrect keeps a word that you have typed several times.
 Press Backspace immediately after a wrong automatic change. Personalization remembers up to 500 rejected pairs by language.
+
+If you turn on actions in the issue report form, the phone also saves corrections and dictated text, up to 200 KB. The app does not send them. The form can share them. Turning the switch off deletes them.
 
 ## Field types
 
-The number pad follows Android’s signed and decimal flags. Email and URL fields suppress automatic spaces.
+The number pad follows Android’s signed and decimal flags. Email fields suppress automatic spaces. URL address bars allow spaces for search queries and avoid adding spaces after periods.
 For voice input, say “alex at example dot com”, “minus one point five”, or “twelve colon forty five”.
 Speak phone numbers digit by digit. Number, phone and date fields receive the formatted value at Stop.
 Password and PIN fields disable dictation. Apps must identify their fields correctly.
@@ -45,7 +48,7 @@ Password and PIN fields disable dictation. Apps must identify their fields corre
 Use Java 21, Android SDK 35, NDK 28.2.13676358, CMake 3.22.1, Git LFS, curl, unzip and tar with bzip2.
 Set ANDROID_HOME to the SDK directory.
 Run `./build.sh` from this directory. The script restores the pinned fork from `android.patch` on a fresh checkout.
-The script writes `Mr-Keyboard-1.0.17-arm64.apk`. Keep the local signing key for updates.
+The script writes `Mr-Keyboard-1.0.22-arm64.apk`. Keep the local signing key for updates.
 After editing the fork, mark new files with `git -C android add -N <path>`.
 Refresh the patch with `git -C android diff --binary --ignore-submodules=dirty HEAD > android.patch`. Refresh layout edits with `git -C android/java/assets/layouts diff --binary HEAD > layouts.patch`.
 The Gradle build uses the local Android debug key unless release signing is configured.
@@ -75,6 +78,7 @@ See [FUTO's license](FUTO-LICENSE.md), [notices](FUTO-NOTICE) and the [streaming
 
 See [voice attribution](Notice.txt) and the [NVIDIA Open Model License](NVIDIA-License.pdf).
 
+See [typing accuracy](test/typing/README.md) to score autocorrect on real typing.
 Run `test/models.sh` with a JDK to check download recovery, checksum rejection and offline reuse.
 
 The keyboard has no crash reporter. Crashes are never mailed or uploaded. Run `test/no-acra.sh` to check that the patched source has no ACRA dependency, build setting or call. `build.sh` runs it before Gradle.

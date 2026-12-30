@@ -15,7 +15,7 @@ import org.futo.inputmethod.latin.uix.utils.FieldInput;
 public final class TypeText {
     public static final Step[] STEPS = {
         new Step("ctt6n Number fields: minus only when signed, the decimal key only when decimal", "ctt6n"),
-        new Step("ctt6e Email and URL fields add no automatic space and no autocorrection", "ctt6e"),
+        new Step("ctt6e Email fields add no automatic space, URL fields do, and neither autocorrects", "ctt6e"),
         new Step("ctt7p Password and PIN fields show no suggestions and learn no word", "ctt7pNoLearning"),
         new Step("ctt7p The microphone does nothing in password and PIN fields", "ctt7pNoVoice"),
         new Step("ctt7n A field with IME_FLAG_NO_PERSONALIZED_LEARNING learns nothing after ten entries", "ctt7n"),
@@ -36,7 +36,7 @@ public final class TypeText {
     static void ctt6e() {
         for (int type : new int[] {EMAIL, WEB_EMAIL, URL}) {
             InputAttributes f = field(type);
-            check(!f.mShouldInsertSpacesAutomatically, "no automatic space in 0x" + Integer.toHexString(type));
+            check(f.mShouldInsertSpacesAutomatically == (type == URL), "automatic space only in URL: 0x" + Integer.toHexString(type));
             check(f.mInputTypeNoAutoCorrect, "no autocorrection in 0x" + Integer.toHexString(type));
         }
         check(field(TEXT).mShouldInsertSpacesAutomatically && !field(TEXT).mInputTypeNoAutoCorrect, "a text field still has both");

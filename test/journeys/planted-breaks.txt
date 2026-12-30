@@ -7,7 +7,7 @@ cdm2c | voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java | s/if 
 cdm2c | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/current\.recover\(context\.getFilesDir\(\),context\.getCodeCacheDir\(\),context\.getCacheDir\(\)\);/current.recover(context.getFilesDir());/
 cdm2d | voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java | s/next = offset \+ 1000000;/next = offset + 100000000;/
 cdm2d | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/"Downloading voice" : "Restoring typing models"/"Downloading" : "Restoring typing models"/
-cdm3w,cdm3s | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/if \(!once && !unmetered\(app\)\) \{ waiting\(\); return true; \}/if (false) { waiting(); return true; }/
+cdm3w,cdm3s | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/if \(!once && !unmetered\(app\)\) \{/if (false) {/
 cdm3w | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/allowOnce=true;\n/\n/
 cdm3w | voiceinput-shared/src/main/java/org/moqui/models/ModelStore.java | s/if \(e\.path\.startsWith\("voice\/"\)\) voice\.add\(e\);/voice.add(e);/
 cdm3w | voiceinput-shared/src/main/java/org/moqui/models/ModelJob.java | s/state\("Connecting…"\);/state("Downloading voice");/
@@ -36,7 +36,7 @@ ctt7n | java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java | s/if \(
 cct5l | java/src/org/futo/inputmethod/latin/inputlogic/InputLogic.java | s/if \(!settingsValues\.mAutoCorrectionEnabledPerTextFieldSettings\) return;\n//
 cct5l,ctt6e | java/src/org/futo/inputmethod/latin/InputAttributes.java | s/\|\| InputType\.TYPE_TEXT_VARIATION_URI == variation\n//
 cct5l | java/src/org/futo/inputmethod/latin/settings/SettingsValues.java | s/mAutoCorrectionEnabledPerTextFieldSettings = !mInputAttributes\.mInputTypeNoAutoCorrect;/mAutoCorrectionEnabledPerTextFieldSettings = true;/
-ctt6e | java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java | s/InputType\.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,\n\s*InputType\.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS,\n\s*InputType\.TYPE_TEXT_VARIATION_URI,\n//
+ctt6e | java/src/org/futo/inputmethod/latin/utils/InputTypeUtils.java | s/InputType\.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,\n\s*InputType\.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS,\n//
 ctt6n | java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt | s/fun signed\(type: Int\) = type and TYPE_NUMBER_FLAG_SIGNED != 0 && !InputTypeUtils\.isPasswordInputType\(type\)/fun signed(type: Int) = type and TYPE_NUMBER_FLAG_SIGNED != 0/
 ctt6n | java/src/org/futo/inputmethod/latin/uix/utils/FieldInput.kt | s/fun decimal\(type: Int\) = type and TYPE_NUMBER_FLAG_DECIMAL != 0/fun decimal(type: Int) = type and TYPE_NUMBER_FLAG_SIGNED != 0/
 ctt7p | java/src/org/futo/inputmethod/latin/InputAttributes.java | s/mNoLearning = noLearning \|\| mIsPasswordField \|\| mIsCodeField;/mNoLearning = noLearning || mIsCodeField;/
