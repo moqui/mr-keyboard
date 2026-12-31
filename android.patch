@@ -7079,10 +7079,10 @@ index 78f50d4..ab0494c 100644
  
 diff --git c/java/src/org/futo/inputmethod/latin/xlm/TypingCorrection.kt w/java/src/org/futo/inputmethod/latin/xlm/TypingCorrection.kt
 new file mode 100644
-index 0000000..0c0170f
+index 0000000..1af975f
 --- /dev/null
 +++ w/java/src/org/futo/inputmethod/latin/xlm/TypingCorrection.kt
-@@ -0,0 +1,356 @@
+@@ -0,0 +1,408 @@
 +package org.futo.inputmethod.latin.xlm
 +
 +import org.futo.inputmethod.latin.uix.settings.isTypedSwearWord
@@ -7142,6 +7142,42 @@ index 0000000..0c0170f
 +        "wheres" to "where's", "whens" to "when's", "hows" to "how's",
 +        "youll" to "you'll", "theyll" to "they'll", "youd" to "you'd",
 +        "theyd" to "they'd", "aint" to "ain't"
++    )
++
++    // Common words that the dictionary lacks. Without them "ur" becomes "it" and "creatine" becomes "creative".
++    private val extraWords: Set<String> = """
++        ur bruh brah boi bro bros sis bae bestie bff luv thx thanx ty tysm pls plz plzz kk idk idc idgaf ik ikr ily ilysm ofc
++        omg omfg omw tbh imo imho ngl smh fr frfr tf wtf wth af asf tho cuz coz bc bcuz abt rn nvm lmk hmu wya wyd ttyl
++        brb btw fyi fw ft jk lol lols lool lmao lmfao rofl np yw bday hbd gn gm dm dms irl fomo yolo sus rizz yeet
++        smth sth ppl pple convo convos def deffo obvi probs prolly fave faves favs pic pics vid vids sesh merch
++        em imma ima finna tryna bouta gon gonna wanna gotta gimme lemme gotcha dunno kinda sorta outta lotta hafta oughta
++        coulda woulda shoulda musta whatcha y'all yall innit ight aight nah naw nope yep yup yeah ya dat dats wat wut
++        da tha betta mah wid ahh aww eww ew ugh umm uhh hmm hmmm ummm uhhh ahhh ohhh shhh awww ewww meh oof welp whoa woah yay yikes yey yaa psst shh haha hahah
++        urself themself hottie homie homies arse mixtape follback unfollow favorited hashtag hashtags selfie selfies meme memes emoji
++        emojis gif gifs vlog vlogs vlogger podcast podcasts livestream influencer clickbait wifi bluetooth airpods
++        creatine kettlebell kettlebells burpee burpees delts lats glutes quads rhr hrv bmi keto crossfit pilates
++        pho ramen udon matcha boba latte lattes kimchi gochujang sriracha queso elote birria naan paneer tikka gnocchi
++        pwned noob newb struct regex async enum localhost kubernetes postgres kotlin
++        jaxon jaxson jayden kayden brayden aiden braxton brinley brynlee oaklee kylee kaylee aaliyah anika liam mateo zoey
++        """.trim().split(Regex("\\s+")).toHashSet()
++
++    private val stretchedRun = Regex("(\\p{L})\\1\\1+")
++
++    /** "sooo" is meant. "goood" is a typo, because "good" is a word. */
++    private fun isStretched(typed: String, dict: DictionaryLookup): Boolean =
++        stretchedRun.containsMatchIn(typed.lowercase(Locale.US)) && !isKnownWord(stretchedRun.replace(typed, "$1$1"), dict)
++
++    // Misspellings that the model has seen so often that it takes them for words.
++    private val misspellings: Map<String, String> = mapOf(
++        "definately" to "definitely", "definatly" to "definitely", "defiantely" to "definitely",
++        "seperate" to "separate", "seperated" to "separated", "seperately" to "separately",
++        "embarassed" to "embarrassed", "embarassing" to "embarrassing", "publically" to "publicly",
++        "maintainance" to "maintenance", "reccomend" to "recommend", "recomend" to "recommend",
++        "restaraunt" to "restaurant", "restaurent" to "restaurant", "suprise" to "surprise", "suprised" to "surprised",
++        "wich" to "which", "infact" to "in fact", "incase" to "in case", "greatful" to "grateful",
++        "lisence" to "license", "millenium" to "millennium", "mispell" to "misspell", "wensday" to "Wednesday",
++        "guarentee" to "guarantee", "happend" to "happened", "peice" to "piece", "dissapoint" to "disappoint",
++        "dissapointed" to "disappointed", "fourty" to "forty", "tounge" to "tongue"
 +    )
 +
 +    private val qwertyPos: Map<Char, Pair<Float, Float>> = buildMap {
@@ -7233,13 +7269,22 @@ index 0000000..0c0170f
 +
 +    fun unambiguousContraction(typed: String): String? {
 +        val lower = typed.lowercase(Locale.US)
-+        val base = unambiguousContractions[lower] ?: return null
++        val base = unambiguousContractions[lower] ?: misspellings[lower] ?: return null
 +        return matchCase(typed, base)
++    }
++
++    /** "UTah" and "THe": the shift key was held too long. "TVs" and "eBay" stay. */
++    private fun secondCapital(typed: String, dict: DictionaryLookup): String? {
++        if (typed.length < 3 || !typed[0].isUpperCase() || !typed[1].isUpperCase() || typed.drop(2).any { !it.isLowerCase() }) return null
++        if (typed.drop(2) == "s" || dict.wordFrequency(typed) > 0) return null
++        val fixed = typed[0] + typed.drop(1).lowercase(Locale.US)
++        return if (isKnownWord(fixed, dict)) fixed else null
 +    }
 +
 +    fun findTwoWordSplit(typed: String, dict: DictionaryLookup): String? {
 +        if (typed.length < 4 || typed.any { it == '\'' || it == '-' || it == ' ' }) return null
 +        val lower = typed.lowercase(Locale.US)
++        if (lower.endsWith("in") && dict.wordFrequency(lower + "g") > 0) return null // "doin" is not "do in"
 +        var bestSplit: String? = null
 +        var bestScore = 0
 +        for (i in 1..(lower.length - 2)) {
@@ -7276,12 +7321,17 @@ index 0000000..0c0170f
 +        return replacement
 +    }
 +
++    /** The dictionary has "creatine's" but not "creatine". */
++    private fun isExtraWord(word: String, dict: DictionaryLookup): Boolean =
++        word.lowercase(Locale.US) in extraWords || (word.length >= 4 && dict.wordFrequency("$word's") > 0)
++
 +    private fun isKnownWord(word: String, dict: DictionaryLookup): Boolean {
 +        if (word.isEmpty()) return false
 +        val lower = word.lowercase(Locale.US)
 +        if (isTypedSwearWord(lower)) return true
 +        if (dict.wordFrequency(word) > 0) return true
 +        if (dict.wordFrequency(lower) > 0) return true
++        if (isExtraWord(word, dict)) return true
 +        if (word.length > 1 && dict.maxExactFrequency(word) > 0) {
 +            if (lower in unambiguousContractions) return false
 +            return true
@@ -7298,7 +7348,7 @@ index 0000000..0c0170f
 +    private fun frequency(word: String, dict: DictionaryLookup): Int {
 +        val lower = word.lowercase(Locale.US)
 +        val freq = maxOf(dict.wordFrequency(word), dict.wordFrequency(lower), dict.maxExactFrequency(word))
-+        return if (freq < 100 && dict.isLearned(word)) 100
++        return if (freq < 100 && (dict.isLearned(word) || isExtraWord(word, dict))) 100
 +            else if (freq <= 0 && isTypedSwearWord(lower)) 90 else freq.coerceAtLeast(0)
 +    }
 +
@@ -7350,7 +7400,7 @@ index 0000000..0c0170f
 +        }
 +
 +        // 2. Unambiguous contraction (dont -> don't, cant -> can't, im -> I'm, etc.)
-+        val contraction = unambiguousContraction(typed)
++        val contraction = unambiguousContraction(typed) ?: secondCapital(typed, dict)
 +        if (contraction != null) {
 +            val rest = lmCandidates
 +                .map { it.word }
@@ -7424,7 +7474,9 @@ index 0000000..0c0170f
 +                min(1.0f, dict.normalizedScore(typed, dc.word, dc.score)) else 0f
 +            // A real word typed without its accents is not a typo ("nee", "premiere").
 +            val accentsOnly = dict.wordFrequency(typedLower) > 0 && withoutAccents(lo) == typedLower
-+            scored.add(Scored(surf, changeScore(typed, lo, p, freq, norm, isWl, isSplit) - (if (accentsOnly) 10f else 0f), p > 0f))
++            // "its" is a word too, so "it's" must be likely.
++            val apostropheOnly = dict.wordFrequency(typedLower) > 0 && p < 0.7f && lo.replace("'", "") == typedLower
++            scored.add(Scored(surf, changeScore(typed, lo, p, freq, norm, isWl, isSplit) - (if (accentsOnly || apostropheOnly) 10f else 0f), p > 0f))
 +        }
 +        scored.sortByDescending { it.score }
 +
@@ -7433,7 +7485,7 @@ index 0000000..0c0170f
 +        }
 +
 +        val best = scored.firstOrNull()
-+        val willAC = best != null && allowAutoCorrect && !dict.isLearned(typed) &&
++        val willAC = best != null && allowAutoCorrect && !dict.isLearned(typed) && typedLower !in extraWords && !isStretched(typed, dict) &&
 +            best.score > keepScore(typed, lmProbByLower[typedLower] ?: 0f, frequency(typed, dict)) + KEEP_MARGIN
 +
 +        return FusionResult(ranked, willAutoCorrect = willAC, isTypedWordValid = typedIsValid)
@@ -8694,10 +8746,10 @@ index 0000000..b8aaf8e
 +}
 diff --git c/src/test/java/org/futo/inputmethod/latin/xlm/TypingCorrectionTest.kt w/src/test/java/org/futo/inputmethod/latin/xlm/TypingCorrectionTest.kt
 new file mode 100644
-index 0000000..260163d
+index 0000000..bdec309
 --- /dev/null
 +++ w/src/test/java/org/futo/inputmethod/latin/xlm/TypingCorrectionTest.kt
-@@ -0,0 +1,205 @@
+@@ -0,0 +1,231 @@
 +package org.futo.inputmethod.latin.xlm
 +
 +import org.futo.inputmethod.latin.xlm.TypingCorrection.DictCandidate
@@ -8901,6 +8953,32 @@ index 0000000..260163d
 +        val r = TypingCorrection.fuse("premiere", listOf(DictCandidate("première", 1_695_486, false, false, true)), emptyList(), dict, true)
 +        assertFalse(r.willAutoCorrect)
 +        assertTrue(r.ranked.any { it.word == "première" })
++    }
++
++    @Test fun keepsStretchedAndModernWords() {
++        val dict = fakeDict(mapOf("so" to 200, "soon" to 150, "good" to 180, "brush" to 120, "creative" to 130, "creatine's" to 40))
++        assertFalse(TypingCorrection.fuse("sooo", emptyList(), listOf(LmCandidate("so", 0.9f)), dict, true).willAutoCorrect)
++        assertFalse(TypingCorrection.fuse("bruh", emptyList(), listOf(LmCandidate("brush", 0.3f)), dict, true).willAutoCorrect)
++        assertFalse(TypingCorrection.fuse("creatine", emptyList(), listOf(LmCandidate("creative", 0.6f)), dict, true).willAutoCorrect)
++        val good = TypingCorrection.fuse("goood", emptyList(), listOf(LmCandidate("good", 0.9f)), dict, true)
++        assertTrue(good.willAutoCorrect)
++        assertEquals("good", good.ranked.first().word)
++    }
++
++    @Test fun fixesSecondCapitalAndCommonMisspellings() {
++        val dict = fakeDict(mapOf("Utah" to 120, "the" to 222, "separate" to 130, "TVs" to 90))
++        assertEquals("Utah", TypingCorrection.fuse("UTah", emptyList(), emptyList(), dict, true).ranked.first().word)
++        assertEquals("The", TypingCorrection.fuse("THe", emptyList(), emptyList(), dict, true).ranked.first().word)
++        assertEquals("separate", TypingCorrection.fuse("seperate", emptyList(), emptyList(), dict, true).ranked.first().word)
++        assertFalse(TypingCorrection.fuse("TVs", emptyList(), emptyList(), dict, true).willAutoCorrect)
++        assertFalse(TypingCorrection.fuse("PCs", emptyList(), emptyList(), dict, true).willAutoCorrect)
++    }
++
++    @Test fun keepsItsUnlessTheModelIsSure() {
++        val dict = fakeDict(mapOf("its" to 170, "it's" to 190))
++        fun change(p: Float) = TypingCorrection.fuse("its", listOf(DictCandidate("it's", 712_268, false, false, true)), listOf(LmCandidate("it's", p), LmCandidate("its", 1f - p)), dict, true).willAutoCorrect
++        assertFalse(change(0.68f))
++        assertTrue(change(0.99f))
 +    }
 +}
 diff --git c/voiceinput-shared/build.gradle w/voiceinput-shared/build.gradle

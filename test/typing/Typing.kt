@@ -49,6 +49,7 @@ private fun score(dict: Dict, dump: File) {
             DictCandidate(it[0], it[1].toInt(), kind and 255 == 3, kind and 255 == 7, kind and 0x10000000 != 0) }
         val r = TypingCorrection.fuse(typed, found, model, dict, true)
         val result = if (r.willAutoCorrect) r.ranked[0].word else typed
+        System.getenv("ALL")?.let { println("all\t${c[1]}\t$typed\t$result") }
         val changed = !result.equals(typed, true)
         if (c[0] == "ok") { words++; if (changed) { broken++; if (System.getenv("LIST") != null) println("broken\t$typed\t$result\t${c[1]}") } }
         else { typos++; if (result.equals(c[3], true)) fixed++ else { if (changed) wrong++; if (System.getenv("LIST") != null) println("missed\t$typed\t$result\t${c[3]}\t${c[1]}") } }
