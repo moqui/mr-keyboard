@@ -4748,7 +4748,7 @@ index e4f1428..8f90bed 100644
          return mIC != null;
      }
 diff --git c/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt w/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
-index fd19225..e7564c5 100644
+index fd19225..9d1c24f 100644
 --- c/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
 +++ w/java/src/org/futo/inputmethod/latin/SwipeDecoderDictionary.kt
 @@ -1,4 +1,5 @@
@@ -4790,6 +4790,39 @@ index fd19225..e7564c5 100644
  
          if(!composedData.mIsBatchMode && composedData.mInputPointers.pointerSize == 0 && composedData.mTypedWord.isEmpty()) {
              return getPredictions(
+@@ -403,7 +406,7 @@ class SwipeDecoderDictionary(val context: Context, val locale: Locale) : Diction
+         if(!composedData.mIsBatchMode) return null
+ 
+         val pointers = composedData.mInputPointers
+-        val segments = pointers.gestureSegments.toList().filter { it.x.length > 0 }
++        val segments = pointers.gestureSegments.toList().filter { it.t.length > 0 }
+ 
+         val count = segments.size
+         //Log.d("BatchInputSwipeDecoderDictionary", "total count is $count out of ${pointers.gestureSegments.size}")
+@@ -418,14 +421,19 @@ class SwipeDecoderDictionary(val context: Context, val locale: Locale) : Diction
+         val keyboardHeight = kb.mBaseHeight - kb.mPadding.bottom
+ 
+         val earliestTime = segments[0].t.get(0).toFloat()
+-        val transformSegment = { seg: InputPointers.GestureSegment -> SwipeDecoder.SwipeSeg(
+-            x = seg.x.primitiveArray.take(seg.x.length).map {
++        val transformSegment = { seg: InputPointers.GestureSegment ->
++            // The finger still adds points on another thread. Use only complete ones: x, y and t of equal length.
++            val length = minOf(seg.x.length, seg.y.length, seg.t.length)
++            val (xs, ys, ts) = listOf(seg.x.primitiveArray, seg.y.primitiveArray, seg.t.primitiveArray)
++            val n = minOf(length, minOf(xs.size, ys.size, ts.size))
++            SwipeDecoder.SwipeSeg(
++            x = xs.take(n).map {
+                 it.toFloat() / keyboardWidth * appliedLayoutInfo.sx + appliedLayoutInfo.ox
+             }.toFloatArray(),
+-            y = seg.y.primitiveArray.take(seg.y.length).map {
++            y = ys.take(n).map {
+                 minOf(1.0f, (it.toFloat() / keyboardHeight) * (4.0f / 3.0f) * appliedLayoutInfo.sy + appliedLayoutInfo.oy )
+             }.toFloatArray(),
+-            t = seg.t.primitiveArray.take(seg.t.length).map { it - earliestTime }.toFloatArray()
++            t = ts.take(n).map { it - earliestTime }.toFloatArray()
+         ) }
+ 
+         val left = mutableListOf<SwipeDecoder.SwipeSeg>()
 diff --git c/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java w/java/src/org/futo/inputmethod/latin/inputlogic/CorrectionHistory.java
 new file mode 100644
 index 0000000..049656c

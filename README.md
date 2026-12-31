@@ -48,7 +48,7 @@ Password and PIN fields disable dictation. Apps must identify their fields corre
 Use Java 21, Android SDK 35, NDK 28.2.13676358, CMake 3.22.1, Git LFS, curl, unzip and tar with bzip2.
 Set ANDROID_HOME to the SDK directory.
 Run `./build.sh` from this directory. The script restores the pinned fork from `android.patch` on a fresh checkout.
-The script writes `Mr-Keyboard-1.0.22-arm64.apk`. Keep the local signing key for updates.
+The script writes `Mr-Keyboard-1.0.23-arm64.apk`. Keep the local signing key for updates.
 After editing the fork, mark new files with `git -C android add -N <path>`.
 Refresh the patch with `git -C android diff --binary --ignore-submodules=dirty HEAD > android.patch`. Refresh layout edits with `git -C android/java/assets/layouts diff --binary HEAD > layouts.patch`.
 The Gradle build uses the local Android debug key unless release signing is configured.

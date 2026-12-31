@@ -11,10 +11,12 @@ Scores the released `TypingCorrection.kt` with the real dictionary and predictio
 
 Test sets, December 2026:
 
-| | Upstream | 1.0.21 | 1.0.22 |
-|---|---|---|---|
-| Typos fixed (3,751) | 51.5% | 59.0% | 57.0% |
-| Typos changed to a wrong word | 6.2% | 6.6% | 5.7% |
-| Correct words broken (10,000) | 0.24% | 0.57% | 0.22% |
-| Misspellings fixed (700) | 49.3% | 79.7% | 76.7% |
-| Missing spaces fixed (500) | 16.8% | 75.2% | 70.2% |
+| | Upstream | 1.0.21 | 1.0.22 | 1.0.23 |
+|---|---|---|---|---|
+| Typos fixed (3,751) | 51.5% | 59.0% | 57.0% | 57.0% |
+| Typos changed to a wrong word | 6.2% | 6.6% | 5.7% | 5.4% |
+| Correct words broken (10,000) | 0.24% | 0.57% | 0.22% | 0.20% |
+| Misspellings fixed (700) | 49.3% | 79.7% | 76.7% | 77.4% |
+| Missing spaces fixed (500) | 16.8% | 75.2% | 70.2% | 69.8% |
+
+1.0.23 was also scored on tweets from the W-NUT 2015 normalization data (`https://noisy-text.github.io`), because the Aalto text has no slang or names. Slang and typos changed to a wrong word: 12.7% in 1.0.22, 6.1% in 1.0.23. The word list was written with this data in view.
