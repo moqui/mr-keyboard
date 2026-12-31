@@ -7079,10 +7079,10 @@ index 78f50d4..ab0494c 100644
  
 diff --git c/java/src/org/futo/inputmethod/latin/xlm/TypingCorrection.kt w/java/src/org/futo/inputmethod/latin/xlm/TypingCorrection.kt
 new file mode 100644
-index 0000000..289a5b8
+index 0000000..0c0170f
 --- /dev/null
 +++ w/java/src/org/futo/inputmethod/latin/xlm/TypingCorrection.kt
-@@ -0,0 +1,351 @@
+@@ -0,0 +1,356 @@
 +package org.futo.inputmethod.latin.xlm
 +
 +import org.futo.inputmethod.latin.uix.settings.isTypedSwearWord
@@ -7263,6 +7263,9 @@ index 0000000..289a5b8
 +        return if (bestScore >= 340) matchCase(typed, bestSplit!!) else null
 +    }
 +
++    private fun withoutAccents(word: String): String =
++        java.text.Normalizer.normalize(word, java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}"), "")
++
 +    private fun matchCase(typed: String, replacement: String): String {
 +        if (typed.isEmpty() || replacement.isEmpty()) return replacement
 +        val allCaps = typed.length > 1 && typed.none { it.isLowerCase() } && typed.any { it.isUpperCase() }
@@ -7419,7 +7422,9 @@ index 0000000..289a5b8
 +            val p = lmProbByLower[lo] ?: 0f
 +            val norm = if (dc != null && !isWl && dc.score > 0)
 +                min(1.0f, dict.normalizedScore(typed, dc.word, dc.score)) else 0f
-+            scored.add(Scored(surf, changeScore(typed, lo, p, freq, norm, isWl, isSplit), p > 0f))
++            // A real word typed without its accents is not a typo ("nee", "premiere").
++            val accentsOnly = dict.wordFrequency(typedLower) > 0 && withoutAccents(lo) == typedLower
++            scored.add(Scored(surf, changeScore(typed, lo, p, freq, norm, isWl, isSplit) - (if (accentsOnly) 10f else 0f), p > 0f))
 +        }
 +        scored.sortByDescending { it.score }
 +
@@ -8689,10 +8694,10 @@ index 0000000..b8aaf8e
 +}
 diff --git c/src/test/java/org/futo/inputmethod/latin/xlm/TypingCorrectionTest.kt w/src/test/java/org/futo/inputmethod/latin/xlm/TypingCorrectionTest.kt
 new file mode 100644
-index 0000000..5662fe1
+index 0000000..260163d
 --- /dev/null
 +++ w/src/test/java/org/futo/inputmethod/latin/xlm/TypingCorrectionTest.kt
-@@ -0,0 +1,198 @@
+@@ -0,0 +1,205 @@
 +package org.futo.inputmethod.latin.xlm
 +
 +import org.futo.inputmethod.latin.xlm.TypingCorrection.DictCandidate
@@ -8889,6 +8894,13 @@ index 0000000..5662fe1
 +        val before = TypingCorrection.fuse("befour", emptyList(), listOf(LmCandidate("before", 0.99f)), fakeDict(freqs), true)
 +        assertTrue(before.willAutoCorrect)
 +        assertEquals("before", before.ranked.first().word)
++    }
++
++    @Test fun keepsRealWordsThatHaveAnAccentedForm() {
++        val dict = fakeDict(mapOf("premiere" to 110, "première" to 105))
++        val r = TypingCorrection.fuse("premiere", listOf(DictCandidate("première", 1_695_486, false, false, true)), emptyList(), dict, true)
++        assertFalse(r.willAutoCorrect)
++        assertTrue(r.ranked.any { it.word == "première" })
 +    }
 +}
 diff --git c/voiceinput-shared/build.gradle w/voiceinput-shared/build.gradle
